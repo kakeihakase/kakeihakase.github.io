@@ -70,6 +70,30 @@
   .compare-line { font-size:13px; color:#5b6b7c; text-align:center; margin-top:8px; line-height:1.7; }
   .tool-btn { display:block; width:100%; margin-top:8px; padding:11px; border:1px solid #c9d6e4; border-radius:9px; background:#fff; color:#1f5f99; font-size:14px; font-weight:600; cursor:pointer; }
   .tool-btn:active { background:#eef4fa; }
+  .quiz-banner { background: linear-gradient(135deg, #1f5f99, #2b7bbb); color: #fff; }
+  .quiz-banner h2 { color: #fff; border-left-color: #f09628; }
+  .quiz-banner p { font-size: 13.5px; line-height: 1.7; color: #e3f0fa; }
+  .quiz-start-btn { display:block; width:100%; margin-top:10px; padding:12px; border:none; border-radius:9px; background:#f09628; color:#fff; font-size:15px; font-weight:700; cursor:pointer; }
+  .quiz-start-btn:active { background:#d97f1a; }
+  .quiz-progress { height:8px; background:#eef4fa; border-radius:99px; overflow:hidden; margin-bottom:6px; }
+  .quiz-progress-fill { height:100%; background:#f09628; border-radius:99px; transition:width .25s; }
+  .quiz-step { font-size:12px; color:#5b6b7c; margin-bottom:10px; }
+  .quiz-question { font-size:17px; font-weight:700; line-height:1.6; margin-bottom:14px; }
+  .quiz-choice { display:block; width:100%; text-align:left; margin-top:8px; padding:13px 14px; border:1.5px solid #c9d6e4; border-radius:10px; background:#fff; color:#26313f; font-size:14.5px; cursor:pointer; line-height:1.5; }
+  .quiz-choice:hover, .quiz-choice:active { border-color:#1f5f99; background:#eef4fa; }
+  .quiz-back { margin-top:14px; border:none; background:none; color:#5b6b7c; font-size:13px; cursor:pointer; padding:4px 0; }
+  .quiz-result { text-align:center; padding:6px 0 2px; }
+  .quiz-result .icon { font-size:46px; line-height:1.2; }
+  .quiz-result .type-label { font-size:12.5px; color:#5b6b7c; margin-top:4px; }
+  .quiz-result .type-name { font-size:25px; font-weight:800; color:#1f5f99; margin:2px 0 8px; }
+  .quiz-result .desc { font-size:14px; line-height:1.8; text-align:left; }
+  .quiz-advice { text-align:left; margin-top:12px; background:#fff7ea; border:1px solid #f3d9ae; border-radius:10px; padding:12px 14px; }
+  .quiz-advice h3 { font-size:14px; color:#8a5a10; margin-bottom:6px; }
+  .quiz-advice ul { margin-left:18px; font-size:13.5px; line-height:1.9; }
+  .quiz-scores { margin-top:14px; text-align:left; }
+  .quiz-share-btn { display:block; width:100%; margin-top:12px; padding:12px; border:none; border-radius:9px; background:#000; color:#fff; font-size:15px; font-weight:700; cursor:pointer; text-decoration:none; text-align:center; }
+  .quiz-cta { margin-top:12px; font-size:13.5px; line-height:1.9; text-align:left; }
+  .quiz-cta a { color:#1f5f99; font-weight:600; }
   @media (max-width: 480px) {
     .summary .value { font-size: 15px; }
     td input[type="number"], td input[type="text"], td select { font-size: 14px; padding: 7px 4px; }
@@ -94,6 +118,11 @@
 <main>
   <!-- 月次 -->
   <section class="tab-page active" id="page-monthly">
+    <div class="card quiz-banner">
+      <h2>あなたの固定費タイプ診断</h2>
+      <p>7つの質問に答えるだけで、固定費のクセが分かります。サブスク溜め込み型？通信費ふくらみ型？保険かけすぎ型？まずはタイプを知ることから見直しが始まります。</p>
+      <button class="quiz-start-btn" data-goto-quiz>診断してみる（約1分・無料）</button>
+    </div>
     <div class="month-nav">
       <button id="prev-month" aria-label="前の月">‹</button>
       <div class="cur" id="cur-month"></div>
@@ -231,6 +260,15 @@
       <p class="note">データはこの端末のブラウザ内だけに保存されています。機種変更やブラウザのデータ削除に備えて、ときどきバックアップを保存してください。復元すると現在のデータは置き換わります。CSVはExcelで開けます。</p>
     </div>
   </section>
+
+  <!-- 診断 -->
+  <section class="tab-page" id="page-quiz">
+    <div class="card">
+      <h2>固定費タイプ診断</h2>
+      <div id="quiz-body"></div>
+      <p class="note">回答は保存も送信もされません。診断結果は家計のクセを知るための目安であり、税務・投資・保険商品の助言ではありません。</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -249,6 +287,7 @@
   <button data-tab="annual"><span class="icon">🗓️</span>年間</button>
   <button data-tab="assets"><span class="icon">🏦</span>資産</button>
   <button data-tab="goal"><span class="icon">🎯</span>目標</button>
+  <button data-tab="quiz"><span class="icon">🔍</span>診断</button>
 </nav>
 
 <script>
@@ -706,6 +745,187 @@ document.getElementById("csv-export").addEventListener("click", function () {
   });
   download("kakei-monthly.csv", "\uFEFF" + lines.join("\r\n"), "text/csv");
 });
+
+/* ---------- 固定費タイプ診断 ----------
+   回答はメモリ上のみで保持し、localStorage（既存の家計データ）には一切触れない。 */
+var QUIZ_TYPES = {
+  sub: {
+    icon: "📺", name: "サブスク溜め込み型",
+    desc: "動画・音楽・アプリなどの月額サービスが少しずつ積み重なっているタイプです。1つ1つは数百円でも、年額に直すと数万円になることがよくあります。「使っていないのに払い続けている」ものが眠っている可能性が高いです。",
+    advice: [
+      "契約中のサブスクを全部書き出して、月額を年額（×12）に直してみる",
+      "直近1か月で使わなかったものは、まず1つ解約してみる（再契約はいつでもできます）",
+      "無料体験の終了日はカレンダーにメモして、自動課金を防ぐ"
+    ]
+  },
+  comm: {
+    icon: "📱", name: "通信費ふくらみ型",
+    desc: "携帯電話や自宅のインターネットなど、通信まわりの固定費が膨らんでいるタイプです。プランやオプションを契約時のまま放置していると、使っていない容量やサービスに払い続けていることがあります。",
+    advice: [
+      "携帯の料金明細を見て、使っていないオプションが付いていないか確認する",
+      "毎月のデータ使用量と契約プランの容量が合っているか見比べる",
+      "自宅回線と携帯のセット割など、乗り換え・見直しの候補を年額で比較する"
+    ]
+  },
+  ins: {
+    icon: "🛡️", name: "保険かけすぎ型",
+    desc: "保険料が固定費の中で大きな割合を占めているタイプです。保障の内容をよく把握しないまま複数の保険に入っていると、保障が重なっていたり、今の生活に合わなくなっていたりすることがあります。",
+    advice: [
+      "加入中の保険を一覧にして、保険料の年額合計を出してみる",
+      "それぞれ「何に備える保険か」を一言で言えるか確認する（言えないものは要チェック）",
+      "保障が重なっていないか見比べる。個別の加入・解約の判断は専門家への相談も検討を"
+    ]
+  },
+  bal: {
+    icon: "⚖️", name: "バランス型",
+    desc: "固定費を把握し、定期的に見直しもできているバランスの良いタイプです。大きなムダは少なそうです。あとは「年額で見る」視点で小さな固定費を点検し、浮いた分を貯蓄や目標に回す段階です。",
+    advice: [
+      "半年に1回、固定費の一覧を年額で見直す習慣を続ける",
+      "削減できた分は「なかったもの」として先取り貯蓄に回す",
+      "年間支払い（税金・年払い保険料）の山を先に見える化しておく"
+    ]
+  }
+};
+var QUIZ_QUESTIONS = [
+  { q: "いま契約しているサブスク（動画・音楽・アプリ・定期便など）は何個くらいですか？",
+    choices: [
+      { t: "0〜1個", s: { bal: 1 } },
+      { t: "2〜3個", s: { sub: 1 } },
+      { t: "4〜6個", s: { sub: 2 } },
+      { t: "7個以上、または数えたことがない", s: { sub: 3 } }
+    ] },
+  { q: "携帯電話の料金は、1人あたり月いくらくらいですか？",
+    choices: [
+      { t: "3,000円未満", s: { bal: 1 } },
+      { t: "3,000〜6,000円くらい", s: { comm: 1 } },
+      { t: "6,000〜10,000円くらい", s: { comm: 2 } },
+      { t: "10,000円以上、または分からない", s: { comm: 3 } }
+    ] },
+  { q: "加入している保険（生命・医療・がん・学資など）について、当てはまるのは？",
+    choices: [
+      { t: "入っていない、または最低限だけ", s: { bal: 1 } },
+      { t: "1〜2件で、内容もだいたい分かる", s: { ins: 1 } },
+      { t: "3件以上入っている", s: { ins: 3 } },
+      { t: "何に入っているか、よく分からない", s: { ins: 4 } }
+    ] },
+  { q: "毎月の固定費（家賃・通信費・保険・サブスクなど）の合計を言えますか？",
+    choices: [
+      { t: "だいたい正確に言える", s: { bal: 2 } },
+      { t: "おおよその金額なら分かる", s: { bal: 1 } },
+      { t: "あまり把握していない", s: { sub: 1, comm: 1, ins: 2 } },
+      { t: "まったく分からない", s: { sub: 1, comm: 1, ins: 2 } }
+    ] },
+  { q: "固定費の見直し（解約・プラン変更・乗り換え）を最後にしたのはいつですか？",
+    choices: [
+      { t: "半年以内", s: { bal: 1 } },
+      { t: "1〜2年以内", s: {} },
+      { t: "覚えていない", s: { sub: 1, comm: 1, ins: 1 } },
+      { t: "したことがない", s: { sub: 2, comm: 1, ins: 2 } }
+    ] },
+  { q: "自宅のインターネットや電気・ガスなどの契約は、どうやって決めましたか？",
+    choices: [
+      { t: "比較して選んだ", s: { bal: 1 } },
+      { t: "引っ越しや購入のときに勧められて、そのまま", s: { comm: 2 } },
+      { t: "セット割などの条件をよく分からないまま契約している", s: { comm: 2 } },
+      { t: "何を契約しているか把握していない", s: { comm: 1, sub: 1, ins: 1 } }
+    ] },
+  { q: "「月額◯◯円」のサービスを見たとき、どう考えますか？",
+    choices: [
+      { t: "年額に直してから判断する", s: { bal: 1 } },
+      { t: "月額の安さで判断することが多い", s: { sub: 2 } },
+      { t: "あまり気にせず契約してしまう", s: { sub: 1, comm: 1, ins: 1 } }
+    ] }
+];
+var quizState = { step: -1, answers: [] }; /* step: -1=開始前, 0..n-1=質問中, n=結果 */
+
+function quizScores() {
+  var scores = { sub: 0, comm: 0, ins: 0, bal: 0 };
+  quizState.answers.forEach(function (ci, qi) {
+    var s = QUIZ_QUESTIONS[qi].choices[ci].s;
+    Object.keys(s).forEach(function (k) { scores[k] += s[k]; });
+  });
+  return scores;
+}
+function quizResultType(scores) {
+  /* 同点の場合は sub → comm → ins → bal の順に優先（見直し余地の大きい方を先に示す） */
+  var order = ["sub", "comm", "ins", "bal"];
+  var best = order[0];
+  order.forEach(function (k) { if (scores[k] > scores[best]) best = k; });
+  return best;
+}
+function renderQuiz() {
+  var el = document.getElementById("quiz-body");
+  var total = QUIZ_QUESTIONS.length;
+  if (quizState.step < 0) {
+    el.innerHTML = "<p class=\"quiz-question\">7つの質問で、あなたの固定費のクセを診断します。</p>"
+      + "<p class=\"note\" style=\"margin-bottom:6px\">結果は4タイプ（サブスク溜め込み型／通信費ふくらみ型／保険かけすぎ型／バランス型）のどれかになります。約1分で終わります。</p>"
+      + "<button class=\"quiz-start-btn\" data-quiz-start>診断を始める</button>";
+    return;
+  }
+  if (quizState.step < total) {
+    var item = QUIZ_QUESTIONS[quizState.step];
+    var html = "<div class=\"quiz-progress\"><div class=\"quiz-progress-fill\" style=\"width:"
+      + Math.round(quizState.step / total * 100) + "%\"></div></div>"
+      + "<div class=\"quiz-step\">質問 " + (quizState.step + 1) + " / " + total + "</div>"
+      + "<p class=\"quiz-question\">" + esc(item.q) + "</p>";
+    item.choices.forEach(function (c, i) {
+      html += "<button class=\"quiz-choice\" data-quiz-choice=\"" + i + "\">" + esc(c.t) + "</button>";
+    });
+    if (quizState.step > 0) html += "<button class=\"quiz-back\" data-quiz-back>← 前の質問に戻る</button>";
+    el.innerHTML = html;
+    return;
+  }
+  var scores = quizScores();
+  var type = QUIZ_TYPES[quizResultType(scores)];
+  var maxScore = Math.max(scores.sub, scores.comm, scores.ins, scores.bal, 1);
+  var scoreRows = ["sub", "comm", "ins", "bal"].map(function (k) {
+    return "<div class=\"h-bar-row\"><div class=\"h-bar-name\">" + QUIZ_TYPES[k].name + "</div>"
+      + "<div class=\"h-bar-track\"><div class=\"h-bar-fill\" style=\"width:"
+      + Math.max(2, scores[k] / maxScore * 100) + "%\"></div></div>"
+      + "<div class=\"h-bar-val\">" + scores[k] + "点</div></div>";
+  }).join("");
+  var shareText = "私の固定費タイプは「" + type.name + "」でした！\n"
+    + "7つの質問で固定費のクセが分かる診断はこちら\n"
+    + "#固定費タイプ診断 #家計博士 #固定費見直し";
+  var shareUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText)
+    + "&url=" + encodeURIComponent("https://kakeihakase.github.io/");
+  el.innerHTML = "<div class=\"quiz-result\">"
+    + "<div class=\"icon\">" + type.icon + "</div>"
+    + "<div class=\"type-label\">あなたの固定費タイプは</div>"
+    + "<div class=\"type-name\">" + type.name + "</div>"
+    + "<p class=\"desc\">" + type.desc + "</p>"
+    + "<div class=\"quiz-advice\"><h3>改善のアドバイス</h3><ul>"
+    + type.advice.map(function (a) { return "<li>" + a + "</li>"; }).join("")
+    + "</ul></div>"
+    + "<div class=\"quiz-scores\">" + scoreRows + "</div>"
+    + "<a class=\"quiz-share-btn\" href=\"" + shareUrl + "\" target=\"_blank\" rel=\"noopener\">結果をXでシェアする</a>"
+    + "<button class=\"quiz-start-btn\" data-quiz-goto-fixed>固定費タブで実際に見直してみる</button>"
+    + "<div class=\"quiz-cta\">もっと詳しく管理したい方へ：黄色いセルに入力するだけで自動計算する"
+    + "<b>家計管理テンプレート（Excel・980円）</b>も販売中です。<br>"
+    + "・<a href=\"https://note.com/dandy_dunlin7434/n/n72b65a5c3343?utm_source=app&utm_medium=quiz\" target=\"_blank\" rel=\"noopener\">noteで購入</a>"
+    + "　・<a href=\"https://kakeihakase.booth.pm/items/9451976?utm_source=app&utm_medium=quiz\" target=\"_blank\" rel=\"noopener\">BOOTHで購入</a></div>"
+    + "<button class=\"quiz-back\" data-quiz-restart>↺ もう一度診断する</button>"
+    + "</div>";
+}
+document.getElementById("page-quiz").addEventListener("click", function (e) {
+  if (e.target.closest("[data-quiz-start]")) { quizState = { step: 0, answers: [] }; renderQuiz(); return; }
+  var choice = e.target.closest("[data-quiz-choice]");
+  if (choice) {
+    quizState.answers[quizState.step] = parseInt(choice.dataset.quizChoice, 10);
+    quizState.step++;
+    renderQuiz();
+    return;
+  }
+  if (e.target.closest("[data-quiz-back]")) { quizState.step--; renderQuiz(); return; }
+  if (e.target.closest("[data-quiz-restart]")) { quizState = { step: 0, answers: [] }; renderQuiz(); return; }
+  if (e.target.closest("[data-quiz-goto-fixed]")) {
+    document.querySelector("nav.tabs button[data-tab='fixed']").click();
+  }
+});
+document.querySelector("[data-goto-quiz]").addEventListener("click", function () {
+  document.querySelector("nav.tabs button[data-tab='quiz']").click();
+});
+renderQuiz();
 
 renderAll();
 </script>
