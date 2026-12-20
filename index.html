@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家計管理アプリ | 家計博士</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; background: #f4f7fb; color: #26313f; padding-bottom: 76px; }
+  header { background: #1f5f99; color: #fff; padding: 18px 16px 14px; text-align: center; }
+  header h1 { font-size: 22px; letter-spacing: .04em; }
+  header p { font-size: 12.5px; color: #c8e1f5; margin-top: 4px; }
+  main { max-width: 760px; margin: 0 auto; padding: 14px 12px 20px; }
+  .tab-page { display: none; }
+  .tab-page.active { display: block; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(30,60,90,.10); padding: 14px; margin-bottom: 14px; }
+  .card h2 { font-size: 16px; color: #1f5f99; margin-bottom: 10px; border-left: 4px solid #f09628; padding-left: 8px; }
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .summary .box { background: #eef4fa; border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .summary .label { font-size: 11.5px; color: #5b6b7c; }
+  .summary .value { font-size: 17px; font-weight: 700; margin-top: 2px; word-break: break-all; }
+  .summary .value.pos { color: #1e8a4c; }
+  .summary .value.neg { color: #c0392b; }
+  .month-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; }
+  .month-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #c9d6e4; background: #fff; font-size: 17px; cursor: pointer; color: #1f5f99; }
+  .month-nav .cur { font-size: 18px; font-weight: 700; min-width: 130px; text-align: center; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 12px; color: #5b6b7c; font-weight: 600; padding: 4px 4px 6px; text-align: right; }
+  th:first-child { text-align: left; }
+  td { padding: 3px 2px; vertical-align: middle; }
+  td input[type="number"], td input[type="text"], td select {
+    width: 100%; padding: 8px 6px; border: 1px solid #d5dfe9; border-radius: 7px; font-size: 15px; background: #fffdf2;
+  }
+  td input[type="number"] { text-align: right; }
+  td input:focus, td select:focus { outline: 2px solid #7db3dd; border-color: #7db3dd; }
+  .del-btn { border: none; background: none; color: #b0bcc9; font-size: 17px; cursor: pointer; padding: 4px 2px; }
+  .del-btn:hover { color: #c0392b; }
+  .add-btn { margin-top: 10px; width: 100%; padding: 10px; border: 1.5px dashed #9db9d2; border-radius: 9px; background: #f7fbff; color: #1f5f99; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .total-row td { border-top: 2px solid #d5dfe9; font-weight: 700; padding-top: 8px; font-size: 15px; }
+  .total-row td.num { text-align: right; }
+  .note { font-size: 12px; color: #7a8794; margin-top: 8px; line-height: 1.6; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 3px; height: 130px; padding-top: 18px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .bar-val { font-size: 9.5px; color: #5b6b7c; margin-bottom: 2px; white-space: nowrap; }
+  .bar { width: 100%; max-width: 34px; background: #f09628; border-radius: 4px 4px 0 0; min-height: 2px; }
+  .bar-labels { display: flex; gap: 3px; margin-top: 4px; }
+  .bar-labels span { flex: 1; text-align: center; font-size: 11px; color: #5b6b7c; }
+  .big-result { text-align: center; padding: 8px 0 2px; }
+  .big-result .label { font-size: 12.5px; color: #5b6b7c; }
+  .big-result .value { font-size: 28px; font-weight: 800; color: #1f5f99; }
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #dde5ee; display: flex; z-index: 10; }
+  nav.tabs button { flex: 1; border: none; background: none; padding: 9px 0 8px; font-size: 13px; color: #7a8794; cursor: pointer; font-weight: 600; }
+  nav.tabs button .icon { display: block; font-size: 19px; margin-bottom: 1px; }
+  nav.tabs button.active { color: #1f5f99; }
+  nav.tabs button.active .icon { transform: scale(1.12); }
+  footer { max-width: 760px; margin: 0 auto; padding: 4px 16px 18px; font-size: 12.5px; color: #5b6b7c; line-height: 1.8; }
+  footer a { color: #1f5f99; }
+  footer .promo { background: #fff7ea; border: 1px solid #f3d9ae; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+  footer .promo b { color: #8a5a10; }
+  @media (max-width: 480px) {
+    .summary .value { font-size: 15px; }
+    td input[type="number"], td input[type="text"], td select { font-size: 14px; padding: 7px 4px; }
+    header h1 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>家計管理アプリ</h1>
+  <p>黄色いセルに入力するだけ。データはこの端末に自動保存されます</p>
+</header>
+
+<main>
+  <!-- 月次 -->
+  <section class="tab-page active" id="page-monthly">
+    <div class="month-nav">
+      <button id="prev-month" aria-label="前の月">‹</button>
+      <div class="cur" id="cur-month"></div>
+      <button id="next-month" aria-label="次の月">›</button>
+    </div>
+    <div class="card">
+      <div class="summary">
+        <div class="box"><div class="label">収支（実績）</div><div class="value" id="sum-balance">0円</div></div>
+        <div class="box"><div class="label">貯蓄率</div><div class="value" id="sum-saving-rate">−</div></div>
+        <div class="box"><div class="label">住居費率</div><div class="value" id="sum-housing-rate">−</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>収入</h2>
+      <table>
+        <thead><tr><th style="width:34%">項目</th><th>予算</th><th>実績</th><th style="width:28px"></th></tr></thead>
+        <tbody id="income-body"></tbody>
+        <tfoot><tr class="total-row"><td>合計</td><td class="num" id="income-budget-total">0</td><td class="num" id="income-actual-total">0</td><td></td></tr></tfoot>
+      </table>
+      <button class="add-btn" data-add="income">＋ 収入項目を追加</button>
+    </div>
+    <div class="card">
+      <h2>支出</h2>
+      <table>
+        <thead><tr><th style="width:34%">項目</th><th>予算</th><th>実績</th><th style="width:28px"></th></tr></thead>
+        <tbody id="expense-body"></tbody>
+        <tfoot><tr class="total-row"><td>合計</td><td class="num" id="expense-budget-total">0</td><td class="num" id="expense-actual-total">0</td><td></td></tr></tfoot>
+      </table>
+      <button class="add-btn" data-add="expense">＋ 支出項目を追加</button>
+      <p class="note">住居費率は、項目名に「住居」「家賃」「住宅」を含む支出の実績合計 ÷ 収入実績合計で計算します。</p>
+    </div>
+  </section>
+
+  <!-- 固定費 -->
+  <section class="tab-page" id="page-fixed">
+    <div class="card">
+      <div class="summary">
+        <div class="box"><div class="label">削減額（月）</div><div class="value" id="fixed-save-month">0円</div></div>
+        <div class="box"><div class="label">削減額（年）</div><div class="value" id="fixed-save-year">0円</div></div>
+        <div class="box"><div class="label">削減額（5年）</div><div class="value" id="fixed-save-5y">0円</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>固定費の見直し</h2>
+      <table>
+        <thead><tr><th style="width:34%">項目</th><th>現在（月額）</th><th>見直し後</th><th style="width:28px"></th></tr></thead>
+        <tbody id="fixed-body"></tbody>
+        <tfoot><tr class="total-row"><td>合計</td><td class="num" id="fixed-cur-total">0</td><td class="num" id="fixed-new-total">0</td><td></td></tr></tfoot>
+      </table>
+      <button class="add-btn" data-add="fixed">＋ 固定費項目を追加</button>
+      <p class="note">固定費は「月額」ではなく「年額」で見ると効きます。月5,000円の削減は年60,000円です。</p>
+    </div>
+  </section>
+
+  <!-- 年間 -->
+  <section class="tab-page" id="page-annual">
+    <div class="card">
+      <h2>月別合計</h2>
+      <div class="bar-chart" id="annual-chart"></div>
+      <div class="bar-labels" id="annual-labels"></div>
+      <div class="big-result">
+        <div class="label">年間合計 <span id="annual-total">0円</span> ／ 毎月の積立目安</div>
+        <div class="value" id="annual-monthly">0円</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>年間支払い（税金・保険料など）</h2>
+      <table>
+        <thead><tr><th style="width:38%">項目</th><th style="width:26%">支払い月</th><th>金額</th><th style="width:28px"></th></tr></thead>
+        <tbody id="annual-body"></tbody>
+      </table>
+      <button class="add-btn" data-add="annual">＋ 支払い項目を追加</button>
+      <p class="note">住民税・固定資産税・自動車税・保険料など、毎月ではない支払いの「山」を先に見える化しておくと安心です。</p>
+    </div>
+  </section>
+
+  <!-- 資産 -->
+  <section class="tab-page" id="page-assets">
+    <div class="card">
+      <div class="big-result">
+        <div class="label">純資産（資産 − 負債）</div>
+        <div class="value" id="net-assets">0円</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>資産</h2>
+      <table>
+        <thead><tr><th style="width:55%">項目</th><th>金額</th><th style="width:28px"></th></tr></thead>
+        <tbody id="asset-body"></tbody>
+        <tfoot><tr class="total-row"><td>資産合計</td><td class="num" id="asset-total">0</td><td></td></tr></tfoot>
+      </table>
+      <button class="add-btn" data-add="asset">＋ 資産項目を追加</button>
+    </div>
+    <div class="card">
+      <h2>負債</h2>
+      <table>
+        <thead><tr><th style="width:55%">項目</th><th>金額</th><th style="width:28px"></th></tr></thead>
+        <tbody id="liability-body"></tbody>
+        <tfoot><tr class="total-row"><td>負債合計</td><td class="num" id="liability-total">0</td><td></td></tr></tfoot>
+      </table>
+      <button class="add-btn" data-add="liability">＋ 負債項目を追加</button>
+    </div>
+  </section>
+
+  <!-- 目標 -->
+  <section class="tab-page" id="page-goal">
+    <div class="card">
+      <h2>目標貯蓄シミュレーション</h2>
+      <table>
+        <tbody>
+          <tr><td style="width:45%">目標額（円）</td><td><input type="number" id="goal-target" inputmode="numeric" min="0"></td></tr>
+          <tr><td>現在額（円）</td><td><input type="number" id="goal-current" inputmode="numeric" min="0"></td></tr>
+          <tr><td>期間（年）</td><td><input type="number" id="goal-years" inputmode="decimal" min="0" step="0.5"></td></tr>
+          <tr><td>想定利回り（年％）</td><td><input type="number" id="goal-rate" inputmode="decimal" step="0.1"></td></tr>
+        </tbody>
+      </table>
+      <div class="big-result">
+        <div class="label">必要な毎月の積立額</div>
+        <div class="value" id="goal-monthly">0円</div>
+      </div>
+      <p class="note">利回りは想定であり、運用成果を保証するものではありません。0％でも計算できます。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="promo">
+    <b>家計博士の家計管理テンプレート（Excel）</b><br>
+    このアプリの元になった、黄色いセルに入力するだけで自動計算するExcelテンプレートを販売中です（980円）。<br>
+    ・note：<a href="https://note.com/dandy_dunlin7434/n/n72b65a5c3343" target="_blank" rel="noopener">有料記事で購入</a><br>
+    ・BOOTH：<a href="https://kakeihakase.booth.pm/items/9451976" target="_blank" rel="noopener">ダウンロード商品ページ</a>
+  </div>
+  <p>※本アプリは家計管理の道具であり、税務・投資に関する助言ではありません。個別の保険・税務・投資の判断は、専門家への相談やご自身の責任でお願いします。入力データはこの端末のブラウザ内（localStorage）にのみ保存され、外部に送信されません。</p>
+</footer>
+
+<nav class="tabs">
+  <button data-tab="monthly" class="active"><span class="icon">📅</span>月次</button>
+  <button data-tab="fixed"><span class="icon">✂️</span>固定費</button>
+  <button data-tab="annual"><span class="icon">🗓️</span>年間</button>
+  <button data-tab="assets"><span class="icon">🏦</span>資産</button>
+  <button data-tab="goal"><span class="icon">🎯</span>目標</button>
+</nav>
+
+<script>
+"use strict";
+var STORAGE_KEY = "kakei_app_v1";
+
+function uid() { return Math.random().toString(36).slice(2, 9); }
+function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+function fmt(n) { return Math.round(n).toLocaleString("ja-JP") + "円"; }
+function fmtNum(n) { return Math.round(n).toLocaleString("ja-JP"); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+  return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+}); }
+
+function defaultData() {
+  var now = new Date();
+  var mk = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  var d = {
+    month: mk,
+    monthly: {},
+    fixed: [
+      { id: uid(), name: "携帯電話", cur: "", next: "" },
+      { id: uid(), name: "保険", cur: "", next: "" },
+      { id: uid(), name: "サブスクリプション", cur: "", next: "" },
+      { id: uid(), name: "電気・ガス", cur: "", next: "" }
+    ],
+    annual: [
+      { id: uid(), name: "住民税", month: 6, amount: "" },
+      { id: uid(), name: "固定資産税", month: 4, amount: "" },
+      { id: uid(), name: "自動車税", month: 5, amount: "" },
+      { id: uid(), name: "保険料（年払い）", month: 1, amount: "" }
+    ],
+    assets: [
+      { id: uid(), name: "預貯金", amount: "" },
+      { id: uid(), name: "投資信託・株式", amount: "" }
+    ],
+    liabilities: [
+      { id: uid(), name: "住宅ローン", amount: "" },
+      { id: uid(), name: "カード残高", amount: "" }
+    ],
+    goal: { target: 3000000, current: 500000, years: 10, rate: 1 }
+  };
+  d.monthly[mk] = defaultMonth();
+  return d;
+}
+function defaultMonth() {
+  return {
+    income: [
+      { id: uid(), name: "給与", budget: "", actual: "" },
+      { id: uid(), name: "その他収入", budget: "", actual: "" }
+    ],
+    expense: [
+      { id: uid(), name: "住居費", budget: "", actual: "" },
+      { id: uid(), name: "食費", budget: "", actual: "" },
+      { id: uid(), name: "水道光熱費", budget: "", actual: "" },
+      { id: uid(), name: "通信費", budget: "", actual: "" },
+      { id: uid(), name: "保険料", budget: "", actual: "" },
+      { id: uid(), name: "日用品", budget: "", actual: "" },
+      { id: uid(), name: "娯楽・交際費", budget: "", actual: "" },
+      { id: uid(), name: "その他支出", budget: "", actual: "" }
+    ]
+  };
+}
+
+var data;
+try {
+  var raw = localStorage.getItem(STORAGE_KEY);
+  data = raw ? JSON.parse(raw) : defaultData();
+  if (!data || typeof data !== "object" || !data.monthly) data = defaultData();
+} catch (e) { data = defaultData(); }
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function monthData() {
+  if (!data.monthly[data.month]) {
+    var keys = Object.keys(data.monthly).sort();
+    var prev = keys.filter(function (k) { return k < data.month; }).pop();
+    if (prev) {
+      var copy = JSON.parse(JSON.stringify(data.monthly[prev]));
+      ["income", "expense"].forEach(function (kind) {
+        copy[kind].forEach(function (it) { it.id = uid(); it.actual = ""; });
+      });
+      data.monthly[data.month] = copy;
+    } else {
+      data.monthly[data.month] = defaultMonth();
+    }
+  }
+  return data.monthly[data.month];
+}
+
+/* ---------- 月次 ---------- */
+function renderMonthly() {
+  var parts = data.month.split("-");
+  document.getElementById("cur-month").textContent = parts[0] + "年" + parseInt(parts[1], 10) + "月";
+  var m = monthData();
+  renderBudgetRows("income-body", m.income, "income");
+  renderBudgetRows("expense-body", m.expense, "expense");
+  updateMonthlyTotals();
+}
+function renderBudgetRows(tbodyId, items, kind) {
+  var html = "";
+  items.forEach(function (it) {
+    html += "<tr data-kind=\"" + kind + "\" data-id=\"" + it.id + "\">"
+      + "<td><input type=\"text\" data-field=\"name\" value=\"" + esc(it.name) + "\"></td>"
+      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"budget\" value=\"" + esc(it.budget) + "\"></td>"
+      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"actual\" value=\"" + esc(it.actual) + "\"></td>"
+      + "<td><button class=\"del-btn\" data-del aria-label=\"削除\">✕</button></td></tr>";
+  });
+  document.getElementById(tbodyId).innerHTML = html;
+}
+function sumField(items, field) {
+  return items.reduce(function (s, it) { return s + num(it[field]); }, 0);
+}
+function updateMonthlyTotals() {
+  var m = monthData();
+  var ib = sumField(m.income, "budget"), ia = sumField(m.income, "actual");
+  var eb = sumField(m.expense, "budget"), ea = sumField(m.expense, "actual");
+  document.getElementById("income-budget-total").textContent = fmtNum(ib);
+  document.getElementById("income-actual-total").textContent = fmtNum(ia);
+  document.getElementById("expense-budget-total").textContent = fmtNum(eb);
+  document.getElementById("expense-actual-total").textContent = fmtNum(ea);
+  var bal = ia - ea;
+  var balEl = document.getElementById("sum-balance");
+  balEl.textContent = fmt(bal);
+  balEl.className = "value " + (bal > 0 ? "pos" : bal < 0 ? "neg" : "");
+  document.getElementById("sum-saving-rate").textContent =
+    ia > 0 ? (bal / ia * 100).toFixed(1) + "％" : "−";
+  var housing = m.expense.reduce(function (s, it) {
+    return /住居|家賃|住宅/.test(it.name) ? s + num(it.actual) : s;
+  }, 0);
+  document.getElementById("sum-housing-rate").textContent =
+    ia > 0 ? (housing / ia * 100).toFixed(1) + "％" : "−";
+}
+function shiftMonth(delta) {
+  var parts = data.month.split("-");
+  var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1 + delta, 1);
+  data.month = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  save(); renderMonthly();
+}
+document.getElementById("prev-month").addEventListener("click", function () { shiftMonth(-1); });
+document.getElementById("next-month").addEventListener("click", function () { shiftMonth(1); });
+
+/* ---------- 固定費 ---------- */
+function renderFixed() {
+  var html = "";
+  data.fixed.forEach(function (it) {
+    html += "<tr data-kind=\"fixed\" data-id=\"" + it.id + "\">"
+      + "<td><input type=\"text\" data-field=\"name\" value=\"" + esc(it.name) + "\"></td>"
+      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"cur\" value=\"" + esc(it.cur) + "\"></td>"
+      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"next\" value=\"" + esc(it.next) + "\"></td>"
+      + "<td><button class=\"del-btn\" data-del aria-label=\"削除\">✕</button></td></tr>";
+  });
+  document.getElementById("fixed-body").innerHTML = html;
+  updateFixedTotals();
+}
+function updateFixedTotals() {
+  var cur = sumField(data.fixed, "cur"), next = 0;
+  data.fixed.forEach(function (it) {
+    next += (it.next === "" || it.next == null) ? num(it.cur) : num(it.next);
+  });
+  document.getElementById("fixed-cur-total").textContent = fmtNum(cur);
+  document.getElementById("fixed-new-total").textContent = fmtNum(next);
+  var saveM = cur - next;
+  document.getElementById("fixed-save-month").textContent = fmt(saveM);
+  document.getElementById("fixed-save-year").textContent = fmt(saveM * 12);
+  document.getElementById("fixed-save-5y").textContent = fmt(saveM * 60);
+}
+
+/* ---------- 年間 ---------- */
+function renderAnnual() {
+  var html = "";
+  data.annual.forEach(function (it) {
+    var opts = "";
+    for (var mo = 1; mo <= 12; mo++) {
+      opts += "<option value=\"" + mo + "\"" + (num(it.month) === mo ? " selected" : "") + ">" + mo + "月</option>";
+    }
+    html += "<tr data-kind=\"annual\" data-id=\"" + it.id + "\">"
+      + "<td><input type=\"text\" data-field=\"name\" value=\"" + esc(it.name) + "\"></td>"
+      + "<td><select data-field=\"month\">" + opts + "</select></td>"
+      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"amount\" value=\"" + esc(it.amount) + "\"></td>"
+      + "<td><button class=\"del-btn\" data-del aria-label=\"削除\">✕</button></td></tr>";
+  });
+  document.getElementById("annual-body").innerHTML = html;
+  updateAnnualTotals();
+}
+function updateAnnualTotals() {
+  var byMonth = new Array(12).fill(0);
+  data.annual.forEach(function (it) {
+    var mo = Math.min(12, Math.max(1, Math.round(num(it.month)) || 1));
+    byMonth[mo - 1] += num(it.amount);
+  });
+  var total = byMonth.reduce(function (s, v) { return s + v; }, 0);
+  var max = Math.max.apply(null, byMonth.concat([1]));
+  var chart = "", labels = "";
+  byMonth.forEach(function (v, i) {
+    var h = Math.round(v / max * 88);
+    chart += "<div class=\"bar-col\"><div class=\"bar-val\">" + (v > 0 ? fmtNum(v) : "") + "</div>"
+      + "<div class=\"bar\" style=\"height:" + h + "px\"></div></div>";
+    labels += "<span>" + (i + 1) + "月</span>";
+  });
+  document.getElementById("annual-chart").innerHTML = chart;
+  document.getElementById("annual-labels").innerHTML = labels;
+  document.getElementById("annual-total").textContent = fmt(total);
+  document.getElementById("annual-monthly").textContent = fmt(total / 12);
+}
+
+/* ---------- 資産 ---------- */
+function renderAssets() {
+  renderAmountRows("asset-body", data.assets, "asset");
+  renderAmountRows("liability-body", data.liabilities, "liability");
+  updateAssetTotals();
+}
+function renderAmountRows(tbodyId, items, kind) {
+  var html = "";
+  items.forEach(function (it) {
+    html += "<tr data-kind=\"" + kind + "\" data-id=\"" + it.id + "\">"
+      + "<td><input type=\"text\" data-field=\"name\" value=\"" + esc(it.name) + "\"></td>"
+      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"amount\" value=\"" + esc(it.amount) + "\"></td>"
+      + "<td><button class=\"del-btn\" data-del aria-label=\"削除\">✕</button></td></tr>";
+  });
+  document.getElementById(tbodyId).innerHTML = html;
+}
+function updateAssetTotals() {
+  var a = sumField(data.assets, "amount"), l = sumField(data.liabilities, "amount");
+  document.getElementById("asset-total").textContent = fmtNum(a);
+  document.getElementById("liability-total").textContent = fmtNum(l);
+  var net = document.getElementById("net-assets");
+  net.textContent = fmt(a - l);
+  net.style.color = a - l < 0 ? "#c0392b" : "#1f5f99";
+}
+
+/* ---------- 目標 ---------- */
+function renderGoal() {
+  document.getElementById("goal-target").value = data.goal.target;
+  document.getElementById("goal-current").value = data.goal.current;
+  document.getElementById("goal-years").value = data.goal.years;
+  document.getElementById("goal-rate").value = data.goal.rate;
+  updateGoal();
+}
+function updateGoal() {
+  var target = num(data.goal.target), current = num(data.goal.current);
+  var months = Math.round(num(data.goal.years) * 12);
+  var r = num(data.goal.rate) / 100 / 12;
+  var monthly = 0;
+  if (months > 0) {
+    var fvCurrent = current * Math.pow(1 + r, months);
+    var need = target - fvCurrent;
+    if (need > 0) {
+      monthly = r > 0 ? need * r / (Math.pow(1 + r, months) - 1) : need / months;
+    }
+  }
+  document.getElementById("goal-monthly").textContent = fmt(Math.ceil(monthly));
+}
+["target", "current", "years", "rate"].forEach(function (f) {
+  document.getElementById("goal-" + f).addEventListener("input", function (e) {
+    data.goal[f] = e.target.value; save(); updateGoal();
+  });
+});
+
+/* ---------- 共通：入力・追加・削除 ---------- */
+function listFor(kind) {
+  var m = monthData();
+  return { income: m.income, expense: m.expense, fixed: data.fixed,
+           annual: data.annual, asset: data.assets, liability: data.liabilities }[kind];
+}
+function refreshTotals(kind) {
+  if (kind === "income" || kind === "expense") updateMonthlyTotals();
+  else if (kind === "fixed") updateFixedTotals();
+  else if (kind === "annual") updateAnnualTotals();
+  else updateAssetTotals();
+}
+function renderAll() { renderMonthly(); renderFixed(); renderAnnual(); renderAssets(); renderGoal(); }
+
+document.querySelector("main").addEventListener("input", function (e) {
+  var tr = e.target.closest("tr[data-kind]");
+  if (!tr || !e.target.dataset.field) return;
+  var item = listFor(tr.dataset.kind).find(function (it) { return it.id === tr.dataset.id; });
+  if (!item) return;
+  item[e.target.dataset.field] = e.target.value;
+  save(); refreshTotals(tr.dataset.kind);
+});
+document.querySelector("main").addEventListener("change", function (e) {
+  if (e.target.tagName !== "SELECT") return;
+  var tr = e.target.closest("tr[data-kind]");
+  if (!tr) return;
+  var item = listFor(tr.dataset.kind).find(function (it) { return it.id === tr.dataset.id; });
+  if (!item) return;
+  item[e.target.dataset.field] = e.target.value;
+  save(); refreshTotals(tr.dataset.kind);
+});
+document.querySelector("main").addEventListener("click", function (e) {
+  var del = e.target.closest("[data-del]");
+  if (del) {
+    var tr = del.closest("tr[data-kind]");
+    var list = listFor(tr.dataset.kind);
+    var idx = list.findIndex(function (it) { return it.id === tr.dataset.id; });
+    if (idx >= 0) list.splice(idx, 1);
+    save(); renderAll();
+    return;
+  }
+  var add = e.target.closest("[data-add]");
+  if (add) {
+    var kind = add.dataset.add;
+    var blank = { id: uid(), name: "" };
+    if (kind === "income" || kind === "expense") { blank.budget = ""; blank.actual = ""; }
+    else if (kind === "fixed") { blank.cur = ""; blank.next = ""; }
+    else if (kind === "annual") { blank.month = 1; blank.amount = ""; }
+    else { blank.amount = ""; }
+    listFor(kind).push(blank);
+    save(); renderAll();
+  }
+});
+
+/* ---------- タブ ---------- */
+document.querySelectorAll("nav.tabs button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll("nav.tabs button").forEach(function (b) { b.classList.remove("active"); });
+    document.querySelectorAll(".tab-page").forEach(function (p) { p.classList.remove("active"); });
+    btn.classList.add("active");
+    document.getElementById("page-" + btn.dataset.tab).classList.add("active");
+    window.scrollTo(0, 0);
+  });
+});
+
+renderAll();
+</script>
+</body>
+</html>
