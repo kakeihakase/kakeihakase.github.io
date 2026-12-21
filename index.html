@@ -104,6 +104,7 @@
   .quick-add { display:flex; gap:4px; margin-top:4px; flex-wrap:wrap; }
   .quick-add button { border:1px solid #c9d6e4; background:#f7fbff; color:#1f5f99; border-radius:99px; padding:3px 8px; font-size:11.5px; font-weight:600; cursor:pointer; }
   .quick-add button:active { background:#1f5f99; color:#fff; }
+  .yearly { font-size:11px; color:#b45309; text-align:right; margin-top:2px; white-space:nowrap; }
   .trend-note { font-size:13px; color:#5b6b7c; text-align:center; margin-top:8px; line-height:1.7; }
   @media (max-width: 480px) {
     .summary .value { font-size: 15px; }
@@ -187,6 +188,7 @@
         <div class="box"><div class="label">削減額（年）</div><div class="value" id="fixed-save-year">0円</div></div>
         <div class="box"><div class="label">削減額（5年）</div><div class="value" id="fixed-save-5y">0円</div></div>
       </div>
+      <p class="note" style="text-align:center">固定費の年額換算：現在 <b id="fixed-cur-year">0円</b> ／ 見直し後 <b id="fixed-new-year">0円</b>（月額合計×12）</p>
     </div>
     <div class="card">
       <h2>固定費の見直し</h2>
@@ -197,7 +199,7 @@
       </table>
       <button class="add-btn" data-add="fixed">＋ 固定費項目を追加</button>
       <button class="tool-btn" id="fixed-to-monthly">見直し後の固定費を今月の支出予算に反映する</button>
-      <p class="note">固定費は「月額」ではなく「年額」で見ると効きます。月5,000円の削減は年60,000円です。反映ボタンは、同名の支出項目があれば予算を上書きし、なければ項目を追加します。</p>
+      <p class="note">各項目の下に年額換算（月額×12）を表示しています。固定費は「月額」ではなく「年額」で見ると効きます。月5,000円の削減は年60,000円です。反映ボタンは、同名の支出項目があれば予算を上書きし、なければ項目を追加します。</p>
     </div>
   </section>
 
@@ -535,8 +537,8 @@ function renderFixed() {
   data.fixed.forEach(function (it) {
     html += "<tr data-kind=\"fixed\" data-id=\"" + it.id + "\">"
       + "<td><input type=\"text\" data-field=\"name\" value=\"" + esc(it.name) + "\"></td>"
-      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"cur\" value=\"" + esc(it.cur) + "\"></td>"
-      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"next\" value=\"" + esc(it.next) + "\"></td>"
+      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"cur\" value=\"" + esc(it.cur) + "\"><div class=\"yearly\">年" + fmtNum(num(it.cur) * 12) + "円</div></td>"
+      + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"next\" value=\"" + esc(it.next) + "\"><div class=\"yearly\">年" + fmtNum((it.next === "" || it.next == null ? num(it.cur) : num(it.next)) * 12) + "円</div></td>"
       + "<td><button class=\"del-btn\" data-del aria-label=\"削除\">✕</button></td></tr>";
   });
   document.getElementById("fixed-body").innerHTML = html;
@@ -553,6 +555,8 @@ function updateFixedTotals() {
   document.getElementById("fixed-save-month").textContent = fmt(saveM);
   document.getElementById("fixed-save-year").textContent = fmt(saveM * 12);
   document.getElementById("fixed-save-5y").textContent = fmt(saveM * 60);
+  document.getElementById("fixed-cur-year").textContent = fmt(cur * 12);
+  document.getElementById("fixed-new-year").textContent = fmt(next * 12);
 }
 
 /* ---------- 年間 ---------- */
