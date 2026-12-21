@@ -112,6 +112,30 @@
   .quick-add button:active { background:#1f5f99; color:#fff; }
   .yearly { font-size:11px; color:#b45309; text-align:right; margin-top:2px; white-space:nowrap; }
   .trend-note { font-size:13px; color:#5b6b7c; text-align:center; margin-top:8px; line-height:1.7; }
+  .annual-cal-summary { font-size:13px; color:#5b6b7c; text-align:center; line-height:1.7; margin-bottom:10px; }
+  .annual-cal-summary b { color:#1f5f99; }
+  .annual-cal-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+  .annual-cal-month { border:1px solid #dde5ee; border-radius:10px; padding:9px 10px; background:#fbfdff; min-width:0; }
+  .annual-cal-month.is-heavy { background:#fff7ea; border-color:#f3d9ae; }
+  .annual-cal-month.is-peak { background:#fff1dc; border:1.5px solid #f09628; box-shadow:0 1px 4px rgba(240,150,40,.18); }
+  .annual-cal-month.is-current { outline:2px solid #7db3dd; outline-offset:-2px; }
+  .annual-cal-head { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+  .annual-cal-head .m { font-size:15px; font-weight:800; color:#1f5f99; }
+  .annual-cal-badge { font-size:10.5px; font-weight:700; border-radius:6px; padding:1px 6px; }
+  .annual-cal-badge.peak { background:#f09628; color:#fff; }
+  .annual-cal-badge.heavy { background:#fff3d6; color:#9a6a00; }
+  .annual-cal-badge.current { background:#eef4fa; color:#1f5f99; }
+  .annual-cal-bar { height:6px; background:#eef4fa; border-radius:99px; overflow:hidden; margin:7px 0 8px; }
+  .annual-cal-bar-fill { height:100%; background:#f09628; border-radius:99px; min-width:0; }
+  .annual-cal-items { list-style:none; font-size:12.5px; line-height:1.55; }
+  .annual-cal-items li { display:flex; justify-content:space-between; gap:8px; padding:2px 0; }
+  .annual-cal-items .name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .annual-cal-items .amt { white-space:nowrap; color:#5b6b7c; }
+  .annual-cal-items .amt.blank { color:#b45309; font-size:11.5px; }
+  .annual-cal-empty { font-size:12.5px; color:#9aa7b4; padding:2px 0; }
+  .annual-cal-total { display:flex; justify-content:space-between; border-top:1px solid #e3ebf3; margin-top:7px; padding-top:6px; font-size:13px; font-weight:700; }
+  .annual-cal-month.is-peak .annual-cal-total { color:#b45309; }
+  @media (max-width: 560px) { .annual-cal-grid { grid-template-columns:repeat(2, 1fr); } }
   @media (max-width: 480px) {
     .summary .value { font-size: 15px; }
     td input[type="number"], td input[type="text"], td select { font-size: 14px; padding: 7px 4px; }
@@ -219,6 +243,12 @@
         <div class="label">年間合計 <span id="annual-total">0円</span> ／ 毎月の積立目安</div>
         <div class="value" id="annual-monthly">0円</div>
       </div>
+    </div>
+    <div class="card">
+      <h2>年間支払いカレンダー</h2>
+      <div class="annual-cal-summary" id="annual-calendar-summary"></div>
+      <div class="annual-cal-grid" id="annual-calendar"></div>
+      <p class="note">下の表で項目を追加・変更すると、このカレンダーにもすぐ反映されます。金額が空欄の項目は0円として表示します。支払いが重なって合計が大きい月ほど、色とバーで目立つようにしています。</p>
     </div>
     <div class="card">
       <h2>年間支払い（税金・保険料など）</h2>
@@ -606,6 +636,61 @@ function updateAnnualTotals() {
   document.getElementById("annual-labels").innerHTML = labels;
   document.getElementById("annual-total").textContent = fmt(total);
   document.getElementById("annual-monthly").textContent = fmt(total / 12);
+  renderAnnualCalendar(byMonth, total);
+}
+function renderAnnualCalendar(byMonth, total) {
+  var grid = document.getElementById("annual-calendar");
+  var summary = document.getElementById("annual-calendar-summary");
+  if (!grid || !summary) return;
+  var groups = [];
+  for (var i = 0; i < 12; i++) groups.push([]);
+  (data.annual || []).forEach(function (it) {
+    var mo = Math.min(12, Math.max(1, Math.round(num(it.month)) || 1));
+    groups[mo - 1].push(it);
+  });
+  var max = Math.max.apply(null, byMonth.concat([0]));
+  var avg = total / 12;
+  var peakMonth = byMonth.indexOf(max);
+  var currentMonth = new Date().getMonth() + 1;
+  if (total > 0) {
+    summary.innerHTML = "年間合計 <b>" + fmt(total) + "</b> ／ 毎月の積立目安 <b>" + fmt(total / 12) + "</b>"
+      + "<br>一番支払いが重い月：<b>" + (peakMonth + 1) + "月（" + fmt(max) + "・" + groups[peakMonth].length + "件）</b>";
+  } else {
+    summary.innerHTML = "年間合計 <b>0円</b> ／ 毎月の積立目安 <b>0円</b>"
+      + "<br>下の表に金額を入力すると、支払いの山が見えるようになります。";
+  }
+  grid.innerHTML = groups.map(function (items, idx) {
+    var mo = idx + 1;
+    var monthTotal = byMonth[idx];
+    var isPeak = total > 0 && monthTotal === max && monthTotal > avg;
+    var isHeavy = !isPeak && monthTotal > 0 && monthTotal >= avg * 1.5;
+    var cls = "annual-cal-month" + (isPeak ? " is-peak" : isHeavy ? " is-heavy" : "")
+      + (mo === currentMonth ? " is-current" : "");
+    var badges = (isPeak ? "<span class=\"annual-cal-badge peak\">支払いの山</span>"
+        : isHeavy ? "<span class=\"annual-cal-badge heavy\">多め</span>" : "")
+      + (mo === currentMonth ? "<span class=\"annual-cal-badge current\">今月</span>" : "");
+    var sorted = items.slice().sort(function (a, b) { return num(b.amount) - num(a.amount); });
+    var body;
+    if (!sorted.length) {
+      body = "<div class=\"annual-cal-empty\">支払いなし</div>";
+    } else {
+      body = "<ul class=\"annual-cal-items\">" + sorted.map(function (it) {
+        var blank = it.amount === "" || it.amount == null || !isFinite(parseFloat(it.amount));
+        return "<li><span class=\"name\">" + esc((it.name || "").trim() || "（無名）") + "</span>"
+          + (blank
+              ? "<span class=\"amt blank\">金額未入力（0円）</span>"
+              : "<span class=\"amt\">" + fmt(num(it.amount)) + "</span>")
+          + "</li>";
+      }).join("") + "</ul>";
+    }
+    var width = max > 0 ? Math.round(monthTotal / max * 100) : 0;
+    return "<div class=\"" + cls + "\">"
+      + "<div class=\"annual-cal-head\"><span class=\"m\">" + mo + "月</span>" + badges + "</div>"
+      + "<div class=\"annual-cal-bar\"><div class=\"annual-cal-bar-fill\" style=\"width:" + width + "%\"></div></div>"
+      + body
+      + "<div class=\"annual-cal-total\"><span>合計</span><span>" + fmt(monthTotal) + "</span></div>"
+      + "</div>";
+  }).join("");
 }
 
 /* ---------- 資産 ---------- */
