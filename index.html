@@ -101,6 +101,10 @@
   .quiz-share-btn { display:block; width:100%; margin-top:12px; padding:12px; border:none; border-radius:9px; background:#000; color:#fff; font-size:15px; font-weight:700; cursor:pointer; text-decoration:none; text-align:center; }
   .quiz-cta { margin-top:12px; font-size:13.5px; line-height:1.9; text-align:left; }
   .quiz-cta a { color:#1f5f99; font-weight:600; }
+  .quick-add { display:flex; gap:4px; margin-top:4px; flex-wrap:wrap; }
+  .quick-add button { border:1px solid #c9d6e4; background:#f7fbff; color:#1f5f99; border-radius:99px; padding:3px 8px; font-size:11.5px; font-weight:600; cursor:pointer; }
+  .quick-add button:active { background:#1f5f99; color:#fff; }
+  .trend-note { font-size:13px; color:#5b6b7c; text-align:center; margin-top:8px; line-height:1.7; }
   @media (max-width: 480px) {
     .summary .value { font-size: 15px; }
     td input[type="number"], td input[type="text"], td select { font-size: 14px; padding: 7px 4px; }
@@ -148,6 +152,13 @@
       <div class="compare-line" id="prev-compare"></div>
     </div>
     <div class="card">
+      <h2>過去12か月の支出推移</h2>
+      <div class="bar-chart" id="trend-chart"></div>
+      <div class="bar-labels" id="trend-labels"></div>
+      <div class="trend-note" id="trend-summary"></div>
+      <p class="note">表示中の月までの12か月分です。月平均と一番多かった月が分かると、光熱費など季節で変わる支出の予算を立てやすくなります。</p>
+    </div>
+    <div class="card">
       <h2>収入</h2>
       <table>
         <thead><tr><th style="width:34%">項目</th><th>予算</th><th>実績</th><th style="width:28px"></th></tr></thead>
@@ -164,7 +175,7 @@
         <tfoot><tr class="total-row"><td>合計</td><td class="num" id="expense-budget-total">0</td><td class="num" id="expense-actual-total">0</td><td class="num" id="expense-remain-total">0</td><td></td></tr></tfoot>
       </table>
       <button class="add-btn" data-add="expense">＋ 支出項目を追加</button>
-      <p class="note">住居費率は、項目名に「住居」「家賃」「住宅」を含む支出の実績合計 ÷ 収入実績合計で計算します。</p>
+      <p class="note">項目名の下の「＋100」などのボタンで、実績にその金額をワンタップで足せます。買い物の直後にざっくり足していく使い方でもOKです。住居費率は、項目名に「住居」「家賃」「住宅」を含む支出の実績合計 ÷ 収入実績合計で計算します。</p>
     </div>
   </section>
 
@@ -407,7 +418,12 @@ function renderBudgetRows(tbodyId, items, kind) {
   items.forEach(function (it) {
     html += "<tr data-kind=\"" + kind + "\" data-id=\"" + it.id + "\">"
       + "<td><input type=\"text\" data-field=\"name\" value=\"" + esc(it.name) + "\">"
-      + (kind === "expense" ? budgetBadge(it) : "") + "</td>"
+      + (kind === "expense" ? budgetBadge(it)
+          + "<div class=\"quick-add\">"
+          + [100, 500, 1000, 5000].map(function (v) {
+              return "<button type=\"button\" data-quick=\"" + v + "\" aria-label=\"実績に" + v + "円を足す\">＋" + fmtNum(v) + "</button>";
+            }).join("")
+          + "</div>" : "") + "</td>"
       + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"budget\" value=\"" + esc(it.budget) + "\"></td>"
       + "<td><input type=\"number\" inputmode=\"numeric\" data-field=\"actual\" value=\"" + esc(it.actual) + "\"></td>"
       + (kind === "expense"
@@ -443,6 +459,7 @@ function updateMonthlyTotals() {
   document.getElementById("expense-remain-total").textContent = fmtNum(eb - ea);
   renderBreakdown(m, ea);
   renderPrevCompare(ia, ea, bal);
+  renderTrend();
 }
 function renderBreakdown(m, total) {
   var rows = m.expense.filter(function (it) { return num(it.actual) > 0; })
@@ -472,6 +489,36 @@ function renderPrevCompare(ia, ea, bal) {
   if (pea === 0 && pbal === 0) { el.textContent = ""; return; }
   function diff(v) { return (v > 0 ? "＋" : v < 0 ? "−" : "±") + fmtNum(Math.abs(v)) + "円"; }
   el.innerHTML = "前月と比べて：支出 " + diff(ea - pea) + " ／ 収支 " + diff(bal - pbal);
+}
+function renderTrend() {
+  var parts = data.month.split("-");
+  var baseY = parseInt(parts[0], 10), baseM = parseInt(parts[1], 10);
+  var rows = [];
+  for (var i = 11; i >= 0; i--) {
+    var d = new Date(baseY, baseM - 1 - i, 1);
+    var mk = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    var md = data.monthly[mk];
+    rows.push({ label: (d.getMonth() + 1) + "月", year: d.getFullYear(), month: d.getMonth() + 1,
+                value: md ? sumField(md.expense, "actual") : 0, has: !!md });
+  }
+  var withData = rows.filter(function (r) { return r.has && r.value > 0; });
+  var max = Math.max.apply(null, rows.map(function (r) { return r.value; }).concat([1]));
+  document.getElementById("trend-chart").innerHTML = rows.map(function (r) {
+    var h = Math.round(r.value / max * 88);
+    return "<div class=\"bar-col\"><div class=\"bar-val\">" + (r.value > 0 ? fmtNum(r.value) : "") + "</div>"
+      + "<div class=\"bar\" style=\"height:" + h + "px\"></div></div>";
+  }).join("");
+  document.getElementById("trend-labels").innerHTML =
+    rows.map(function (r) { return "<span>" + r.label + "</span>"; }).join("");
+  var summary = document.getElementById("trend-summary");
+  if (!withData.length) {
+    summary.textContent = "支出の実績を入力すると、ここに月ごとの推移が表示されます。";
+    return;
+  }
+  var avg = withData.reduce(function (s, r) { return s + r.value; }, 0) / withData.length;
+  var peak = withData.reduce(function (a, r) { return r.value > a.value ? r : a; }, withData[0]);
+  summary.innerHTML = "支出の月平均（実績のある" + withData.length + "か月）：<b>" + fmt(avg) + "</b>"
+    + " ／ 一番多かった月：" + peak.year + "年" + peak.month + "月（" + fmt(peak.value) + "）";
 }
 function shiftMonth(delta) {
   var parts = data.month.split("-");
@@ -644,6 +691,17 @@ document.querySelector("main").addEventListener("change", function (e) {
   save(); refreshTotals(tr.dataset.kind);
 });
 document.querySelector("main").addEventListener("click", function (e) {
+  var quick = e.target.closest("[data-quick]");
+  if (quick) {
+    var qtr = quick.closest("tr[data-kind]");
+    var qitem = listFor(qtr.dataset.kind).find(function (it) { return it.id === qtr.dataset.id; });
+    if (!qitem) return;
+    qitem.actual = num(qitem.actual) + num(quick.dataset.quick);
+    var actualInput = qtr.querySelector("input[data-field='actual']");
+    if (actualInput) actualInput.value = qitem.actual;
+    save(); updateMonthlyTotals(); updateExpenseRow(qtr, qitem);
+    return;
+  }
   var del = e.target.closest("[data-del]");
   if (del) {
     var tr = del.closest("tr[data-kind]");
