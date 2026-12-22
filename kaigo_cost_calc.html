@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>介護費用 年額換算ツール｜月額の内訳から年額・3年・5年を計算</title>
+<meta name="description" content="介護費用の月額内訳（自己負担・食費・居住費・日用品・医療費・交通費）を入力すると、月額合計・年額・3年分・5年分が分かる無料ツール。">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G72SLEMRQ5');
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; margin: 0; padding: 16px; background: #f0fdf4; color: #333; line-height: 1.7; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 1.4rem; color: #166534; margin: 8px 0 4px; }
+  .lead { font-size: .95rem; margin: 0 0 16px; }
+  .card { background: #fff; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; }
+  .row label { font-weight: bold; flex: 1; }
+  .row .unit { color: #666; font-size: .9rem; }
+  input[type=number] { width: 150px; font-size: 1.1rem; padding: 10px; border: 1px solid #ccc; border-radius: 8px; text-align: right; }
+  .result { background: #dcfce7; border-radius: 12px; padding: 16px; }
+  .result h2 { font-size: 1.1rem; margin: 0 0 8px; color: #166534; }
+  .result table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+  .result th, .result td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #86efac; }
+  .result td { text-align: right; font-weight: bold; white-space: nowrap; }
+  .note { font-size: .85rem; color: #555; }
+  .links a { display: block; background: #fff; border: 1px solid #86efac; border-radius: 10px; padding: 12px; margin: 8px 0; color: #166534; text-decoration: none; font-weight: bold; }
+  footer { font-size: .85rem; color: #666; margin-top: 24px; }
+  @media (max-width: 480px) { input[type=number] { width: 120px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>介護費用 年額換算ツール</h1>
+  <p class="lead">介護費用は、月額だけでなく「年額」で見ると家計への影響が分かりやすくなります。毎月の内訳を入れると、月額合計・年額・3年分・5年分を計算します。分からない項目は0のままで構いません。</p>
+
+  <div class="card">
+    <div class="row"><label for="c-service">介護保険サービスの自己負担</label><input type="number" id="c-service" min="0" value="0" inputmode="numeric"><span class="unit">円/月</span></div>
+    <div class="row"><label for="c-food">食費</label><input type="number" id="c-food" min="0" value="0" inputmode="numeric"><span class="unit">円/月</span></div>
+    <div class="row"><label for="c-housing">居住費・滞在費・家賃</label><input type="number" id="c-housing" min="0" value="0" inputmode="numeric"><span class="unit">円/月</span></div>
+    <div class="row"><label for="c-daily">日用品・おむつ代など</label><input type="number" id="c-daily" min="0" value="0" inputmode="numeric"><span class="unit">円/月</span></div>
+    <div class="row"><label for="c-medical">医療費・薬代</label><input type="number" id="c-medical" min="0" value="0" inputmode="numeric"><span class="unit">円/月</span></div>
+    <div class="row"><label for="c-transport">家族の交通費など</label><input type="number" id="c-transport" min="0" value="0" inputmode="numeric"><span class="unit">円/月</span></div>
+  </div>
+
+  <div class="result" aria-live="polite">
+    <h2>換算結果</h2>
+    <table>
+      <tr><th>月額合計</th><td id="r-month">0円</td></tr>
+      <tr><th>年額（月額×12）</th><td id="r-year">0円</td></tr>
+      <tr><th>3年分</th><td id="r-3y">0円</td></tr>
+      <tr><th>5年分</th><td id="r-5y">0円</td></tr>
+    </table>
+    <p class="note">入居一時金や住宅改修など、一時的にかかる費用は含まれていません。月額とは別に「最初にいくら必要か」も分けて考えると、見通しが立てやすくなります。</p>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1.05rem;margin-top:0;">ご利用にあたって</h2>
+    <p class="note">このツールは、入力された月額を年額などに換算するだけの一般的な計算ツールです。介護費用の実際の金額は、要介護度、利用するサービスや施設、負担割合（1割・2割・3割）、地域などによって大きく異なります。個別の費用の見通しや制度の対象可否の判断は行いません。</p>
+    <p class="note">高額介護サービス費や、施設の食費・居住費に関する補足給付など、負担を軽減する制度もあります。対象になるかどうかは、市区町村の窓口、地域包括支援センター、担当ケアマネジャー、利用予定の事業所へご相談ください。正確な金額は、見積りや重要事項説明書でご確認ください。</p>
+    <p class="note">入力した数字はこのブラウザの中だけで計算され、外部へ送信・保存されることはありません。</p>
+  </div>
+
+  <div class="links">
+    <a href="https://note.com/dandy_dunlin7434/m/ma94574300833">noteマガジン「親の介護の始め方」を読む</a>
+    <a href="https://kakeihakase.booth.pm/items/9469047">無料チェックリスト「介護保険申請チェックリスト」</a>
+    <a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+  </div>
+
+  <footer>家計博士｜親の介護の始め方</footer>
+</div>
+<script>
+  var ids = ['c-service', 'c-food', 'c-housing', 'c-daily', 'c-medical', 'c-transport'];
+  function fmt(n) { return n.toLocaleString('ja-JP') + '円'; }
+  function calc() {
+    var month = 0;
+    ids.forEach(function (id) {
+      var v = parseInt(document.getElementById(id).value, 10);
+      if (v && v > 0) month += v;
+    });
+    document.getElementById('r-month').textContent = fmt(month);
+    document.getElementById('r-year').textContent = fmt(month * 12);
+    document.getElementById('r-3y').textContent = fmt(month * 36);
+    document.getElementById('r-5y').textContent = fmt(month * 60);
+  }
+  ids.forEach(function (id) {
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  calc();
+</script>
+</body>
+</html>

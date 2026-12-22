@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>備蓄量計算ツール｜家族人数と日数から水・食料の必要量を計算</title>
+<meta name="description" content="家族の人数と備える日数（3日・7日）を入力するだけで、水・主食・主菜の備蓄必要量が分かる無料ツール。内閣府・農林水産省の目安に基づく一般的な計算です。">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G72SLEMRQ5');
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; margin: 0; padding: 16px; background: #fff7ed; color: #333; line-height: 1.7; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 1.4rem; color: #9a3412; margin: 8px 0 4px; }
+  .lead { font-size: .95rem; margin: 0 0 16px; }
+  .card { background: #fff; border: 1px solid #fed7aa; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label { display: block; font-weight: bold; margin: 12px 0 4px; }
+  input[type=number], select { width: 100%; font-size: 1.1rem; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+  .result { background: #ffedd5; border-radius: 12px; padding: 16px; }
+  .result h2 { font-size: 1.1rem; margin: 0 0 8px; color: #9a3412; }
+  .result table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+  .result th, .result td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #fdba74; }
+  .result td { text-align: right; font-weight: bold; white-space: nowrap; }
+  .note { font-size: .85rem; color: #555; }
+  .links a { display: block; background: #fff; border: 1px solid #fdba74; border-radius: 10px; padding: 12px; margin: 8px 0; color: #9a3412; text-decoration: none; font-weight: bold; }
+  footer { font-size: .85rem; color: #666; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>備蓄量計算ツール</h1>
+  <p class="lead">家族の人数と、備える日数を入れるだけで、水・主食・主菜の必要量が分かります。まずは3日分から、余裕があれば7日分（1週間分）を目安にしてください。</p>
+
+  <div class="card">
+    <label for="people">家族の人数（人）</label>
+    <input type="number" id="people" min="1" max="20" value="2" inputmode="numeric">
+    <label for="days">備える日数</label>
+    <select id="days">
+      <option value="3" selected>3日分（まずここから）</option>
+      <option value="7">7日分（1週間分）</option>
+    </select>
+  </div>
+
+  <div class="result" aria-live="polite">
+    <h2>必要量の目安</h2>
+    <table>
+      <tr><th>水（飲料・調理用）</th><td id="r-water">-</td></tr>
+      <tr><th>2リットルボトル換算</th><td id="r-bottles">-</td></tr>
+      <tr><th>主食（ご飯・麺・パンなど）</th><td id="r-staple">-</td></tr>
+      <tr><th>主菜・副菜（缶詰・レトルトなど）</th><td id="r-side">-</td></tr>
+    </table>
+    <p class="note" id="r-summary"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1.05rem;margin-top:0;">計算の目安について</h2>
+    <p class="note">内閣府・農林水産省などの公式情報で示されている目安をもとにしています。水は1人1日3リットル、食料は最低3日分・できれば1週間分が目安とされています。主食は1人1日3食分、主菜・副菜は1人1日2品分で計算しています。実際の必要量は、家族の年齢・体調・普段の食事量によって変わります。お子さんの分も大人と同じで計算すると、少し余裕ができます。</p>
+    <p class="note">常備薬・乳幼児用品・ペット用品などは、家庭ごとに別途ご用意ください。地域の災害リスクや避難情報は、市区町村のハザードマップ・防災案内でご確認ください。</p>
+    <p class="note">入力した数字はこのブラウザの中だけで計算され、外部へ送信・保存されることはありません。</p>
+  </div>
+
+  <div class="links">
+    <a href="https://note.com/dandy_dunlin7434/m/m221b29ff5d64">noteマガジン「防災と家計の備え」を読む</a>
+    <a href="https://kakeihakase.booth.pm/items/9469069">無料チェックリスト「防災備蓄チェックリスト」</a>
+    <a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+  </div>
+
+  <footer>家計博士｜防災と家計の備え</footer>
+</div>
+<script>
+  var peopleEl = document.getElementById('people');
+  var daysEl = document.getElementById('days');
+  function calc() {
+    var people = parseInt(peopleEl.value, 10);
+    if (!people || people < 1) people = 1;
+    if (people > 20) people = 20;
+    var days = parseInt(daysEl.value, 10);
+    var water = people * 3 * days;
+    var bottles = Math.ceil(water / 2);
+    var staple = people * 3 * days;
+    var side = people * 2 * days;
+    document.getElementById('r-water').textContent = water + 'リットル';
+    document.getElementById('r-bottles').textContent = bottles + '本';
+    document.getElementById('r-staple').textContent = staple + '食分';
+    document.getElementById('r-side').textContent = side + '品分';
+    document.getElementById('r-summary').textContent =
+      people + '人で' + days + '日分の場合の目安です。普段食べるものを少し多めに買い、食べたら買い足すローリングストックなら、期限切れを防ぎやすくなります。';
+  }
+  peopleEl.addEventListener('input', calc);
+  daysEl.addEventListener('change', calc);
+  calc();
+</script>
+</body>
+</html>
