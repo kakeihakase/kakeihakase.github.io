@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サブスク棚卸し計算｜月額を入れると年額と見直し目安が分かる</title>
+<meta name="description" content="契約中のサブスク月額を入力すると、年額合計と見直しの目安が分かる無料ツール。入力は保存されません。">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#fdf4ff;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#a21caf;margin:8px 0 4px}.lead{font-size:.95rem;margin:0 0 16px}
+.card{background:#fff;border:1px solid #f5d0fe;border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;font-weight:bold;margin:12px 0 4px}input{width:100%;font-size:1.1rem;padding:10px;border:1px solid #ccc;border-radius:8px}
+.result{background:#fae8ff;border-radius:12px;padding:16px}.result h2{font-size:1.1rem;margin:0 0 8px;color:#86198f}
+.result table{width:100%;border-collapse:collapse;font-size:1.05rem}.result th,.result td{text-align:left;padding:8px 4px;border-bottom:1px solid #f0abfc}
+.result td{text-align:right;font-weight:bold;white-space:nowrap}.note{font-size:.85rem;color:#555}
+.links a{display:block;background:#fff;border:1px solid #f0abfc;border-radius:10px;padding:12px;margin:8px 0;color:#a21caf;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>サブスク棚卸し計算</h1>
+<p class="lead">契約中のサブスクの月額を入れると、年額と見直しの目安が分かります。入力はブラウザ内のみで、外部へ送信・保存されません。</p>
+<div class="card">
+<label>動画配信（月額・円）</label><input type="number" id="a" min="0" value="0">
+<label>音楽配信（月額・円）</label><input type="number" id="b" min="0" value="0">
+<label>クラウド・アプリ（月額・円）</label><input type="number" id="c" min="0" value="0">
+<label>その他（月額・円）</label><input type="number" id="d" min="0" value="0">
+<label>契約している個数</label><input type="number" id="n" min="0" value="0">
+</div>
+<div class="result"><h2>計算結果</h2><table>
+<tr><th>月額合計</th><td id="m">0円</td></tr>
+<tr><th>年額合計</th><td id="y">0円</td></tr>
+<tr><th>5年分</th><td id="y5">0円</td></tr>
+</table><p id="advice" class="note"></p></div>
+<div class="card links">
+<a href="https://kakeihakase.booth.pm/items/9463021">無料チェックリスト「固定費チェックリスト」はこちら</a>
+<a href="https://kakeihakase.github.io/">無料の家計管理アプリを使う</a>
+<a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+</div>
+<p class="note">※一般的な考え方の紹介です。解約条件や料金は各サービスの公式情報でご確認ください。</p>
+</div>
+<script>
+function fmt(x){return x.toLocaleString('ja-JP')+'円';}
+function calc(){
+  var ids=['a','b','c','d'],m=0;
+  ids.forEach(function(id){m+=Math.max(0,parseInt(document.getElementById(id).value)||0);});
+  var n=Math.max(0,parseInt(document.getElementById('n').value)||0);
+  document.getElementById('m').textContent=fmt(m);
+  document.getElementById('y').textContent=fmt(m*12);
+  document.getElementById('y5').textContent=fmt(m*60);
+  var adv='';
+  if(m===0)adv='月額を入力すると年額が表示されます。';
+  else if(m<2000)adv='月額は小さめです。年1回の棚卸しで十分です。';
+  else if(m<5000)adv='使っていないものを1つ解約するだけで、年額で数千円〜1万円以上の差になります。直近1か月使っていないものから見直しましょう。';
+  else adv='年額にすると大きな金額です。契約個数（'+n+'個）のうち、直近1か月使っていないものを解約候補にしましょう。';
+  document.getElementById('advice').textContent=adv;
+}
+['a','b','c','d','n'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+</script>
+</body>
+</html>

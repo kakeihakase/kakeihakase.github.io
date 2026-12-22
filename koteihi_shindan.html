@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>固定費タイプ診断｜5つの質問で分かる、見直しの始め方</title>
+<meta name="description" content="5つの質問に答えるだけで、固定費のタイプと見直しの始め方が分かる無料診断。入力は保存されません。">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#eff6ff;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#1d4ed8;margin:8px 0 4px}.lead{font-size:.95rem;margin:0 0 16px}
+.card{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:16px}
+.q{font-weight:bold;margin:14px 0 6px}.opt{display:block;width:100%;text-align:left;font-size:1rem;padding:12px;margin:6px 0;border:1px solid #93c5fd;border-radius:10px;background:#fff;cursor:pointer}
+.opt.sel{background:#dbeafe;border-color:#1d4ed8;font-weight:bold}
+.result{background:#dbeafe;border-radius:12px;padding:16px;display:none}.result h2{font-size:1.15rem;margin:0 0 8px;color:#1e40af}
+.note{font-size:.85rem;color:#555}.links a{display:block;background:#fff;border:1px solid #93c5fd;border-radius:10px;padding:12px;margin:8px 0;color:#1d4ed8;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>固定費タイプ診断</h1>
+<p class="lead">5つの質問に答えると、固定費のタイプと「まず見直す場所」が分かります。入力はブラウザ内のみで、外部へ送信・保存されません。</p>
+<div class="card" id="quiz"></div>
+<div class="result" id="result"></div>
+<div class="card links">
+<a href="https://kakeihakase.booth.pm/items/9463021">無料チェックリスト「固定費チェックリスト」はこちら</a>
+<a href="https://kakeihakase.github.io/">無料の家計管理アプリを使う</a>
+<a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+</div>
+<p class="note">※一般的な考え方の紹介です。契約内容や料金は各社の公式情報でご確認ください。</p>
+</div>
+<script>
+var Q=[
+{q:"Q1. 携帯料金は月いくらくらい？",o:[["3,000円未満",0],["3,000〜6,000円",1],["6,000円以上／分からない",2]]},
+{q:"Q2. サブスク（動画・音楽など）は何個契約してる？",o:[["0〜1個",0],["2〜3個",1],["4個以上／把握していない",2]]},
+{q:"Q3. 保険料は月いくらくらい？",o:[["5,000円未満",0],["5,000〜15,000円",1],["15,000円以上／分からない",2]]},
+{q:"Q4. 車の維持費（ローン・保険・駐車場）は？",o:[["車なし／小さい",0],["月2万円くらい",1],["月3万円以上",2]]},
+{q:"Q5. 固定費を一覧にしたことはある？",o:[["ある（毎年見直す）",0],["一度だけある",1],["ない",2]]}
+];
+var ans=new Array(Q.length).fill(null);
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,i){
+  var d=document.createElement('div');d.className='q';d.textContent=item.q;quiz.appendChild(d);
+  item.o.forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];
+    b.onclick=function(){ans[i]=o[1];var sibs=b.parentNode.querySelectorAll('.opt');for(var k=0;k<sibs.length;k++)sibs[k].classList.remove('sel');b.classList.add('sel');show();};
+    var wrap=document.createElement('div');wrap.appendChild(b);quiz.appendChild(wrap);
+  });
+});
+function show(){
+  if(ans.indexOf(null)>=0)return;
+  var s=ans.reduce(function(a,b){return a+b;},0);
+  var t,body;
+  if(s<=3){t="タイプ：整っている型";body="固定費はよく管理できています。次は年1回の棚卸しを続けることと、貯蓄の仕組みづくりがおすすめです。";}
+  else if(s<=6){t="タイプ：あと一歩型";body="大きな無駄は少なめです。携帯料金とサブスクの2つを年額で見直すと、さらに軽くなります。";}
+  else{t="タイプ：見直し効果が大きい型";body="固定費に手つかずの部分が多そうです。まず一覧表を作り、携帯・サブスク・保険の順に1つずつ見直しましょう。月額ではなく年額で見ると効果が分かります。";}
+  var r=document.getElementById('result');
+  r.innerHTML="<h2>"+t+"（スコア "+s+" / 10）</h2><p>"+body+"</p><p>まずは無料チェックリストで一覧を作ってみてください。</p>";
+  r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
