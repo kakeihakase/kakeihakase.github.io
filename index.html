@@ -349,14 +349,14 @@
     <span class="note">※すでにブラウザで入力済みの方は、念のため先にバックアップを書き出してください（端末やブラウザにより保存場所が分かれる場合があります）。</span>
   </div>
   <div class="promo">
-    <b>家計博士の家計管理テンプレート（Excel）</b><br>
-    このアプリの元になった、黄色いセルに入力するだけで自動計算するExcelテンプレートを販売中です（980円）。<br>
-    ・note：<a href="https://note.com/dandy_dunlin7434/n/n72b65a5c3343?utm_source=kakei_app&utm_medium=referral&utm_campaign=main_202612&utm_content=footer_note" target="_blank" rel="noopener">有料記事で購入</a><br>
-    ・BOOTH：<a href="https://kakeihakase.booth.pm/items/9451976?utm_source=kakei_app&utm_medium=referral&utm_campaign=main_202612&utm_content=footer_booth" target="_blank" rel="noopener">ダウンロード商品ページ</a><br>
-    ・無料版：<a href="https://kakeihakase.booth.pm/items/9452668?utm_source=kakei_app&utm_medium=referral&utm_campaign=main_202612&utm_content=footer_free" target="_blank" rel="noopener">固定費見直しシート無料版で試す</a>
+    <b>Excelシートで、もっと詳しく管理したい方へ</b><br>
+    まずは気になる支出1つだけ、300円の入口シートから。手応えがあれば、家計全体を見る980円の本命シートへどうぞ。<br>
+    1. 300円の入口：<a data-slot="footer_300_subsuku" data-tier="300" href="https://kakeihakase.booth.pm/items/9495492?utm_source=kakei_app&utm_medium=referral&utm_campaign=funnel_202612&utm_content=footer_300_subsuku" target="_blank" rel="noopener">サブスク整理シート Excel 300円（BOOTH）</a>／<a data-slot="footer_300_links" data-tier="300" href="https://kakeihakase.github.io/links.html?utm_source=kakei_app&utm_medium=referral&utm_campaign=funnel_202612&utm_content=footer_300_links" target="_blank" rel="noopener">他の300円シートを見る</a><br>
+    2. 980円の本命：<a data-slot="footer_980_booth" data-tier="980" href="https://kakeihakase.booth.pm/items/9451976?utm_source=kakei_app&utm_medium=referral&utm_campaign=funnel_202612&utm_content=footer_980_booth" target="_blank" rel="noopener">固定費見直しシート Excel 980円（BOOTH）</a>／<a data-slot="footer_980_note" data-tier="980" href="https://note.com/dandy_dunlin7434/n/n72b65a5c3343?utm_source=kakei_app&utm_medium=referral&utm_campaign=funnel_202612&utm_content=footer_980_note" target="_blank" rel="noopener">noteで読んで購入</a><br>
+    ・買う前に試す：<a data-slot="footer_free" data-tier="0" href="https://kakeihakase.booth.pm/items/9452668?utm_source=kakei_app&utm_medium=referral&utm_campaign=funnel_202612&utm_content=footer_free" target="_blank" rel="noopener">固定費見直しシート無料版</a>
   </div>
   <p>※本アプリは家計管理の道具であり、税務・投資に関する助言ではありません。個別の保険・税務・投資の判断は、専門家への相談やご自身の責任でお願いします。入力データはこの端末のブラウザ内（localStorage）にのみ保存され、外部に送信されません。</p>
-<section class="kuma-guide kuma-next" aria-label="次の一手"><h2>次の一手</h2><p>まず固定費タイプ診断を1分だけやってみてください。次に、成長日記で一緒に続ける方法も見られます。</p><div class="kuma-steps"><a href="growth-diary.html">成長日記を見る</a><a href="links.html">リンク集</a><a href="poikatsu/">ポイ活入門</a></div></section><!--/kuma-popular-v1-->
+<section class="kuma-guide kuma-next" aria-label="次の一手"><h2>次の一手</h2><p>まず固定費タイプ診断を1分だけやってみてください。次に、成長日記で一緒に続ける方法も見られます。</p><div class="kuma-steps"><a data-slot="next_growth_diary" href="growth-diary.html?utm_source=kakei_app&utm_medium=referral&utm_campaign=funnel_202612&utm_content=next_growth_diary">成長日記を見る</a><a data-slot="next_links" href="links.html?utm_source=kakei_app&utm_medium=referral&utm_campaign=funnel_202612&utm_content=next_links">リンク集（300円シート一覧）</a><a data-slot="next_poikatsu" href="poikatsu/?utm_source=kakei_app&utm_medium=referral&utm_campaign=funnel_202612&utm_content=next_poikatsu">ポイ活入門</a></div></section><!--/kuma-popular-v1-->
 </footer>
 
 <nav class="tabs">
@@ -1089,10 +1089,12 @@ function renderQuiz() {
     + "<div class=\"quiz-scores\">" + scoreRows + "</div>"
     + "<a class=\"quiz-share-btn\" href=\"" + shareUrl + "\" target=\"_blank\" rel=\"noopener\">結果をXでシェアする</a>"
     + "<button class=\"quiz-start-btn\" data-quiz-goto-fixed>固定費タブで実際に見直してみる</button>"
-    + "<div class=\"quiz-cta\">もっと詳しく管理したい方へ：黄色いセルに入力するだけで自動計算する"
-    + "<b>家計管理テンプレート（Excel・980円）</b>も販売中です。<br>"
-    + "・<a href=\"https://note.com/dandy_dunlin7434/n/n72b65a5c3343?utm_source=kakei_app&utm_medium=quiz&utm_campaign=main_202612&utm_content=quiz_note\" target=\"_blank\" rel=\"noopener\">noteで購入</a>"
-    + "　・<a href=\"https://kakeihakase.booth.pm/items/9451976?utm_source=kakei_app&utm_medium=quiz&utm_campaign=main_202612&utm_content=quiz_booth\" target=\"_blank\" rel=\"noopener\">BOOTHで購入</a></div>"
+    + "<div class=\"quiz-cta\">診断で気になった支出から、まず1つだけ見直してみませんか。<br>"
+    + "1. <a data-slot=\"quiz_300_subsuku\" data-tier=\"300\" href=\"https://kakeihakase.booth.pm/items/9495492?utm_source=kakei_app&utm_medium=quiz&utm_campaign=funnel_202612&utm_content=quiz_300_subsuku\" target=\"_blank\" rel=\"noopener\">サブスク整理シート Excel 300円（BOOTH）</a>"
+    + "／<a data-slot=\"quiz_300_links\" data-tier=\"300\" href=\"https://kakeihakase.github.io/links.html?utm_source=kakei_app&utm_medium=quiz&utm_campaign=funnel_202612&utm_content=quiz_300_links\" target=\"_blank\" rel=\"noopener\">他の300円シート</a><br>"
+    + "2. 家計全体を見る本命：<a data-slot=\"quiz_980_booth\" data-tier=\"980\" href=\"https://kakeihakase.booth.pm/items/9451976?utm_source=kakei_app&utm_medium=quiz&utm_campaign=funnel_202612&utm_content=quiz_980_booth\" target=\"_blank\" rel=\"noopener\">固定費見直しシート Excel 980円（BOOTH）</a>"
+    + "／<a data-slot=\"quiz_980_note\" data-tier=\"980\" href=\"https://note.com/dandy_dunlin7434/n/n72b65a5c3343?utm_source=kakei_app&utm_medium=quiz&utm_campaign=funnel_202612&utm_content=quiz_980_note\" target=\"_blank\" rel=\"noopener\">noteで購入</a><br>"
+    + "・買う前に試す：<a data-slot=\"quiz_free\" data-tier=\"0\" href=\"https://kakeihakase.booth.pm/items/9452668?utm_source=kakei_app&utm_medium=quiz&utm_campaign=funnel_202612&utm_content=quiz_free\" target=\"_blank\" rel=\"noopener\">固定費見直しシート無料版</a></div>"
     + "<button class=\"quiz-back\" data-quiz-restart>↺ もう一度診断する</button>"
     + "</div>";
 }
@@ -1148,10 +1150,22 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 <script>
-document.querySelectorAll('a[href^="http"]').forEach(function(a){
-  a.addEventListener('click',function(){
-    if(typeof gtag!=='function')return;
-    gtag('event','outbound_click',{link_url:a.href,link_text:(a.innerText||'').trim().slice(0,80)});
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href]');
+  if(!a||typeof gtag!=='function')return;
+  var slot=a.getAttribute('data-slot')||'';
+  var tier=a.getAttribute('data-tier')||'';
+  var incoming=new URLSearchParams(window.location.search);
+  gtag('event','link_click',{
+    link_slot:slot,
+    price_tier:tier,
+    funnel_stage:tier==='300'?'entry_300':(tier==='980'?'main_980':(tier==='0'?'free':'other')),
+    link_url:a.href,
+    link_text:(a.innerText||'').trim().replace(/\s+/g,' ').slice(0,100),
+    incoming_utm_source:incoming.get('utm_source')||'',
+    incoming_utm_medium:incoming.get('utm_medium')||'',
+    incoming_utm_campaign:incoming.get('utm_campaign')||'',
+    incoming_utm_content:incoming.get('utm_content')||''
   });
 });
 </script>
