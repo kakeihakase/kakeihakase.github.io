@@ -351,8 +351,9 @@
   <div class="promo">
     <b>家計博士の家計管理テンプレート（Excel）</b><br>
     このアプリの元になった、黄色いセルに入力するだけで自動計算するExcelテンプレートを販売中です（980円）。<br>
-    ・note：<a href="https://note.com/dandy_dunlin7434/n/n72b65a5c3343?utm_source=app&utm_medium=referral" target="_blank" rel="noopener">有料記事で購入</a><br>
-    ・BOOTH：<a href="https://kakeihakase.booth.pm/items/9451976?utm_source=app&utm_medium=referral" target="_blank" rel="noopener">ダウンロード商品ページ</a>
+    ・note：<a href="https://note.com/dandy_dunlin7434/n/n72b65a5c3343?utm_source=kakei_app&utm_medium=referral&utm_campaign=main_202612&utm_content=footer_note" target="_blank" rel="noopener">有料記事で購入</a><br>
+    ・BOOTH：<a href="https://kakeihakase.booth.pm/items/9451976?utm_source=kakei_app&utm_medium=referral&utm_campaign=main_202612&utm_content=footer_booth" target="_blank" rel="noopener">ダウンロード商品ページ</a><br>
+    ・無料版：<a href="https://kakeihakase.booth.pm/items/9452668?utm_source=kakei_app&utm_medium=referral&utm_campaign=main_202612&utm_content=footer_free" target="_blank" rel="noopener">固定費見直しシート無料版で試す</a>
   </div>
   <p>※本アプリは家計管理の道具であり、税務・投資に関する助言ではありません。個別の保険・税務・投資の判断は、専門家への相談やご自身の責任でお願いします。入力データはこの端末のブラウザ内（localStorage）にのみ保存され、外部に送信されません。</p>
 <section class="kuma-guide kuma-next" aria-label="次の一手"><h2>次の一手</h2><p>まず固定費タイプ診断を1分だけやってみてください。次に、成長日記で一緒に続ける方法も見られます。</p><div class="kuma-steps"><a href="growth-diary.html">成長日記を見る</a><a href="links.html">リンク集</a></div></section><!--/kuma-popular-v1-->
@@ -1090,8 +1091,8 @@ function renderQuiz() {
     + "<button class=\"quiz-start-btn\" data-quiz-goto-fixed>固定費タブで実際に見直してみる</button>"
     + "<div class=\"quiz-cta\">もっと詳しく管理したい方へ：黄色いセルに入力するだけで自動計算する"
     + "<b>家計管理テンプレート（Excel・980円）</b>も販売中です。<br>"
-    + "・<a href=\"https://note.com/dandy_dunlin7434/n/n72b65a5c3343?utm_source=app&utm_medium=quiz\" target=\"_blank\" rel=\"noopener\">noteで購入</a>"
-    + "　・<a href=\"https://kakeihakase.booth.pm/items/9451976?utm_source=app&utm_medium=quiz\" target=\"_blank\" rel=\"noopener\">BOOTHで購入</a></div>"
+    + "・<a href=\"https://note.com/dandy_dunlin7434/n/n72b65a5c3343?utm_source=kakei_app&utm_medium=quiz&utm_campaign=main_202612&utm_content=quiz_note\" target=\"_blank\" rel=\"noopener\">noteで購入</a>"
+    + "　・<a href=\"https://kakeihakase.booth.pm/items/9451976?utm_source=kakei_app&utm_medium=quiz&utm_campaign=main_202612&utm_content=quiz_booth\" target=\"_blank\" rel=\"noopener\">BOOTHで購入</a></div>"
     + "<button class=\"quiz-back\" data-quiz-restart>↺ もう一度診断する</button>"
     + "</div>";
 }
@@ -1145,6 +1146,14 @@ if ("serviceWorker" in navigator) {
   });
   window.addEventListener("appinstalled", function () { if (card) card.hidden = true; });
 })();
+</script>
+<script>
+document.querySelectorAll('a[href^="http"]').forEach(function(a){
+  a.addEventListener('click',function(){
+    if(typeof gtag!=='function')return;
+    gtag('event','outbound_click',{link_url:a.href,link_text:(a.innerText||'').trim().slice(0,80)});
+  });
+});
 </script>
 </body>
 </html>
