@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>家計博士 リンク集｜まず無料アプリから</title>
-<meta name="description" content="家計簿が続かない人のための無料家計管理アプリ、成長日記、note記事への入口。登録不要でそのまま使える固定費見直しの道具から始められます。">
+<title>家計博士 リンク集｜300円の入口シートと無料アプリ</title>
+<meta name="description" content="まず300円のExcel入口シートで気になる支出だけ見える化。無料家計管理アプリ、成長日記、note記事への入口もまとめています。">
 <link rel="canonical" href="https://kakeihakase.github.io/links.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="家計博士 リンク集｜まず無料アプリから">
-<meta property="og:description" content="無料家計管理アプリ・成長日記・note記事・ポイ活入門への入口。登録不要でそのまま使えます。">
+<meta property="og:title" content="家計博士 リンク集｜300円の入口シートと無料アプリ">
+<meta property="og:description" content="300円Excel入口シート・無料家計管理アプリ・成長日記・note記事・ポイ活入門への入口。">
 <meta property="og:url" content="https://kakeihakase.github.io/links.html">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
@@ -41,6 +41,11 @@
   .card.primary .action{color:#fff;background:var(--green);border-radius:10px;padding:11px 14px;text-align:center}
   .trust .label{background:var(--gold-light);color:#92400e}
   .next .label{background:#eef2ff;color:#3730a3}
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px}
+  .picks a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);text-decoration:none;font-weight:700}
+  .picks a small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+  .picks .price{color:var(--gold);font-weight:800}
+  @media (max-width:480px){.picks{grid-template-columns:1fr}}
   .hint{margin:12px 2px 26px;color:var(--muted);font-size:14px}
   details{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:0 16px}
   summary{cursor:pointer;font-weight:800;color:var(--green-dark);padding:15px 2px}
@@ -55,30 +60,62 @@
 <header>
   <p class="eyebrow">家計簿が続かない人のための、固定費見直しと家計管理</p>
   <h1>家計博士 リンク集</h1>
-  <p class="lead">迷ったら、まず<strong>登録不要の無料アプリ</strong>から。ブラウザでそのまま使えます。</p>
+  <p class="lead">迷ったら、気になる支出だけ<strong>300円のExcel入口シート</strong>で見える化。無料アプリも登録不要でそのまま使えます。</p>
 </header>
 
 <main>
   <nav class="main-links" aria-label="おすすめの入口">
-    <a class="card primary" data-slot="primary_free_app" href="https://kakeihakase.github.io/">
-      <span class="label">1｜今すぐ無料で使う</span>
+    <a class="card primary" data-slot="primary_300_subsuku" href="https://kakeihakase.booth.pm/items/9495492">
+      <span class="label">1｜まず300円で1つだけ見直す</span>
+      <span class="title">サブスク整理シート Excel 300円</span>
+      <span class="desc">使っていない契約の月合計・年合計を自動計算。家計全体の前に、気になる支出1つから始められます。</span>
+      <span class="action">300円シートを見る（BOOTH）→</span>
+    </a>
+  </nav>
+
+  <nav class="picks" aria-label="300円入口シート">
+    <a data-slot="pick300_koteihi_hiritsu" href="https://kakeihakase.booth.pm/items/9497465">固定費比率チェックシート <span class="price">300円</span><small>固定費が手取りの何％か自動計算</small></a>
+    <a data-slot="pick300_sakidori" href="https://kakeihakase.booth.pm/items/9506715">先取り貯金シート <span class="price">300円</span><small>給料日に分ける月額と目標までの月数</small></a>
+    <a data-slot="pick300_shokuhi" href="https://kakeihakase.booth.pm/items/9459850">食費記録シート <span class="price">300円</span><small>1か月の食費・外食費を自動集計</small></a>
+    <a data-slot="pick300_keitai" href="https://kakeihakase.booth.pm/items/9472265">携帯料金見直し比較シート <span class="price">300円</span><small>月額・年額差と回収月数を自動計算</small></a>
+    <a data-slot="pick300_gaishoku" href="https://kakeihakase.booth.pm/items/9501808">外食費予算シート <span class="price">300円</span><small>月予算を週予算に分けて残りを自動計算</small></a>
+    <a data-slot="pick300_booth_top" href="https://kakeihakase.booth.pm/">BOOTHで300円シートを全部見る<small>テーマ別の入口シート一覧</small></a>
+  </nav>
+
+  <nav class="main-links" aria-label="無料と本命">
+    <a class="card" data-slot="primary_free_app" href="https://kakeihakase.github.io/">
+      <span class="label">2｜今すぐ無料で使う</span>
       <span class="title">無料の家計管理アプリ</span>
       <span class="desc">登録不要・ダウンロード不要。固定費タイプ診断つきで、スマホでもそのまま使えます。</span>
       <span class="action">無料アプリを開く →</span>
     </a>
 
+    <a class="card" data-slot="main_980_booth" href="https://kakeihakase.booth.pm/items/9451976">
+      <span class="label">3｜家計全体を見直す本命</span>
+      <span class="title">固定費見直しシート Excel 980円</span>
+      <span class="desc">300円シートで手応えがあったら、固定費と年間支払いカレンダーまでまとめて管理できます。無料お試し版もあります。</span>
+      <span class="action">980円シートを見る（BOOTH）→</span>
+    </a>
+
     <a class="card trust" data-slot="trust_growth_diary" href="https://kakeihakase.github.io/growth-diary.html">
-      <span class="label">2｜数字を公開しています</span>
+      <span class="label">4｜数字を公開しています</span>
       <span class="title">家計博士の成長日記</span>
       <span class="desc">副業収益を運用して1,000万円を目指す過程を、反応数や売上と一緒に日々記録しています。</span>
       <span class="action">成長日記を読む →</span>
     </a>
 
     <a class="card next" data-slot="next_note" href="https://note.com/dandy_dunlin7434">
-      <span class="label">3｜続きをじっくり読む</span>
+      <span class="label">5｜続きをじっくり読む</span>
       <span class="title">note｜家計博士</span>
       <span class="desc">固定費・介護・防災などの記事を毎日投稿中。気になるテーマから読めます。</span>
       <span class="action">note記事を見る →</span>
+    </a>
+
+    <a class="card" data-slot="main_poikatsu" href="https://kakeihakase.github.io/poikatsu/">
+      <span class="label">6｜ポイントの比べ方入門</span>
+      <span class="title">ポイ活のすすめ（無料）</span>
+      <span class="desc">ポイントをためる・使う比べ方、始め方3手順、有効期限チェックを整理しています。</span>
+      <span class="action">ポイ活入門を読む →</span>
     </a>
   </nav>
 
