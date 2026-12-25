@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>備蓄計算ウィジェット（目安）｜家計博士</title>
+<meta name="description" content="人数と日数から、水・食料・携帯トイレの備蓄量の目安をブラウザ内だけで計算します。入力内容は外部に送信されません。">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1f2937;
+    --muted: #4b5563;
+    --line: #d8dee6;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --soft: #eff6ff;
+    --page: #f8fafc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 40px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
+      "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  .kh-page-note {
+    max-width: 480px;
+    margin: 0 auto 12px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* ===== ここからウィジェット本体（埋め込み時はこの範囲をコピー） ===== */
+  #kh-bichiku-widget {
+    box-sizing: border-box;
+    max-width: 480px;
+    margin: 16px auto;
+    padding: 20px;
+    border: 1px solid var(--line, #d8dee6);
+    border-radius: 12px;
+    color: #1f2937;
+    background: #ffffff;
+    line-height: 1.6;
+    font-family: sans-serif;
+  }
+  #kh-bichiku-widget .kh-bichiku-title { font-weight: 700; font-size: 20px; margin: 0 0 4px; }
+  #kh-bichiku-widget .kh-bichiku-lead { font-size: 13px; color: #4b5563; margin: 0 0 16px; }
+  #kh-bichiku-widget label.kh-bichiku-field { display: block; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+  #kh-bichiku-widget input[type="number"],
+  #kh-bichiku-widget select {
+    display: block; width: 100%; box-sizing: border-box; margin-top: 4px;
+    padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 16px; background: #ffffff; color: #1f2937;
+  }
+  #kh-bichiku-widget input[type="number"]:focus,
+  #kh-bichiku-widget select:focus { outline: 3px solid #bfdbfe; border-color: #2563eb; }
+  #kh-bichiku-widget .kh-bichiku-pet { display: block; font-size: 14px; margin-bottom: 16px; cursor: pointer; }
+  #kh-bichiku-widget .kh-bichiku-pet input { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+  #kh-bichiku-widget button {
+    display: block; width: 100%; padding: 12px; border-radius: 8px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  #kh-bichiku-calc { border: 0; background: #2563eb; color: #ffffff; }
+  #kh-bichiku-calc:hover { background: #1d4ed8; }
+  #kh-bichiku-calc:focus-visible,
+  #kh-bichiku-copy:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+  #kh-bichiku-result { margin-top: 16px; font-size: 15px; }
+  #kh-bichiku-result .kh-bichiku-summary {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 12px; font-weight: 700; margin-bottom: 10px;
+  }
+  #kh-bichiku-result ul { margin: 0; padding-left: 1.3em; }
+  #kh-bichiku-result li { margin: 4px 0; }
+  #kh-bichiku-result .kh-bichiku-error { color: #b91c1c; font-weight: 700; }
+  #kh-bichiku-copy {
+    display: none; margin-top: 12px; padding: 10px;
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #1f2937; font-size: 14px;
+  }
+  #kh-bichiku-widget .kh-bichiku-note { margin-top: 14px; font-size: 12px; color: #6b7280; }
+  /* ===== ここまでウィジェット本体 ===== */
+
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .kh-page-note, #kh-bichiku-calc, #kh-bichiku-copy { display: none !important; }
+    #kh-bichiku-widget { border: 0; margin: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<p class="kh-page-note">家計博士の無料計算ツールです。入力内容は外部に送信されません。目安は首相官邸・内閣府等の家庭備蓄の案内（水1人1日3L・最低3日分、できれば1週間分）に基づきます（2026-12-25確認）。<br><a href="tools.html">無料計算ツール一覧へ戻る</a></p>
+
+<!-- 家計博士 備蓄計算ウィジェット v0.1（無料・入力データは外部送信されません） -->
+<div id="kh-bichiku-widget">
+  <p class="kh-bichiku-title">備蓄計算（目安）</p>
+  <p class="kh-bichiku-lead">人数と日数を入れると、水・食料・トイレの必要量の目安が出ます。入力内容は外部に送信されません。</p>
+
+  <label class="kh-bichiku-field" for="kh-bichiku-people">人数（人）
+    <input id="kh-bichiku-people" type="number" min="1" max="20" step="1" value="2" inputmode="numeric">
+  </label>
+
+  <label class="kh-bichiku-field" for="kh-bichiku-days">備える日数
+    <select id="kh-bichiku-days">
+      <option value="3" selected>3日分（最低限）</option>
+      <option value="7">7日分（推奨）</option>
+      <option value="14">14日分（余裕を持つ場合）</option>
+    </select>
+  </label>
+
+  <label class="kh-bichiku-pet" for="kh-bichiku-pet">
+    <input id="kh-bichiku-pet" type="checkbox">ペットがいる（ペット用の水・フードを別に用意）
+  </label>
+
+  <button id="kh-bichiku-calc" type="button">計算する</button>
+
+  <div id="kh-bichiku-result" aria-live="polite"></div>
+  <button id="kh-bichiku-copy" type="button">結果をコピーする</button>
+
+  <div class="kh-bichiku-note">
+    ※水は1人1日3L（飲料・調理用）、食料は1日3食、携帯トイレは1人1日5回を目安に計算しています。
+    乳幼児・高齢者・服薬中の方は、ミルク・離乳食・常備薬などを別に用意してください。あくまで目安です。<br>
+    提供: 家計博士
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // 計算ライブラリ案（12_計算ライブラリ.md）の bichikuNeeds と同じ計算式・同じ戻り値。
+  // 水1人1日3L・食料1日3食・携帯トイレ1人1日5回という一般的な目安による概算。
+  function bichikuNeeds(people, days) {
+    if (!Number.isInteger(people) || people < 1) {
+      throw new RangeError("people must be a positive integer");
+    }
+    if (!Number.isInteger(days) || days < 1) {
+      throw new RangeError("days must be a positive integer");
+    }
+    var waterLiters = people * days * 3;
+    return {
+      waterLiters: waterLiters,
+      waterBottles2L: Math.ceil(waterLiters / 2),
+      meals: people * days * 3,
+      toiletUses: people * days * 5
+    };
+  }
+
+  // Node 等での構文・計算検証用（ブラウザでは何もしない）。
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { bichikuNeeds: bichikuNeeds };
+  }
+  if (typeof document === "undefined") {
+    return;
+  }
+
+  var peopleEl = document.getElementById("kh-bichiku-people");
+  var daysEl = document.getElementById("kh-bichiku-days");
+  var petEl = document.getElementById("kh-bichiku-pet");
+  var resultEl = document.getElementById("kh-bichiku-result");
+  var copyBtn = document.getElementById("kh-bichiku-copy");
+  var calcBtn = document.getElementById("kh-bichiku-calc");
+  var lastText = "";
+
+  function showError(message) {
+    lastText = "";
+    resultEl.innerHTML = "";
+    var p = document.createElement("p");
+    p.className = "kh-bichiku-error";
+    p.textContent = message;
+    resultEl.appendChild(p);
+    copyBtn.style.display = "none";
+  }
+
+  function calc() {
+    var people = Number(peopleEl.value);
+    var days = Number(daysEl.value);
+
+    if (!Number.isInteger(people) || people < 1 || people > 20 || !Number.isInteger(days) || days < 1) {
+      showError("人数は1〜20人で入力してください。");
+      return;
+    }
+
+    var needs = bichikuNeeds(people, days);
+    var lines = [
+      "水: " + needs.waterLiters + "L（2Lペットボトル約" + needs.waterBottles2L + "本）",
+      "食料: " + needs.meals + "食分（主食・主菜を組み合わせて）",
+      "携帯トイレ: " + needs.toiletUses + "回分"
+    ];
+    if (petEl.checked) {
+      lines.push("ペット用: 水とフードを同じ日数分、別に用意");
+    }
+
+    var heading = people + "人 × " + days + "日分の目安";
+    lastText = [heading].concat(lines.map(function (line) { return "・" + line; })).join("\n");
+
+    resultEl.innerHTML = "";
+    var summary = document.createElement("div");
+    summary.className = "kh-bichiku-summary";
+    summary.textContent = heading;
+    resultEl.appendChild(summary);
+
+    var ul = document.createElement("ul");
+    lines.forEach(function (line) {
+      var li = document.createElement("li");
+      li.textContent = line;
+      ul.appendChild(li);
+    });
+    resultEl.appendChild(ul);
+
+    copyBtn.style.display = "block";
+    copyBtn.textContent = "結果をコピーする";
+  }
+
+  calcBtn.addEventListener("click", calc);
+  peopleEl.addEventListener("input", calc);
+  daysEl.addEventListener("change", calc);
+  petEl.addEventListener("change", calc);
+
+  copyBtn.addEventListener("click", function () {
+    if (!lastText) {
+      return;
+    }
+    function done() {
+      copyBtn.textContent = "コピーしました";
+      setTimeout(function () { copyBtn.textContent = "結果をコピーする"; }, 2000);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = lastText;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        done();
+      } catch (e) {
+        copyBtn.textContent = "コピーできませんでした";
+      }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastText).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  calc(); // 初期表示（2人×3日）
+})();
+</script>
+<!-- /家計博士 備蓄計算ウィジェット -->
+
+</body>
+</html>
