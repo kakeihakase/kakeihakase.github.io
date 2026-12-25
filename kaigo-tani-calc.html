@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>介護報酬 単位数→円 換算ツール（目安）</title><link rel="canonical" href="https://kakeihakase.github.io/kaigo-tani-calc.html"><meta property="og:title" content="介護報酬 単位数→円 換算ツール（目安）"><meta property="og:url" content="https://kakeihakase.github.io/kaigo-tani-calc.html"><meta property="og:type" content="website"><meta property="og:description" content="単位数と1単位あたり単価、自己負担割合から介護報酬の金額と自己負担額の目安を計算する無料ツール。入力はブラウザ内だけで処理されます。">
+<meta name="description" content="単位数と1単位あたり単価、自己負担割合から介護報酬の金額と自己負担額の目安を計算する無料ツール。入力はブラウザ内だけで処理されます。">
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#fff7ed;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#c2410c;margin:8px 0 4px}.lead{font-size:.95rem}
+.card{background:#fff;border:1px solid #fed7aa;border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}.row label{font-weight:bold;flex:1}
+input[type=number],select{width:170px;font-size:1.1rem;padding:10px;border:1px solid #ccc;border-radius:8px;text-align:right}
+.result{background:#ffedd5;border-radius:12px;padding:16px}.result table{width:100%;border-collapse:collapse}
+.result td{padding:8px 4px;border-bottom:1px solid #fdba74}.result td:last-child{text-align:right;font-weight:bold}
+.note{font-size:.85rem;color:#555}a{color:#c2410c}
+</style></head><body><div class="wrap">
+<h1>介護報酬 単位数→円 換算ツール（目安）</h1>
+<p class="lead">単位数と、地域・サービスで決まる1単位あたり単価を入れると、報酬額と自己負担額の目安が分かります。<strong>入力はサーバーへ送信されません。</strong></p>
+<div class="card">
+<div class="row"><label for="tani">単位数（単位／月）</label><input type="number" id="tani" value="10000" min="0" step="100"></div>
+<div class="row"><label for="price">1単位あたり単価（円）</label><input type="number" id="price" value="10" min="0" step="0.01"></div>
+<div class="row"><label for="ratio">自己負担割合</label>
+<select id="ratio"><option value="0.1">1割</option><option value="0.2">2割</option><option value="0.3">3割</option></select></div>
+</div>
+<div class="result"><table>
+<tr><td>報酬額（目安）</td><td id="rTotal">-</td></tr>
+<tr><td>自己負担額（目安）</td><td id="rSelf">-</td></tr>
+<tr><td>保険給付額（目安）</td><td id="rIns">-</td></tr>
+</table></div>
+<p class="note">※<strong>目安</strong>です。実際の単価は地域区分とサービス種別で異なり、加算・減算、支給限度額、食費・居住費などの自己負担（保険外）が別にかかる場合があります。正確な金額はケアマネジャー・事業所へご確認ください。</p>
+<p class="note">関連：<a href="tools.html">無料計算ツール一覧</a>／<a href="https://kakeihakase.github.io/kaigo-cost.html">介護費用 年額換算ツール</a></p>
+</div>
+<script>
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+function calc(){
+  const total=(+tani.value||0)*(+price.value||0), self=total*(+ratio.value);
+  rTotal.textContent=yen(total); rSelf.textContent=yen(self); rIns.textContent=yen(total-self);
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
+</script><p style="text-align:center"><a href="https://kakeihakase.github.io/links.html">家計博士リンク集へ戻る</a></p>
+</body></html>

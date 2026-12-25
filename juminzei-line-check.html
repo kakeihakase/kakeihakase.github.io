@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>住民税非課税ライン 目安チェック｜合計所得金額で確認</title><link rel="canonical" href="https://kakeihakase.github.io/juminzei-line-check.html"><meta property="og:title" content="住民税非課税ライン 目安チェック｜合計所得金額で確認"><meta property="og:url" content="https://kakeihakase.github.io/juminzei-line-check.html"><meta property="og:type" content="website"><meta property="og:description" content="合計所得金額を入力すると、住民税非課税の目安ライン（障害者等の特例135万円など）との差が分かる無料ツール。入力はブラウザ内だけで処理されます。">
+<meta name="description" content="合計所得金額を入力すると、住民税非課税の目安ライン（障害者等の特例135万円など）との差が分かる無料ツール。入力はブラウザ内だけで処理されます。">
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#eff6ff;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#1d4ed8;margin:8px 0 4px}.lead{font-size:.95rem}
+.card{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}.row label{font-weight:bold;flex:1}
+input[type=number],select{width:190px;font-size:1.05rem;padding:10px;border:1px solid #ccc;border-radius:8px;text-align:right}
+.result{background:#dbeafe;border-radius:12px;padding:16px;font-size:1.05rem}
+.note{font-size:.85rem;color:#555}a{color:#1d4ed8}
+</style></head><body><div class="wrap">
+<h1>住民税非課税ライン 目安チェック</h1>
+<p class="lead">年間の<strong>合計所得金額</strong>（給与収入そのものではなく、給与所得控除などを引いた後の所得）を入れると、非課税ラインの目安との差が分かります。<strong>入力はサーバーへ送信されません。</strong></p>
+<div class="card">
+<div class="row"><label for="income">合計所得金額（円／年）</label><input type="number" id="income" value="1000000" min="0" step="10000"></div>
+<div class="row"><label for="kind">当てはまる区分</label>
+<select id="kind">
+<option value="1350000">障害者・未成年・寡婦・ひとり親（特例：135万円）</option>
+<option value="450000">単身・扶養なし（所得割の目安：45万円※自治体差あり）</option>
+<option value="380000">単身・扶養なし（均等割の目安：38万円※自治体差あり）</option>
+</select></div>
+</div>
+<div class="result" id="result">-</div>
+<p class="note">※<strong>目安</strong>です。非課税ラインは自治体の級地、扶養人数、所得の種類、年度の制度改正で変わります。障害年金など非課税所得は合計所得金額に含まれません。最終判断はお住まいの市区町村の住民税担当窓口・税理士へご確認ください。</p>
+<p class="note">関連：<a href="tools.html">無料計算ツール一覧</a>／<a href="https://kakeihakase.github.io/koteihi-shindan.html">固定費タイプ診断</a></p>
+</div>
+<script>
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+function calc(){
+  const inc=+document.getElementById('income').value||0;
+  const line=+document.getElementById('kind').value;
+  const diff=line-inc;
+  result.innerHTML = diff>=0
+    ? 'ライン（'+yen(line)+'）まで、あと <strong>'+yen(diff)+'</strong> の余裕がある目安です。'
+    : 'ライン（'+yen(line)+'）を <strong>'+yen(-diff)+'</strong> 超えている目安です。課税される可能性があります。';
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
+</script><p style="text-align:center"><a href="https://kakeihakase.github.io/links.html">家計博士リンク集へ戻る</a></p>
+</body></html>

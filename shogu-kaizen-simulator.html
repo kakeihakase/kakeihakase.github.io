@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>処遇改善加算シミュレーター（目安）｜月額・年額・1人あたりを試算</title><link rel="canonical" href="https://kakeihakase.github.io/shogu-kaizen-simulator.html"><meta property="og:title" content="処遇改善加算シミュレーター（目安）｜月額・年額・1人あたりを試算"><meta property="og:url" content="https://kakeihakase.github.io/shogu-kaizen-simulator.html"><meta property="og:type" content="website"><meta property="og:description" content="介護報酬月額と加算率から処遇改善加算の月額・年額・対象職員1人あたりの目安を計算する無料ツール。入力はブラウザ内だけで処理され、サーバーへ送信されません。">
+<meta name="description" content="介護報酬月額と加算率から処遇改善加算の月額・年額・対象職員1人あたりの目安を計算する無料ツール。入力はブラウザ内だけで処理され、サーバーへ送信されません。">
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#f0fdf4;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#166534;margin:8px 0 4px}.lead{font-size:.95rem}
+.card{background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}.row label{font-weight:bold;flex:1}
+input[type=number]{width:170px;font-size:1.1rem;padding:10px;border:1px solid #ccc;border-radius:8px;text-align:right}
+.result{background:#dcfce7;border-radius:12px;padding:16px}.result table{width:100%;border-collapse:collapse}
+.result td{padding:8px 4px;border-bottom:1px solid #86efac}.result td:last-child{text-align:right;font-weight:bold;white-space:nowrap}
+.note{font-size:.85rem;color:#555}a{color:#166534}
+</style></head><body><div class="wrap">
+<h1>処遇改善加算シミュレーター（目安）</h1>
+<p class="lead">月の介護報酬総額（加算の算定基礎となる額）と加算率を入れると、加算額の月額・年額と、対象職員1人あたりの平均の目安が分かります。<strong>入力内容はこのブラウザの中だけで計算され、サーバーへ送信されません。</strong></p>
+<div class="card">
+<div class="row"><label for="base">月の介護報酬総額（円）</label><input type="number" id="base" value="3000000" min="0" step="10000"></div>
+<div class="row"><label for="rate">加算率（％）※自事業所の率を入力</label><input type="number" id="rate" value="10" min="0" step="0.1"></div>
+<div class="row"><label for="staff">配分対象職員数（人）</label><input type="number" id="staff" value="10" min="1" step="1"></div>
+<div class="row"><label for="ratio">賃金改善に充てる割合（％）</label><input type="number" id="ratio" value="100" min="0" max="100" step="1"></div>
+</div>
+<div class="result"><table>
+<tr><td>加算額（月額・目安）</td><td id="rMonth">-</td></tr>
+<tr><td>加算額（年額・目安）</td><td id="rYear">-</td></tr>
+<tr><td>賃金改善に充てる額（月額）</td><td id="rWage">-</td></tr>
+<tr><td>対象職員1人あたり（月平均）</td><td id="rPer">-</td></tr>
+<tr><td>対象職員1人あたり（年平均）</td><td id="rPerYear">-</td></tr>
+</table></div>
+<p class="note">※これは単純計算による<strong>目安</strong>です。実際の加算率はサービス種別・加算区分・年度で異なり、算定基礎や配分ルール、計画書・実績報告の要件があります。正確な率は最新の告示・自治体案内でご確認ください。本ツールは計算結果を保証するものではありません。</p>
+<p class="note">関連ツール：<a href="tools.html">無料計算ツール一覧</a>／<a href="https://kakeihakase.github.io/kaigo-cost.html">介護費用 年額換算ツール</a></p>
+</div>
+<script>
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+function calc(){
+  const base=+document.getElementById('base').value||0;
+  const rate=(+document.getElementById('rate').value||0)/100;
+  const staff=Math.max(1,+document.getElementById('staff').value||1);
+  const ratio=(+document.getElementById('ratio').value||0)/100;
+  const month=base*rate, wage=month*ratio;
+  rMonth.textContent=yen(month); rYear.textContent=yen(month*12);
+  rWage.textContent=yen(wage); rPer.textContent=yen(wage/staff);
+  rPerYear.textContent=yen(wage/staff*12);
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));calc();
+</script><p style="text-align:center"><a href="https://kakeihakase.github.io/links.html">家計博士リンク集へ戻る</a></p>
+</body></html>
