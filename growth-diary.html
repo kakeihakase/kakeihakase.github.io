@@ -26,9 +26,6 @@ main{max-width:760px;margin:0 auto;padding:20px 14px 32px}
 .goal{text-align:center}
 .goal .now{font-size:40px;font-weight:800;color:#0B5442;line-height:1.2}
 .goal .target{font-size:15px;color:#5b6b64}
-.track{background:#e3efe9;border-radius:99px;height:22px;overflow:hidden;margin:16px 0 8px}
-.fill{height:100%;width:0%;background:linear-gradient(90deg,#0B5442,#E8B84B);border-radius:99px}
-.pct{font-weight:700;color:#0B5442}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .box{background:#eef5f1;border-radius:10px;padding:12px 6px;text-align:center}
 .box .k{font-size:12px;color:#5b6b64}
@@ -67,15 +64,14 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 28px}
 <h1>家計博士の成長日記</h1>
 <p>2026年12月20日に始めた副業の歩みと改良を記録し、<br>副業で得たお金を運用して1,000万円を達成するまで、<br>見る人と一緒に頑張る日記です。</p>
 </header>
-<!--kuma-popular-v1--><style data-kuma-popular>.kuma-guide{max-width:1080px;margin:16px auto;padding:16px 18px;background:#fff;border:2px solid #0b5442;border-radius:16px;color:#1f2937;line-height:1.7;font-size:16px}.kuma-guide h2{font-size:20px;margin:0 0 8px;color:#0b5442;border:0;padding:0}.kuma-guide p{margin:6px 0}.kuma-steps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.kuma-steps a,.kuma-steps span{flex:1 1 150px;text-align:center;padding:10px 8px;border-radius:12px;background:#ecfdf5;color:#065f46;font-weight:700;text-decoration:none;border:1px solid #a7f3d0}.kuma-bars{margin:10px 0}.kuma-bar{display:flex;align-items:center;gap:8px;margin:6px 0}.kuma-bar b{width:110px;font-size:14px}.kuma-bar i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#0b5442,#f59e0b)}.kuma-next{border-color:#b45309;background:#fffbeb}.kuma-next h2{color:#92400e}</style><section class="kuma-guide" aria-label="このページの案内"><h2>誰向け？</h2><p>家計を整えたい人、副業を始めたい人、コツコツ積み上げたい人向けです。売上0円からの記録をそのまま公開しています。</p><div class="kuma-bars" aria-label="比べ方"><div class="kuma-bar"><b>売上</b><i style="width:5%"></i></div><div class="kuma-bar"><b>改良</b><i style="width:60%"></i></div><div class="kuma-bar"><b>継続</b><i style="width:80%"></i></div></div><div class="kuma-steps"><span>1 現在地を見る</span><span>2 改良の歩み</span><span>3 運用の考え方</span></div></section>
+<!--kuma-popular-v1--><style data-kuma-popular>.kuma-guide{max-width:1080px;margin:16px auto;padding:16px 18px;background:#fff;border:2px solid #0b5442;border-radius:16px;color:#1f2937;line-height:1.7;font-size:16px}.kuma-guide h2{font-size:20px;margin:0 0 8px;color:#0b5442;border:0;padding:0}.kuma-guide p{margin:6px 0}.kuma-steps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.kuma-steps a,.kuma-steps span{flex:1 1 150px;text-align:center;padding:10px 8px;border-radius:12px;background:#ecfdf5;color:#065f46;font-weight:700;text-decoration:none;border:1px solid #a7f3d0}.kuma-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.kuma-fact{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px;text-align:center}.kuma-fact b{display:block;font-size:18px;color:#0b5442}.kuma-fact span{display:block;font-size:12px;color:#374151;line-height:1.5}@media(max-width:560px){.kuma-facts{grid-template-columns:1fr}}.kuma-next{border-color:#b45309;background:#fffbeb}.kuma-next h2{color:#92400e}</style><section class="kuma-guide" aria-label="このページの案内"><h2>誰向け？</h2><p>家計を整えたい人、副業を始めたい人、コツコツ積み上げたい人向けです。売上0円からの記録をそのまま公開しています。</p><div class="kuma-facts" aria-label="現在地の実数"><div class="kuma-fact"><b>売上 0円</b><span>2026年12月20日開始からの累計</span></div><div class="kuma-fact"><b>公開商品 41点</b><span>BOOTH、2026年12月26日時点</span></div><div class="kuma-fact"><b>開始から7日目</b><span>2026年12月20日を1日目、12月26日時点</span></div></div><div class="kuma-steps"><span>1 現在地を見る</span><span>2 改良の歩み</span><span>3 運用の考え方</span></div></section>
 <main>
 
 <section class="card goal">
 <h2>目標と現在地</h2>
 <div class="now">0円</div>
-<div class="target">目標 10,000,000円（1,000万円）まで、あと 10,000,000円</div>
-<div class="track"><div class="fill"></div></div>
-<div class="pct">進捗率 0％</div>
+<p class="note">現在額の定義は確定前です。売上・経費・ツール代の扱いを確定したら、変更日と理由をこのページに残します（下の「数字の定義と訂正履歴」）。</p>
+<div class="target">目標 10,000,000円（1,000万円）まで、あと 10,000,000円／次の節目：初売上（1件）</div>
 <div class="grid">
 <div class="box"><div class="k">副業累計売上</div><div class="v">0円</div></div>
 <div class="box"><div class="k">運用原資累計</div><div class="v">0円</div></div>
@@ -129,6 +125,19 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 28px}
 <li>収益を保証するものではありません。個別銘柄の推奨や売買の助言は行いません。</li>
 <li>副業収入や運用益の税金の扱いは、確認してから記録します。</li>
 </ul>
+</section>
+
+<section class="card">
+<h2>数字の定義と訂正履歴</h2>
+<ul>
+<li><strong>現在額：</strong>定義は確定前です。確定したら、定義・変更日・理由をここに残します。</li>
+<li><strong>売上：</strong>総額・受取額・入金額を区別して書きます。2026年12月26日時点ではいずれも0円です。</li>
+<li><strong>期間の数字：</strong>「過去28日」など期間つきの数字は、その期間の値で、累計ではありません。</li>
+<li><strong>公開商品数：</strong>BOOTHで公開中の商品数です（2026年12月26日時点で41点）。</li>
+<li><strong>開始からの日数：</strong>2026年12月20日を1日目として数えます（12月26日は7日目）。</li>
+</ul>
+<p><strong>訂正履歴：</strong>まだありません。数字や定義を直したときは、直した日・元の数字・直した数字・理由をここに残します。上書きだけで消すことはしません。</p>
+<p class="note">2026年12月26日に、根拠のない％バーを削除し、実数表示に置き換えました。過去の日々の記録の数字は変更していません。</p>
 </section>
 
 <section class="card">
