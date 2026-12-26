@@ -103,5 +103,27 @@
   daysEl.addEventListener('change', calc);
   calc();
 </script>
+<script>
+/* tool_result: 結果段イベント（1セッション1回・入力値は送信しない） */
+(function(){
+  var toolId='bousai_calc', key='kh_tool_result_'+toolId, sent=false;
+  try{ sent=sessionStorage.getItem(key)==='1'; }catch(e){}
+  function fire(){
+    if(sent) return;
+    var ok=false;
+    try{ ok=(document.getElementById('r-water').textContent!==''); }catch(e){}
+    if(!ok) return;
+    sent=true;
+    try{ sessionStorage.setItem(key,'1'); }catch(e){}
+    if(typeof gtag==='function') gtag('event','tool_result',{tool_id:toolId});
+  }
+  document.addEventListener('input',fire);
+  document.addEventListener('change',fire);
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('a')) return;
+    if(e.target.closest && e.target.closest('button,.opt,input,select')) fire();
+  });
+})();
+</script>
 </body>
 </html>
