@@ -107,6 +107,8 @@
     color:#fff;text-align:center;text-decoration:none;font-weight:900;
   }
   .paid a:hover{background:var(--green-dark)}
+  .paid a.sub{display:inline;margin:0;padding:0;border-radius:0;background:none;color:var(--green-dark);font-weight:700;text-decoration:underline}
+  .paid a.sub:hover{background:none}
   details{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fffdf6}
   summary{cursor:pointer;font-weight:850;color:var(--green-dark)}
   footer{margin-top:24px;color:var(--muted);font-size:13px}
@@ -246,9 +248,16 @@
 
     <div class="paid">
       <span class="tag">次の一歩は1つだけ</span>
-      <h3>不足分を買い足す前に、必要量も確かめる</h3>
-      <p>上の「今週やる3つ」は今日から使えます。人数と日数から必要量の目安を出す計算ツールも無料で使えます。</p>
-      <a href="bichiku-calc.html?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=bichiku_kigen_shindan_202612&amp;utm_content=related_bichiku_calc">備蓄計算ツール（水・食料・携帯トイレ）を使う</a>
+      <h3>品目ごとの期限まで管理したい方へ</h3>
+      <p>この無料診断は、集計と優先順位までです。「備蓄管理シート Excel｜賞味期限と不足分が分かるローリングストック管理表」980円では、次まで続けられます。</p>
+      <ul>
+        <li>水・食料・日用品の在庫と賞味期限を品目ごとに一覧化</li>
+        <li>期限までの残り日数を自動表示し、近い物に色付け</li>
+        <li>必要量と不足分から買い足しリストを作成</li>
+        <li>持ち出し袋と家族の連絡・避難メモも同じファイルで管理</li>
+      </ul>
+      <a id="paidLink" data-event="paid_click" href="https://kakeihakase.booth.pm/items/9470330?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=bichiku_kigen_shindan_202612&amp;utm_content=paid_980">備蓄管理シート Excel 980円を見る（BOOTH）</a>
+      <p class="note">買わなくても、上の「今週やる3つ」は今日から使えます。必要量だけ確かめたい方は、無料の<a class="sub" href="bichiku-calc.html?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=bichiku_kigen_shindan_202612&amp;utm_content=related_bichiku_calc">備蓄計算ツール</a>も使えます。</p>
     </div>
   </section>
 
@@ -575,7 +584,7 @@
 </script>
 
 <script>
-/* tool_start / tool_result: 段イベント（各1セッション1回・入力値は送信しない） */
+/* tool_start / tool_result / paid_click: 段イベント（各1セッション1回・入力値は送信しない） */
 (function(){
   var toolId='bichiku_kigen_shindan';
   function once(name){
@@ -590,6 +599,8 @@
   document.addEventListener('change',function(e){
     if(e.target.closest && e.target.closest('input,select')) fire('tool_start');
   });
+  var paid=document.getElementById('paidLink');
+  if(paid) paid.addEventListener('click',function(){ fire('paid_click'); });
   ['diagnose','sample'].forEach(function(id){
     var b=document.getElementById(id);
     if(!b) return;
