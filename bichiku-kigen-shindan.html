@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>備蓄期限切れ予備軍 3分診断｜家計博士</title>
+
+<meta name="description" content="人数と現在の備蓄量、期限が近い物の個数を入れると、何日分あるか、目標までの不足、期限リスク、今週やる3つが分かります。入力内容は外部に送信されません。">
+<link rel="canonical" href="https://kakeihakase.github.io/bichiku-kigen-shindan.html">
+<meta property="og:title" content="備蓄期限切れ予備軍 3分診断｜家計博士">
+<meta property="og:description" content="人数と現在の備蓄量、期限が近い物の個数を入れると、何日分あるか、目標までの不足、期限リスク、今週やる3つが分かります。入力内容は外部に送信されません。">
+<meta property="og:url" content="https://kakeihakase.github.io/bichiku-kigen-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士">
+<meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+  :root{
+    --ink:#1f2937; --muted:#5b6472; --line:#d8c9a3; --cream:#fff8e6;
+    --green:#0b5442; --green-dark:#073f31; --green-soft:#ecfdf5;
+    --red:#8c2d20; --red-soft:#fff1ed; --amber:#92400e; --amber-soft:#fffbeb;
+    --blue:#1d4ed8; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 16px 44px; background:var(--cream); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.65;
+  }
+  main{max-width:820px;margin:0 auto}
+  .eyebrow{margin:0 0 6px;color:var(--red);font-weight:800;font-size:14px;letter-spacing:.04em}
+  h1{margin:0;color:var(--green-dark);font-size:clamp(28px,6vw,42px);line-height:1.25}
+  .lead{margin:12px 0 0;font-size:17px}
+  .lead strong{color:var(--green-dark)}
+  .privacy{
+    margin:16px 0 0;padding:12px 14px;border:1px solid #a7f3d0;border-radius:12px;
+    background:var(--green-soft);color:#065f46;font-weight:700;
+  }
+  .panel{
+    margin-top:20px;padding:20px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;box-shadow:0 3px 12px rgba(73,52,10,.07);
+  }
+  h2{margin:0 0 6px;color:var(--green-dark);font-size:22px;line-height:1.35}
+  h3{margin:20px 0 8px;color:var(--green-dark);font-size:18px}
+  .note{margin:6px 0;color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+  .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  label{display:block;font-weight:750}
+  label small{display:block;margin-top:2px;color:var(--muted);font-weight:400;line-height:1.45}
+  input,select{
+    display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #b8c2cc;
+    border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px;
+  }
+  input:focus,select:focus,button:focus-visible,a:focus-visible{
+    outline:3px solid #93c5fd;outline-offset:2px;
+  }
+  .check{
+    display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px;
+    border:1px solid var(--line);border-radius:12px;background:#fffdf6;cursor:pointer;
+  }
+  .check input{width:20px;height:20px;margin:3px 0 0;flex:0 0 auto}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  button{
+    appearance:none;border:0;border-radius:11px;padding:12px 16px;font:inherit;
+    font-weight:850;cursor:pointer;
+  }
+  .primary{background:var(--green);color:#fff;flex:1 1 220px}
+  .primary:hover{background:var(--green-dark)}
+  .secondary{background:#fff;color:var(--green-dark);border:1px solid var(--green)}
+  .ghost{background:transparent;color:var(--muted);border:1px solid #cbd5e1}
+  .error{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--red-soft);color:var(--red);font-weight:800}
+  .result{display:none}
+  .result.show{display:block}
+  .score-row{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:16px}
+  .metric{padding:16px;border-radius:14px;background:var(--green-soft);border:1px solid #a7f3d0}
+  .metric.warn{background:var(--amber-soft);border-color:#fde68a}
+  .metric.bad{background:var(--red-soft);border-color:#fecaca}
+  .metric .label{font-size:13px;font-weight:850;color:var(--muted)}
+  .metric .value{margin-top:2px;font-size:34px;font-weight:900;line-height:1.2;color:var(--green-dark)}
+  .metric.warn .value{color:var(--amber)}
+  .metric.bad .value{color:var(--red)}
+  .metric p{margin:6px 0 0}
+  .bar{height:12px;margin-top:12px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);border-radius:999px}
+  .bar.warn i{background:#d97706}.bar.bad i{background:#b91c1c}
+  table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff}
+  th,td{padding:10px;border-bottom:1px solid #eadfbd;text-align:left;vertical-align:top}
+  th{color:var(--green-dark);background:#fffdf6}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  ol.actions-list{margin:8px 0 0;padding-left:1.5em}
+  ol.actions-list li{margin:8px 0}
+  .paid{
+    margin-top:22px;padding:18px;border:2px solid var(--green);border-radius:16px;
+    background:linear-gradient(180deg,#fff,#f0fdf4);
+  }
+  .paid .tag{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:850}
+  .paid h3{margin-top:10px;font-size:21px}
+  .paid ul{margin:8px 0;padding-left:1.3em}
+  .paid a{
+    display:block;margin-top:14px;padding:13px 16px;border-radius:11px;background:var(--green);
+    color:#fff;text-align:center;text-decoration:none;font-weight:900;
+  }
+  .paid a:hover{background:var(--green-dark)}
+  details{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fffdf6}
+  summary{cursor:pointer;font-weight:850;color:var(--green-dark)}
+  footer{margin-top:24px;color:var(--muted);font-size:13px}
+  @media (max-width:680px){
+    body{padding:22px 12px 36px}
+    .panel{padding:16px}
+    .grid,.grid.three,.score-row{grid-template-columns:1fr}
+    th,td{padding:9px 7px}
+    .metric .value{font-size:30px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .actions,.paid a{display:none!important}
+    .panel{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">防災備蓄を買ったあとの棚卸し</p>
+  <h1>備蓄期限切れ予備軍<br>3分診断</h1>
+  <p class="lead">人数と今ある量、期限が近い物の個数を入れると、<strong>何日分あるか</strong>、<strong>目標までの不足</strong>、<strong>今週やる3つ</strong>が分かります。</p>
+  <p class="privacy">入力内容はこのブラウザの中だけで計算し、外部へ送信しません。名前・住所・連絡先は入力しないでください。</p>
+
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title">1. 今ある備蓄を入れる</h2>
+    <p class="note">正確でなくて大丈夫です。棚を見ながら、だいたいの数で入れてください。空欄は0として計算します。</p>
+
+    <div class="grid">
+      <label>家族の人数（人）
+        <input id="people" type="number" min="1" max="20" step="1" value="2" inputmode="numeric">
+      </label>
+      <label>目標の日数
+        <select id="targetDays">
+          <option value="3" selected>3日分（まず最低限）</option>
+          <option value="7">7日分（できれば）</option>
+          <option value="14">14日分（余裕を持つ）</option>
+        </select>
+      </label>
+    </div>
+
+    <h3>今ある量</h3>
+    <div class="grid three">
+      <label>水（L）
+        <small>目安は1人1日3L</small>
+        <input id="water" type="number" min="0" step="0.5" placeholder="例：12" inputmode="decimal">
+      </label>
+      <label>食料（食分）
+        <small>1人1日3食で数える</small>
+        <input id="meals" type="number" min="0" step="1" placeholder="例：18" inputmode="numeric">
+      </label>
+      <label>携帯トイレ（回分）
+        <small>目安は1人1日5回</small>
+        <input id="toilet" type="number" min="0" step="1" placeholder="例：30" inputmode="numeric">
+      </label>
+    </div>
+
+    <h3>期限が近い物・分からない物</h3>
+    <p class="note">水・食料・日用品を合わせて、品目の数で数えてください。同じ箱に複数入っている場合は、箱を1品目として数えても大丈夫です。</p>
+    <div class="grid">
+      <label>30日以内に期限が来る物（品目）
+        <input id="expiry30" type="number" min="0" step="1" placeholder="例：2" inputmode="numeric">
+      </label>
+      <label>31〜90日に期限が来る物（品目）
+        <input id="expiry90" type="number" min="0" step="1" placeholder="例：4" inputmode="numeric">
+      </label>
+      <label>91〜180日に期限が来る物（品目）
+        <input id="expiry180" type="number" min="0" step="1" placeholder="例：6" inputmode="numeric">
+      </label>
+      <label>期限が分からない物（品目）
+        <input id="expiryUnknown" type="number" min="0" step="1" placeholder="例：1" inputmode="numeric">
+      </label>
+    </div>
+
+    <div class="grid">
+      <label>置き場所の数（か所）
+        <small>玄関・押入れ・車など</small>
+        <input id="locations" type="number" min="0" max="20" step="1" placeholder="例：3" inputmode="numeric">
+      </label>
+      <label>最後に全部を見た時期
+        <select id="lastChecked">
+          <option value="0">1か月以内</option>
+          <option value="1">1〜3か月前</option>
+          <option value="2" selected>3〜6か月前</option>
+          <option value="3">6か月以上前・分からない</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="check">
+      <input id="shared" type="checkbox">
+      <span>置き場所と中身を、家族の誰かと共有できている</span>
+    </label>
+
+    <div class="actions">
+      <button class="primary" id="diagnose" type="button">診断する</button>
+      <button class="secondary" id="sample" type="button">例の数字で試す</button>
+      <button class="ghost" id="reset" type="button">入力を消す</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </section>
+
+  <section class="panel result" id="result" aria-live="polite" aria-labelledby="result-title">
+    <h2 id="result-title">2. 診断結果</h2>
+    <p class="note" id="resultLead"></p>
+
+    <div class="score-row">
+      <div class="metric" id="coverageCard">
+        <div class="label">いちばん少ない物に合わせた備え</div>
+        <div class="value" id="coverageValue">—</div>
+        <p id="coverageText"></p>
+        <div class="bar" id="coverageBar" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="metric" id="riskCard">
+        <div class="label">期限切れ予備軍リスク（家計博士の棚卸し目安）</div>
+        <div class="value" id="riskValue">—</div>
+        <p id="riskText"></p>
+        <div class="bar" id="riskBar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+
+    <h3>目標までの不足</h3>
+    <table>
+      <thead>
+        <tr><th>項目</th><th class="num">今ある量</th><th class="num">目標量</th><th class="num">不足</th></tr>
+      </thead>
+      <tbody id="shortageBody"></tbody>
+    </table>
+
+    <h3>今週やる3つ</h3>
+    <ol class="actions-list" id="nextActions"></ol>
+
+    <div class="actions">
+      <button class="secondary" id="copy" type="button">結果をコピーする</button>
+      <button class="ghost" id="print" type="button">印刷する</button>
+    </div>
+
+    <div class="paid">
+      <span class="tag">次の一歩は1つだけ</span>
+      <h3>不足分を買い足す前に、必要量も確かめる</h3>
+      <p>上の「今週やる3つ」は今日から使えます。人数と日数から必要量の目安を出す計算ツールも無料で使えます。</p>
+      <a href="bichiku-calc.html?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=bichiku_kigen_shindan_202612&amp;utm_content=related_bichiku_calc">備蓄計算ツール（水・食料・携帯トイレ）を使う</a>
+    </div>
+  </section>
+
+  <details>
+    <summary>計算の考え方と注意</summary>
+    <p>水は1人1日3L、食料は1人1日3食、携帯トイレは1人1日5回を目安にしています。乳幼児・高齢者・服薬中の方は、ミルク、離乳食、常備薬などを別に用意してください。</p>
+    <p>期限リスクは、30日以内の品目、31〜90日の品目、91〜180日の品目、期限不明、置き場所の数、最後に見た時期、家族との共有から出す家計博士独自の棚卸し目安です。公式な安全判定ではなく、期限切れ食品を食べてよいかも判定しません。地域のハザードマップや避難情報は、市区町村の案内で確認してください。</p>
+  </details>
+
+  <footer>
+    <p>提供：家計博士｜無料診断の結果は目安です。入力内容は外部に送信されません。</p>
+    <p><a href="tools.html">無料計算ツール一覧</a>｜<a href="https://kakeihakase.github.io/privacy.html">プライバシーポリシー</a>｜<a href="https://kakeihakase.github.io/contact.html">お問い合わせ</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function diagnoseStockpile(input) {
+    var people = Number(input.people);
+    var targetDays = Number(input.targetDays);
+    if (!Number.isInteger(people) || people < 1 || people > 20) {
+      throw new RangeError("人数は1〜20人で入力してください。");
+    }
+    if ([3, 7, 14].indexOf(targetDays) === -1) {
+      throw new RangeError("目標の日数を選んでください。");
+    }
+
+    function nonnegative(name) {
+      var value = Number(input[name] || 0);
+      if (!Number.isFinite(value) || value < 0) {
+        throw new RangeError("量と品目数は0以上で入力してください。");
+      }
+      return value;
+    }
+
+    var water = nonnegative("water");
+    var meals = nonnegative("meals");
+    var toilet = nonnegative("toilet");
+    var expiry30 = nonnegative("expiry30");
+    var expiry90 = nonnegative("expiry90");
+    var expiry180 = nonnegative("expiry180");
+    var expiryUnknown = nonnegative("expiryUnknown");
+    var locations = nonnegative("locations");
+    var lastChecked = clamp(Number(input.lastChecked || 0), 0, 3);
+    var shared = Boolean(input.shared);
+
+    var daily = {
+      water: people * 3,
+      meals: people * 3,
+      toilet: people * 5
+    };
+    var current = { water: water, meals: meals, toilet: toilet };
+    var coverageByItem = {
+      water: water / daily.water,
+      meals: meals / daily.meals,
+      toilet: toilet / daily.toilet
+    };
+    var coverageDays = Math.min(
+      coverageByItem.water,
+      coverageByItem.meals,
+      coverageByItem.toilet
+    );
+    var target = {
+      water: daily.water * targetDays,
+      meals: daily.meals * targetDays,
+      toilet: daily.toilet * targetDays
+    };
+    var shortage = {
+      water: Math.max(0, target.water - water),
+      meals: Math.max(0, target.meals - meals),
+      toilet: Math.max(0, target.toilet - toilet)
+    };
+
+    var risk = 0;
+    risk += Math.min(36, expiry30 * 12);
+    risk += Math.min(24, expiry90 * 6);
+    risk += Math.min(12, expiry180 * 2);
+    risk += Math.min(24, expiryUnknown * 8);
+    risk += Math.min(12, Math.max(0, locations - 2) * 4);
+    risk += [0, 4, 9, 15][lastChecked];
+    if (!shared) risk += 8;
+    risk = clamp(Math.round(risk), 0, 100);
+
+    var riskBand = risk >= 60 ? "高い" : risk >= 30 ? "中くらい" : "低め";
+    var weakest = Object.keys(coverageByItem).sort(function (a, b) {
+      return coverageByItem[a] - coverageByItem[b];
+    })[0];
+
+    return {
+      people: people,
+      targetDays: targetDays,
+      current: current,
+      target: target,
+      shortage: shortage,
+      coverageByItem: coverageByItem,
+      coverageDays: coverageDays,
+      weakest: weakest,
+      expiry: {
+        within30: expiry30,
+        within90: expiry90,
+        within180: expiry180,
+        unknown: expiryUnknown
+      },
+      locations: locations,
+      lastChecked: lastChecked,
+      shared: shared,
+      risk: risk,
+      riskBand: riskBand
+    };
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { diagnoseStockpile: diagnoseStockpile };
+  }
+  if (typeof document === "undefined") return;
+
+  var ids = [
+    "people", "targetDays", "water", "meals", "toilet", "expiry30",
+    "expiry90", "expiry180", "expiryUnknown", "locations", "lastChecked"
+  ];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+  el.shared = document.getElementById("shared");
+  el.error = document.getElementById("error");
+  el.result = document.getElementById("result");
+  el.resultLead = document.getElementById("resultLead");
+  el.coverageCard = document.getElementById("coverageCard");
+  el.coverageValue = document.getElementById("coverageValue");
+  el.coverageText = document.getElementById("coverageText");
+  el.coverageBar = document.getElementById("coverageBar");
+  el.riskCard = document.getElementById("riskCard");
+  el.riskValue = document.getElementById("riskValue");
+  el.riskText = document.getElementById("riskText");
+  el.riskBar = document.getElementById("riskBar");
+  el.shortageBody = document.getElementById("shortageBody");
+  el.nextActions = document.getElementById("nextActions");
+  el.copy = document.getElementById("copy");
+
+  var labels = { water: "水", meals: "食料", toilet: "携帯トイレ" };
+  var units = { water: "L", meals: "食分", toilet: "回分" };
+  var lastText = "";
+
+  function fmt(value, digits) {
+    return Number(value).toLocaleString("ja-JP", {
+      minimumFractionDigits: digits || 0,
+      maximumFractionDigits: digits || 0
+    });
+  }
+
+  function readInput() {
+    var input = { shared: el.shared.checked };
+    ids.forEach(function (id) {
+      input[id] = el[id].value === "" ? 0 : Number(el[id].value);
+    });
+    return input;
+  }
+
+  function setCard(card, bar, level, percent) {
+    card.className = "metric" + (level ? " " + level : "");
+    bar.className = "bar" + (level ? " " + level : "");
+    bar.querySelector("i").style.width = clamp(percent, 0, 100) + "%";
+  }
+
+  function buildActions(r) {
+    var actions = [];
+    if (r.expiry.within30 > 0) {
+      actions.push("30日以内に期限が来る" + fmt(r.expiry.within30) + "品目を手前に集め、今週の食事や日常使いへ先に回す。");
+    }
+    if (r.expiry.unknown > 0) {
+      actions.push("期限が分からない" + fmt(r.expiry.unknown) + "品目を確認し、分かる物は期限をメモする。分からない物は備蓄の量に数えない。");
+    }
+    if (r.shortage[r.weakest] > 0) {
+      actions.push("いちばん少ない" + labels[r.weakest] + "を、目標まであと" +
+        fmt(r.shortage[r.weakest], r.weakest === "water" ? 1 : 0) + units[r.weakest] +
+        "だけ買い足す。全部を一度にそろえなくてよい。");
+    }
+    if (r.expiry.within90 > 0) {
+      actions.push("31〜90日に期限が来る" + fmt(r.expiry.within90) + "品目を、来月の普段使い候補として1か所に寄せる。");
+    }
+    if (!r.shared) {
+      actions.push("置き場所を家族の誰か1人に伝え、写真かメモを1枚だけ共有する。");
+    }
+    if (r.locations > 3) {
+      actions.push("置き場所が" + fmt(r.locations) + "か所あるため、まず期限が近い物を1か所へ集めて見落としを減らす。");
+    }
+    if (r.lastChecked >= 2) {
+      actions.push("次に全部を見る日を3か月以内で1つ決め、カレンダーへ入れる。");
+    }
+    if (actions.length < 3) {
+      actions.push("91〜180日に期限が来る物を確認し、普段使いへ回す順番を決める。");
+    }
+    if (actions.length < 3) {
+      actions.push("買い足した日と期限をメモし、次回は期限が近い順に見直す。");
+    }
+    if (actions.length < 3) {
+      actions.push("家族で置き場所を1回だけ確認し、非常時に誰が何を持つか決める。");
+    }
+    return actions.slice(0, 3);
+  }
+
+  function render(r) {
+    var coveragePercent = r.targetDays ? (r.coverageDays / r.targetDays) * 100 : 0;
+    var coverageLevel = r.coverageDays >= r.targetDays ? "" :
+      r.coverageDays >= r.targetDays * 0.6 ? "warn" : "bad";
+    var riskLevel = r.risk >= 60 ? "bad" : r.risk >= 30 ? "warn" : "";
+
+    el.resultLead.textContent =
+      r.people + "人で" + r.targetDays + "日分を目標にした診断です。量は、いちばん少ない" +
+      labels[r.weakest] + "に合わせて見ています。";
+    el.coverageValue.textContent = fmt(r.coverageDays, 1) + "日分";
+    el.coverageText.textContent = r.coverageDays >= r.targetDays
+      ? "目標の日数に届いています。次は期限と置き場所の確認が中心です。"
+      : "目標まであと" + fmt(Math.max(0, r.targetDays - r.coverageDays), 1) +
+        "日分。いちばん少ないのは" + labels[r.weakest] + "です。";
+    setCard(el.coverageCard, el.coverageBar, coverageLevel, coveragePercent);
+
+    el.riskValue.textContent = r.risk + " / 100";
+    el.riskText.textContent =
+      "期限の近さと見落としやすさは「" + r.riskBand + "」です。" +
+      (r.risk >= 60
+        ? "まず30日以内の物と期限不明の物から片付けましょう。"
+        : r.risk >= 30
+          ? "期限が近い物を普段使いへ回す順番を決めましょう。"
+          : "今の棚卸しを続ければ、期限切れを防ぎやすい状態です。");
+    setCard(el.riskCard, el.riskBar, riskLevel, r.risk);
+
+    el.shortageBody.innerHTML = "";
+    ["water", "meals", "toilet"].forEach(function (key) {
+      var tr = document.createElement("tr");
+      var digits = key === "water" ? 1 : 0;
+      [
+        labels[key],
+        fmt(r.current[key], digits) + units[key],
+        fmt(r.target[key], digits) + units[key],
+        r.shortage[key] > 0 ? fmt(r.shortage[key], digits) + units[key] : "不足なし"
+      ].forEach(function (text, index) {
+        var cell = document.createElement(index === 0 ? "th" : "td");
+        if (index > 0) cell.className = "num";
+        cell.textContent = text;
+        tr.appendChild(cell);
+      });
+      el.shortageBody.appendChild(tr);
+    });
+
+    var actions = buildActions(r);
+    el.nextActions.innerHTML = "";
+    actions.forEach(function (action) {
+      var li = document.createElement("li");
+      li.textContent = action;
+      el.nextActions.appendChild(li);
+    });
+
+    lastText = [
+      "備蓄期限切れ予備軍 3分診断",
+      r.people + "人・目標" + r.targetDays + "日分",
+      "いちばん少ない物に合わせた備え：" + fmt(r.coverageDays, 1) + "日分",
+      "期限リスク：" + r.risk + "/100（" + r.riskBand + "）",
+      "不足：水" + fmt(r.shortage.water, 1) + "L、食料" + fmt(r.shortage.meals) +
+        "食分、携帯トイレ" + fmt(r.shortage.toilet) + "回分",
+      "今週やる3つ：",
+      "1. " + actions[0],
+      "2. " + actions[1],
+      "3. " + actions[2]
+    ].join("\n");
+
+    el.result.classList.add("show");
+    el.copy.textContent = "結果をコピーする";
+    el.result.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function diagnose() {
+    el.error.style.display = "none";
+    try {
+      render(diagnoseStockpile(readInput()));
+    } catch (error) {
+      el.error.textContent = error.message;
+      el.error.style.display = "block";
+      el.result.classList.remove("show");
+    }
+  }
+
+  document.getElementById("diagnose").addEventListener("click", diagnose);
+  document.getElementById("sample").addEventListener("click", function () {
+    var sample = {
+      people: 2, targetDays: 7, water: 24, meals: 30, toilet: 50,
+      expiry30: 2, expiry90: 4, expiry180: 6, expiryUnknown: 1,
+      locations: 3, lastChecked: 2
+    };
+    Object.keys(sample).forEach(function (id) { el[id].value = sample[id]; });
+    el.shared.checked = false;
+    diagnose();
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    ids.forEach(function (id) { el[id].value = ""; });
+    el.people.value = 2;
+    el.targetDays.value = 3;
+    el.lastChecked.value = 2;
+    el.shared.checked = false;
+    el.error.style.display = "none";
+    el.result.classList.remove("show");
+    lastText = "";
+  });
+  el.copy.addEventListener("click", function () {
+    if (!lastText) return;
+    function done() { el.copy.textContent = "コピーしました"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastText).then(done, function () {
+        window.prompt("結果をコピーしてください", lastText);
+      });
+    } else {
+      window.prompt("結果をコピーしてください", lastText);
+    }
+  });
+  document.getElementById("print").addEventListener("click", function () {
+    window.print();
+  });
+})();
+</script>
+
+<script>
+/* tool_start / tool_result: 段イベント（各1セッション1回・入力値は送信しない） */
+(function(){
+  var toolId='bichiku_kigen_shindan';
+  function once(name){
+    var key='kh_'+name+'_'+toolId;
+    try{ if(sessionStorage.getItem(key)==='1') return false; sessionStorage.setItem(key,'1'); }catch(e){}
+    return true;
+  }
+  function fire(name){ if(once(name) && typeof gtag==='function') gtag('event',name,{tool_id:toolId}); }
+  document.addEventListener('input',function(e){
+    if(e.target.closest && e.target.closest('input,select')) fire('tool_start');
+  });
+  document.addEventListener('change',function(e){
+    if(e.target.closest && e.target.closest('input,select')) fire('tool_start');
+  });
+  ['diagnose','sample'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(!b) return;
+    b.addEventListener('click',function(){
+      setTimeout(function(){
+        var r=document.getElementById('result');
+        if(r && r.classList.contains('show')) fire('tool_result');
+      },50);
+    });
+  });
+})();
+</script>
+</body>
+</html>
