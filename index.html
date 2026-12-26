@@ -40,7 +40,7 @@
   .summary .box { background: #eef4fa; border-radius: 10px; padding: 10px 6px; text-align: center; }
   .summary .label { font-size: 11.5px; color: #5b6b7c; }
   .summary .value { font-size: 17px; font-weight: 700; margin-top: 2px; word-break: break-all; }
-  .summary .value.pos { color: #1e8a4c; }
+  .summary .value.pos { color: #166534; }
   .summary .value.neg { color: #c0392b; }
   .month-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; }
   .month-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #c9d6e4; background: #fff; font-size: 17px; cursor: pointer; color: #1f5f99; }
@@ -54,12 +54,12 @@
   }
   td input[type="number"] { text-align: right; }
   td input:focus, td select:focus { outline: 2px solid #7db3dd; border-color: #7db3dd; }
-  .del-btn { border: none; background: none; color: #b0bcc9; font-size: 17px; cursor: pointer; padding: 4px 2px; }
+  .del-btn { border: none; background: none; color: #5b6b7c; font-size: 17px; cursor: pointer; padding: 4px 2px; }
   .del-btn:hover { color: #c0392b; }
   .add-btn { margin-top: 10px; width: 100%; padding: 10px; border: 1.5px dashed #9db9d2; border-radius: 9px; background: #f7fbff; color: #1f5f99; font-size: 14px; font-weight: 600; cursor: pointer; }
   .total-row td { border-top: 2px solid #d5dfe9; font-weight: 700; padding-top: 8px; font-size: 15px; }
   .total-row td.num { text-align: right; }
-  .note { font-size: 12px; color: #7a8794; margin-top: 8px; line-height: 1.6; }
+  .note { font-size: 12px; color: #5b6b7c; margin-top: 8px; line-height: 1.6; }
   .bar-chart { display: flex; align-items: flex-end; gap: 3px; height: 130px; padding-top: 18px; }
   .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
   .bar-val { font-size: 9.5px; color: #5b6b7c; margin-bottom: 2px; white-space: nowrap; }
@@ -70,7 +70,7 @@
   .big-result .label { font-size: 12.5px; color: #5b6b7c; }
   .big-result .value { font-size: 28px; font-weight: 800; color: #1f5f99; }
   nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #dde5ee; display: flex; z-index: 10; }
-  nav.tabs button { flex: 1; border: none; background: none; padding: 9px 0 8px; font-size: 13px; color: #7a8794; cursor: pointer; font-weight: 600; }
+  nav.tabs button { flex: 1; border: none; background: none; padding: 9px 0 8px; font-size: 13px; color: #5b6b7c; cursor: pointer; font-weight: 600; }
   nav.tabs button .icon { display: block; font-size: 19px; margin-bottom: 1px; }
   nav.tabs button.active { color: #1f5f99; }
   nav.tabs button.active .icon { transform: scale(1.12); }
@@ -79,8 +79,8 @@
   footer .promo { background: #fff7ea; border: 1px solid #f3d9ae; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
   footer .promo b { color: #8a5a10; }
   .alert-badge { display:inline-block; font-size:11px; font-weight:700; border-radius:6px; padding:2px 6px; margin-left:4px; vertical-align:middle; }
-  .alert-warn { background:#fff3d6; color:#9a6a00; }
-  .alert-over { background:#fde3e0; color:#c0392b; }
+  .alert-warn { background:#fff3d6; color:#92400e; }
+  .alert-over { background:#fde3e0; color:#b91c1c; }
   .remain { font-size:11.5px; color:#5b6b7c; text-align:right; padding-right:4px; }
   .remain.over { color:#c0392b; font-weight:700; }
   .h-bar-row { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:13px; }
@@ -100,7 +100,7 @@
   .quiz-banner { background: linear-gradient(135deg, #1f5f99, #2b7bbb); color: #fff; }
   .quiz-banner h2 { color: #fff; border-left-color: #f09628; }
   .quiz-banner p { font-size: 13.5px; line-height: 1.7; color: #e3f0fa; }
-  .quiz-start-btn { display:block; width:100%; margin-top:10px; padding:12px; border:none; border-radius:9px; background:#f09628; color:#fff; font-size:15px; font-weight:700; cursor:pointer; }
+  .quiz-start-btn { display:block; width:100%; margin-top:10px; padding:12px; border:none; border-radius:9px; background:#b45309; color:#fff; font-size:15px; font-weight:700; cursor:pointer; }
   .quiz-start-btn:active { background:#d97f1a; }
   .quiz-progress { height:8px; background:#eef4fa; border-radius:99px; overflow:hidden; margin-bottom:6px; }
   .quiz-progress-fill { height:100%; background:#f09628; border-radius:99px; transition:width .25s; }
@@ -136,8 +136,8 @@
   .annual-cal-head { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
   .annual-cal-head .m { font-size:15px; font-weight:800; color:#1f5f99; }
   .annual-cal-badge { font-size:10.5px; font-weight:700; border-radius:6px; padding:1px 6px; }
-  .annual-cal-badge.peak { background:#f09628; color:#fff; }
-  .annual-cal-badge.heavy { background:#fff3d6; color:#9a6a00; }
+  .annual-cal-badge.peak { background:#b45309; color:#fff; }
+  .annual-cal-badge.heavy { background:#fff3d6; color:#92400e; }
   .annual-cal-badge.current { background:#eef4fa; color:#1f5f99; }
   .annual-cal-bar { height:6px; background:#eef4fa; border-radius:99px; overflow:hidden; margin:7px 0 8px; }
   .annual-cal-bar-fill { height:100%; background:#f09628; border-radius:99px; min-width:0; }
