@@ -3,6 +3,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>住民税非課税ライン 目安チェック｜合計所得金額で確認</title><link rel="canonical" href="https://kakeihakase.github.io/juminzei-line-check.html"><meta property="og:title" content="住民税非課税ライン 目安チェック｜合計所得金額で確認"><meta property="og:url" content="https://kakeihakase.github.io/juminzei-line-check.html"><meta property="og:type" content="website"><meta property="og:description" content="合計所得金額を入力すると、住民税非課税の目安ライン（障害者等の特例135万円など）との差が分かる無料ツール。入力はブラウザ内だけで処理されます。">
 <meta name="description" content="合計所得金額を入力すると、住民税非課税の目安ライン（障害者等の特例135万円など）との差が分かる無料ツール。入力はブラウザ内だけで処理されます。">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G72SLEMRQ5');
+</script>
 <style>
 *{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#eff6ff;color:#333;line-height:1.7}
 .wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#1d4ed8;margin:8px 0 4px}.lead{font-size:.95rem}
@@ -24,6 +32,7 @@ input[type=number],select{width:190px;font-size:1.05rem;padding:10px;border:1px 
 </select></div>
 </div>
 <div class="result" id="result">-</div>
+<div class="card"><p style="margin:0 0 8px">ラインとの差が分かったら、残る作業は「非課税世帯で使える制度の確認」です。制度の種類と確認先をまとめた有料ガイド（980円）を置いています。無料で分かるのは、ここまでの目安です。</p><p style="margin:0"><a data-slot="tool_juminzei_bridge_980" data-tier="980" href="https://note.com/dandy_dunlin7434/n/n90ebafb9526c?utm_source=tool_juminzei&utm_medium=referral&utm_campaign=funnel_202612&utm_content=bridge_980_note"><strong>住民税非課税世帯の制度活用ガイド（note・980円）を見る</strong></a></p></div>
 <p class="note">※<strong>目安</strong>です。非課税ラインは自治体の級地、扶養人数、所得の種類、年度の制度改正で変わります。障害年金など非課税所得は合計所得金額に含まれません。最終判断はお住まいの市区町村の住民税担当窓口・税理士へご確認ください。</p>
 <p class="note">関連：<a href="tools.html">無料計算ツール一覧</a>／<a href="https://kakeihakase.github.io/koteihi-shindan.html">固定費タイプ診断</a></p>
 </div>
@@ -39,4 +48,18 @@ function calc(){
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
 </script><p style="text-align:center"><a href="https://kakeihakase.github.io/links.html">家計博士リンク集へ戻る</a></p>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href]'); if(!a||typeof gtag!=='function')return;
+  var slot=a.getAttribute('data-slot')||'', tier=a.getAttribute('data-tier')||'';
+  if(!slot)return;
+  var q=new URLSearchParams(window.location.search);
+  gtag('event','link_click',{link_slot:slot,price_tier:tier,
+    funnel_stage:tier==='300'?'entry_300':(tier==='980'?'main_980':(tier==='0'?'free':'other')),
+    link_url:a.href,link_text:(a.innerText||'').trim().replace(/\s+/g,' ').slice(0,100),
+    incoming_utm_source:q.get('utm_source')||'',incoming_utm_medium:q.get('utm_medium')||'',
+    incoming_utm_campaign:q.get('utm_campaign')||'',incoming_utm_content:q.get('utm_content')||''});
+  gtag('event','select_content',{content_type:'bridge_link',item_id:slot});
+});
+</script>
 </body></html>

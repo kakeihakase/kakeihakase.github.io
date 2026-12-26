@@ -3,6 +3,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>処遇改善加算シミュレーター（目安）｜月額・年額・1人あたりを試算</title><link rel="canonical" href="https://kakeihakase.github.io/shogu-kaizen-simulator.html"><meta property="og:title" content="処遇改善加算シミュレーター（目安）｜月額・年額・1人あたりを試算"><meta property="og:url" content="https://kakeihakase.github.io/shogu-kaizen-simulator.html"><meta property="og:type" content="website"><meta property="og:description" content="介護報酬月額と加算率から処遇改善加算の月額・年額・対象職員1人あたりの目安を計算する無料ツール。入力はブラウザ内だけで処理され、サーバーへ送信されません。">
 <meta name="description" content="介護報酬月額と加算率から処遇改善加算の月額・年額・対象職員1人あたりの目安を計算する無料ツール。入力はブラウザ内だけで処理され、サーバーへ送信されません。">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G72SLEMRQ5');
+</script>
 <style>
 *{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#f0fdf4;color:#333;line-height:1.7}
 .wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#166534;margin:8px 0 4px}.lead{font-size:.95rem}
@@ -28,6 +36,7 @@ input[type=number]{width:170px;font-size:1.1rem;padding:10px;border:1px solid #c
 <tr><td>対象職員1人あたり（月平均）</td><td id="rPer">-</td></tr>
 <tr><td>対象職員1人あたり（年平均）</td><td id="rPerYear">-</td></tr>
 </table></div>
+<div class="card"><p style="margin:0 0 8px">加算額の目安が出たら、残る作業は「配分の記録」です。事業所の事務をまとめるExcelテンプレート（全6シート・980円）を置いています。無料で分かるのは、ここまでの試算です。</p><p style="margin:0"><a data-slot="tool_shogu_bridge_980" data-tier="980" href="https://kakeihakase.booth.pm/items/9470320?utm_source=tool_shogu&utm_medium=referral&utm_campaign=funnel_202612&utm_content=bridge_980_booth"><strong>介護事業所の事務テンプレート（BOOTH・980円）を見る</strong></a></p></div>
 <p class="note">※これは単純計算による<strong>目安</strong>です。実際の加算率はサービス種別・加算区分・年度で異なり、算定基礎や配分ルール、計画書・実績報告の要件があります。正確な率は最新の告示・自治体案内でご確認ください。本ツールは計算結果を保証するものではありません。</p>
 <p class="note">関連ツール：<a href="tools.html">無料計算ツール一覧</a>／<a href="https://kakeihakase.github.io/kaigo-cost.html">介護費用 年額換算ツール</a></p>
 </div>
@@ -45,4 +54,18 @@ function calc(){
 }
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));calc();
 </script><p style="text-align:center"><a href="https://kakeihakase.github.io/links.html">家計博士リンク集へ戻る</a></p>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href]'); if(!a||typeof gtag!=='function')return;
+  var slot=a.getAttribute('data-slot')||'', tier=a.getAttribute('data-tier')||'';
+  if(!slot)return;
+  var q=new URLSearchParams(window.location.search);
+  gtag('event','link_click',{link_slot:slot,price_tier:tier,
+    funnel_stage:tier==='300'?'entry_300':(tier==='980'?'main_980':(tier==='0'?'free':'other')),
+    link_url:a.href,link_text:(a.innerText||'').trim().replace(/\s+/g,' ').slice(0,100),
+    incoming_utm_source:q.get('utm_source')||'',incoming_utm_medium:q.get('utm_medium')||'',
+    incoming_utm_campaign:q.get('utm_campaign')||'',incoming_utm_content:q.get('utm_content')||''});
+  gtag('event','select_content',{content_type:'bridge_link',item_id:slot});
+});
+</script>
 </body></html>

@@ -3,6 +3,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>介護報酬 単位数→円 換算ツール（目安）</title><link rel="canonical" href="https://kakeihakase.github.io/kaigo-tani-calc.html"><meta property="og:title" content="介護報酬 単位数→円 換算ツール（目安）"><meta property="og:url" content="https://kakeihakase.github.io/kaigo-tani-calc.html"><meta property="og:type" content="website"><meta property="og:description" content="単位数と1単位あたり単価、自己負担割合から介護報酬の金額と自己負担額の目安を計算する無料ツール。入力はブラウザ内だけで処理されます。">
 <meta name="description" content="単位数と1単位あたり単価、自己負担割合から介護報酬の金額と自己負担額の目安を計算する無料ツール。入力はブラウザ内だけで処理されます。">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G72SLEMRQ5');
+</script>
 <style>
 *{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#fff7ed;color:#333;line-height:1.7}
 .wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#c2410c;margin:8px 0 4px}.lead{font-size:.95rem}
@@ -26,6 +34,7 @@ input[type=number],select{width:170px;font-size:1.1rem;padding:10px;border:1px s
 <tr><td>自己負担額（目安）</td><td id="rSelf">-</td></tr>
 <tr><td>保険給付額（目安）</td><td id="rIns">-</td></tr>
 </table></div>
+<div class="card"><p style="margin:0 0 8px">金額の目安が出たら、残る作業は「申請の準備」です。申請前にそろえるものを書き出せる無料チェックリストを置いています。</p><p style="margin:0"><a data-slot="tool_kaigo_tani_bridge_free" data-tier="0" href="https://kakeihakase.booth.pm/items/9469047?utm_source=tool_kaigo_tani&utm_medium=referral&utm_campaign=funnel_202612&utm_content=bridge_free_checklist"><strong>無料チェックリスト「介護保険申請チェックリスト」を見る</strong></a></p></div>
 <p class="note">※<strong>目安</strong>です。実際の単価は地域区分とサービス種別で異なり、加算・減算、支給限度額、食費・居住費などの自己負担（保険外）が別にかかる場合があります。正確な金額はケアマネジャー・事業所へご確認ください。</p>
 <p class="note">関連：<a href="tools.html">無料計算ツール一覧</a>／<a href="https://kakeihakase.github.io/kaigo-cost.html">介護費用 年額換算ツール</a></p>
 </div>
@@ -37,4 +46,18 @@ function calc(){
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
 </script><p style="text-align:center"><a href="https://kakeihakase.github.io/links.html">家計博士リンク集へ戻る</a></p>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href]'); if(!a||typeof gtag!=='function')return;
+  var slot=a.getAttribute('data-slot')||'', tier=a.getAttribute('data-tier')||'';
+  if(!slot)return;
+  var q=new URLSearchParams(window.location.search);
+  gtag('event','link_click',{link_slot:slot,price_tier:tier,
+    funnel_stage:tier==='300'?'entry_300':(tier==='980'?'main_980':(tier==='0'?'free':'other')),
+    link_url:a.href,link_text:(a.innerText||'').trim().replace(/\s+/g,' ').slice(0,100),
+    incoming_utm_source:q.get('utm_source')||'',incoming_utm_medium:q.get('utm_medium')||'',
+    incoming_utm_campaign:q.get('utm_campaign')||'',incoming_utm_content:q.get('utm_content')||''});
+  gtag('event','select_content',{content_type:'bridge_link',item_id:slot});
+});
+</script>
 </body></html>
