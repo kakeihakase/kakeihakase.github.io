@@ -3,3 +3,11 @@ Allow: /
 
 Sitemap: https://kakeihakase.github.io/sitemap.xml
 Sitemap: https://kakeihakase.github.io/soccer-info/sitemap.xml
+Sitemap: https://kakeihakase.github.io/yakyu-info/sitemap.xml
+Sitemap: https://kakeihakase.github.io/ijuu-kokunai/sitemap.xml
+Sitemap: https://kakeihakase.github.io/ijuu-kaigai/sitemap.xml
+Sitemap: https://kakeihakase.github.io/kessan-530/sitemap.xml
+Sitemap: https://kakeihakase.github.io/kessan-nikkei225/sitemap.xml
+Sitemap: https://kakeihakase.github.io/kessan-sp500/sitemap.xml
+Sitemap: https://kakeihakase.github.io/kessan-orukan/sitemap.xml
+Sitemap: https://kakeihakase.github.io/poikatsu/sitemap.xml
