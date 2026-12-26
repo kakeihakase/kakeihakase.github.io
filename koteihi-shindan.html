@@ -57,8 +57,8 @@ var quiz=document.getElementById('quiz');
 Q.forEach(function(item,i){
   var d=document.createElement('div');d.className='q';d.textContent=item.q;quiz.appendChild(d);
   item.o.forEach(function(o){
-    var b=document.createElement('button');b.className='opt';b.textContent=o[0];
-    b.onclick=function(){ans[i]=o[1];var sibs=b.parentNode.querySelectorAll('.opt');for(var k=0;k<sibs.length;k++)sibs[k].classList.remove('sel');b.classList.add('sel');show();};
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];b.setAttribute('data-q',i);b.setAttribute('aria-pressed','false');
+    b.onclick=function(){ans[i]=o[1];var sibs=quiz.querySelectorAll('.opt[data-q="'+i+'"]');for(var k=0;k<sibs.length;k++){sibs[k].classList.remove('sel');sibs[k].setAttribute('aria-pressed','false');}b.classList.add('sel');b.setAttribute('aria-pressed','true');show();};
     var wrap=document.createElement('div');wrap.appendChild(b);quiz.appendChild(wrap);
   });
 });
