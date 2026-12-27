@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>300円シート選び処方箋｜家計博士</title>
+<meta name="description" content="3つの質問に答えると、家計の困りごとに合う300円シート候補を最大3つ提示します。無料で済む場合は無料入口を案内します。">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://kakeihakase.github.io/sheet-erabi-shohosen.html">
+<meta property="og:title" content="300円シート選び処方箋｜家計博士">
+<meta property="og:description" content="3つの質問に答えると、家計の困りごとに合う300円シート候補を最大3つ提示します。無料で済む場合は無料入口を案内します。">
+<meta property="og:url" content="https://kakeihakase.github.io/sheet-erabi-shohosen.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+
+<style>
+:root{color-scheme:light;--ink:#24312b;--muted:#5d6b63;--line:#d8e2da;--bg:#f7faf7;--card:#fff;--accent:#176b4d;--accent2:#e7f3ec;--warn:#fff7e6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.25;margin:.2em 0}.lead{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(30,60,45,.05)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:1.08rem;margin-bottom:10px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+label.choice{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;background:#fff}label.choice:has(input:checked){border-color:var(--accent);background:var(--accent2)}
+button{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer}.primary{background:var(--accent);color:#fff}.sub{background:var(--accent2);color:var(--accent)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.result{display:none}.result.show{display:block}.item{border-top:1px solid var(--line);padding:14px 0}.item:first-of-type{border-top:0}.price{font-weight:800;color:var(--accent)}
+.free{background:var(--warn);border-radius:12px;padding:14px}.small{font-size:.92rem;color:var(--muted)}a{color:var(--accent);font-weight:700}
+:focus-visible{outline:3px solid #8fc7ae;outline-offset:2px}@media print{.actions{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="small">家計博士の無料ツール</p>
+<h1>300円シート選び処方箋</h1>
+<p class="lead">商品が多くて迷う方へ。3つの質問に答えると、今の困りごとに合う300円シート候補を最大3つ出します。買わなくても済む場合は、無料入口を先に案内します。入力内容は外部送信されません。</p>
+
+<form id="quiz">
+<section class="card"><fieldset><legend>1. いちばん気になるのは、どれですか？</legend><div class="choices">
+<label class="choice"><input type="radio" name="area" value="fixed">固定費・通信費・サブスク</label>
+<label class="choice"><input type="radio" name="area" value="daily">食費・日用品・外食費</label>
+<label class="choice"><input type="radio" name="area" value="home">住居費・車・光熱費</label>
+<label class="choice"><input type="radio" name="area" value="save">貯金・ボーナス・将来の備え</label>
+<label class="choice"><input type="radio" name="area" value="yearly">年会費・支払日・期限の管理</label>
+<label class="choice"><input type="radio" name="area" value="free">まず無料で試したい</label>
+</div></fieldset></section>
+
+<section class="card"><fieldset><legend>2. どんな場面で使いたいですか？</legend><div class="choices">
+<label class="choice"><input type="radio" name="scene" value="cut">毎月の支出を下げたい</label>
+<label class="choice"><input type="radio" name="scene" value="record">記録して見える化したい</label>
+<label class="choice"><input type="radio" name="scene" value="budget">月の予算を決めたい</label>
+<label class="choice"><input type="radio" name="scene" value="forget">支払い・期限を忘れたくない</label>
+<label class="choice"><input type="radio" name="scene" value="goal">目標額や配分を決めたい</label>
+</div></fieldset></section>
+
+<section class="card"><fieldset><legend>3. 続けやすい頻度は、どれですか？</legend><div class="choices">
+<label class="choice"><input type="radio" name="freq" value="monthly">月1回まとめて</label>
+<label class="choice"><input type="radio" name="freq" value="weekly">週1回くらい</label>
+<label class="choice"><input type="radio" name="freq" value="daily">毎日少しずつ</label>
+<label class="choice"><input type="radio" name="freq" value="rare">必要な時だけ</label>
+</div></fieldset></section>
+
+<div class="actions">
+<button class="primary" type="submit">候補を見る</button>
+<button class="sub" type="button" id="example">例で試す</button>
+<button class="sub" type="button" id="reset">リセット</button>
+</div>
+</form>
+
+<section class="card result" id="result" aria-live="polite"></section>
+<p class="small">※候補は、2026年12月27日にBOOTH実画面で公開中・300円を確認できた商品だけから選んでいます。</p>
+<p style="text-align:center;margin-top:28px"><a href="tools.html">無料ツール一覧</a>｜<a href="links.html">家計博士リンク集</a>｜<a href="privacy.html">プライバシーポリシー</a>｜<a href="contact.html">お問い合わせ</a></p>
+</main>
+<script>
+//LOGIC_START
+const PRODUCTS=[
+{id:9495492,name:"サブスク整理シート",area:["fixed"],scene:["cut","record"],freq:["monthly","rare"],reason:"使っていない契約を見つけて、毎月の固定費を下げる入口になります。",use:"契約更新前や、カード明細を見直す月に。"},
+{id:9472265,name:"携帯料金見直し比較シート",area:["fixed"],scene:["cut"],freq:["rare","monthly"],reason:"今の料金と乗り換え先を同じ条件で比べられます。",use:"携帯の更新月や、家族分をまとめて見直す時に。"},
+{id:9497465,name:"固定費比率チェックシート",area:["fixed"],scene:["record","budget"],freq:["monthly"],reason:"手取りに対して固定費が重くないかを数字で確認できます。",use:"家計全体のバランスを月1回見る時に。"},
+{id:9490668,name:"通信費記録シート",area:["fixed"],scene:["record"],freq:["monthly"],reason:"携帯・ネットなどの通信費を月ごとに追えます。",use:"料金プランを変えた後の効果確認に。"},
+{id:9459850,name:"食費記録シート",area:["daily"],scene:["record"],freq:["weekly","daily"],reason:"食費の増えた週や理由を見つけやすくなります。",use:"レシートを週1回まとめる時に。"},
+{id:9501808,name:"外食費予算シート",area:["daily"],scene:["budget","record"],freq:["weekly","monthly"],reason:"外食を我慢ではなく、月の枠で管理できます。",use:"週末の外食が多い家庭の予算決めに。"},
+{id:9511015,name:"日用品費予算シート",area:["daily"],scene:["budget","record"],freq:["monthly","weekly"],reason:"まとめ買いでぶれやすい日用品費を月単位で見られます。",use:"ドラッグストアの支出が多い月に。"},
+{id:9524729,name:"変動費月予算シート",area:["daily"],scene:["budget"],freq:["monthly","weekly"],reason:"食費や日用品など、月ごとに変わる支出の枠を決められます。",use:"月初に今月の予算を決める時に。"},
+{id:9526392,name:"被服費予算シート",area:["daily"],scene:["budget"],freq:["monthly","rare"],reason:"季節で増える服代を、月の予算として先に確保できます。",use:"衣替えやセールの前に。"},
+{id:9489110,name:"住居費率チェックシート",area:["home"],scene:["record","budget"],freq:["monthly","rare"],reason:"家賃や住宅ローンが手取りの何％かを確かめられます。",use:"引っ越しや家計の見直しを考える時に。"},
+{id:9487780,name:"車維持費記録シート",area:["home"],scene:["record"],freq:["monthly","rare"],reason:"燃料・保険・車検など、車にかかるお金をまとめて見られます。",use:"車検や保険更新の前に。"},
+{id:9483775,name:"電気・ガス料金記録シート",area:["home"],scene:["record","cut"],freq:["monthly"],reason:"季節ごとの光熱費の変化と、節約の効果を追えます。",use:"夏・冬の請求が増えた月に。"},
+{id:9485684,name:"水道料金記録シート",area:["home"],scene:["record"],freq:["monthly","rare"],reason:"使用量と料金の変化に気づきやすくなります。",use:"請求額が急に増えた時の確認に。"},
+{id:9477431,name:"保険棚卸しシート",area:["home","fixed"],scene:["cut","record"],freq:["rare","monthly"],reason:"入っている保険の重なりや、払い続けている理由を整理できます。",use:"保険の更新案内が届いた時に。"},
+{id:9462693,name:"貯蓄目標シート",area:["save"],scene:["goal"],freq:["monthly"],reason:"目標額から逆算して、毎月の積立額を決められます。",use:"旅行・家電・教育費など目的が決まった時に。"},
+{id:9506715,name:"先取り貯金シート",area:["save"],scene:["goal","budget"],freq:["monthly"],reason:"給料日に先に分ける額を決めて、残りで暮らす形を作れます。",use:"貯金が後回しになりがちな月に。"},
+{id:9508488,name:"生活防衛資金シート",area:["save"],scene:["goal"],freq:["monthly"],reason:"生活費の何か月分を備えるか、目標を具体化できます。",use:"貯金の目的を決め直す時に。"},
+{id:9519109,name:"ボーナス配分シート",area:["save"],scene:["goal","budget"],freq:["rare"],reason:"ボーナスを守る分・使う分・将来分へ分ける計算ができます。",use:"ボーナスを受け取った直後に。"},
+{id:9500538,name:"クレジットカード年会費チェックシート",area:["yearly"],scene:["forget","cut"],freq:["rare","monthly"],reason:"年会費に見合う特典を使えているか確認できます。",use:"年会費の引き落とし前に。"},
+{id:9523078,name:"クレジットカード支払日管理シート",area:["yearly"],scene:["forget","record"],freq:["monthly"],reason:"カードごとの支払日と金額を一覧で管理できます。",use:"引き落とし残高不足を防ぎたい時に。"},
+{id:9512639,name:"ポイント有効期限チェックシート",area:["yearly"],scene:["forget"],freq:["rare","monthly"],reason:"失効しやすいポイントを期限順に確認できます。",use:"ポイントをためているサービスの棚卸しに。"},
+{id:9514210,name:"ATM・振込手数料チェックシート",area:["yearly","fixed"],scene:["cut","record"],freq:["monthly"],reason:"小さな手数料の積み重なりを見える化できます。",use:"銀行手数料が多いと感じた月に。"},
+{id:9499271,name:"特別費記録シート",area:["yearly","save"],scene:["record","budget"],freq:["monthly","rare"],reason:"年に数回の大きな支出を記録し、次回の備えにつなげられます。",use:"税金・車検・行事費が出た月に。"},
+{id:9520979,name:"交通費・定期券損益分岐シート",area:["home","fixed"],scene:["cut","goal"],freq:["rare","monthly"],reason:"定期券を買う方が得かどうかを回数から判断できます。",use:"通勤・通学の頻度が変わった時に。"}
+];
+function recommend(a){
+  if(a.area==="free"||a.freq==="rare"&&a.scene==="record"&&a.area==="daily"){
+    return {free:true,items:[]};
+  }
+  const scored=PRODUCTS.map((p,index)=>{
+    let score=0;
+    if(p.area.includes(a.area))score+=5;
+    if(p.scene.includes(a.scene))score+=3;
+    if(p.freq.includes(a.freq))score+=2;
+    return {...p,score,index};
+  }).filter(p=>p.score>=5).sort((x,y)=>y.score-x.score||x.index-y.index);
+  return {free:scored.length===0,items:scored.slice(0,3)};
+}
+//LOGIC_END
+
+const form=document.getElementById("quiz"),result=document.getElementById("result");
+function answers(){const d=new FormData(form);return{area:d.get("area"),scene:d.get("scene"),freq:d.get("freq")};}
+function render(){
+  const a=answers();
+  if(!a.area||!a.scene||!a.freq){result.className="card result show";result.innerHTML="<h2>あと少しです</h2><p>3つの質問すべてに答えると候補が出ます。</p>";return;}
+  const r=recommend(a);
+  let html="<h2>あなたへの処方箋</h2>";
+  if(r.free){
+    html+=`<div class="free"><strong>まずは無料で十分です。</strong><p>今の答えなら、シートを買う前に無料の固定費チェックリストや家計管理アプリで一度見える化するのがおすすめです。困りごとが1つに絞れてから300円シートを選んでも遅くありません。</p><p><a href="https://kakeihakase.github.io/" target="_blank" rel="noopener">無料家計管理アプリを開く</a></p></div>`;
+  }else{
+    html+=r.items.map((p,i)=>`<article class="item"><h3>${i+1}. ${p.name} <span class="price">300円</span></h3><p><strong>選ぶ理由：</strong>${p.reason}</p><p><strong>使う場面：</strong>${p.use}</p><p><a href="https://kakeihakase.booth.pm/items/${p.id}" target="_blank" rel="noopener">BOOTHで見る</a></p></article>`).join("");
+    html+=`<p class="small">迷ったら1位だけを選んでください。合わなければ、無料入口からやり直せます。</p>`;
+  }
+  html+=`<div class="actions"><button class="sub" type="button" id="copy">結果をコピー</button></div>`;
+  result.className="card result show";result.innerHTML=html;
+  document.getElementById("copy").onclick=async()=>{
+    const text=result.innerText.replace("結果をコピー","").trim();
+    try{await navigator.clipboard.writeText(text);document.getElementById("copy").textContent="コピーしました";}
+    catch{document.getElementById("copy").textContent="コピーできませんでした";}
+  };
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+form.addEventListener("submit",e=>{e.preventDefault();render();});
+document.getElementById("example").onclick=()=>{
+  form.querySelector('[name=area][value=fixed]').checked=true;
+  form.querySelector('[name=scene][value=cut]').checked=true;
+  form.querySelector('[name=freq][value=monthly]').checked=true;
+  render();
+};
+document.getElementById("reset").onclick=()=>{form.reset();result.className="card result";result.innerHTML="";};
+</script>
+<script>
+/* tool_start / tool_result / paid_click: 各1セッション1回・入力値は送信しない */
+(function(){
+  var toolId='sheet_erabi_shohosen';
+  function once(name){var k='kh_'+name+'_'+toolId;try{if(sessionStorage.getItem(k)==='1')return false;sessionStorage.setItem(k,'1');}catch(e){}return true;}
+  function fire(name,tid){if(once(name+(tid||''))&&typeof gtag==='function')gtag('event',name,{tool_id:tid||toolId});}
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))fire('tool_start');});
+  document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('input,select'))fire('tool_start');});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null; if(!a)return;
+    if(a.id==='paidLinkBooth')fire('paid_click',toolId+'_booth');
+    else if(a.id==='paidLinkCoconala')fire('paid_click',toolId+'_coconala');
+    else if(/booth\.pm\/items\//.test(a.href))fire('paid_click');
+  });
+  function checkResult(){setTimeout(function(){var r=document.getElementById('result');if(r&&(r.classList.contains('show')||r.textContent.trim().length>20))fire('tool_result');},80);}
+  ['example'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',checkResult);});
+  var f=document.querySelector('form'); if(f)f.addEventListener('submit',checkResult);
+})();
+</script>
+</body>
+</html>
