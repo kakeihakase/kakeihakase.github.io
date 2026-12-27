@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ボーナス残り配分チェック｜家計博士</title>
+<meta name="description" content="ボーナス額、すでに使った額、いま残っている額、守りたいお金、使いたいお金を入れると、残りの配分と今週やる3つが分かります。入力内容は外部に送信されません。">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://kakeihakase.github.io/bonus-remaining-check.html">
+<meta property="og:title" content="ボーナス残り配分チェック｜家計博士">
+<meta property="og:description" content="ボーナス額、すでに使った額、いま残っている額、守りたいお金、使いたいお金を入れると、残りの配分と今週やる3つが分かります。入力内容は外部に送信されません。">
+<meta property="og:url" content="https://kakeihakase.github.io/bonus-remaining-check.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+
+<style>
+  :root{
+    --ink:#1f2937; --muted:#5b6472; --line:#d8c9a3; --cream:#fff8e6;
+    --green:#0b5442; --green-dark:#073f31; --green-soft:#ecfdf5;
+    --gold:#b7791f; --gold-soft:#fffbeb; --red:#8c2d20; --red-soft:#fff1ed;
+    --blue:#1d4ed8; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 16px 44px; background:var(--cream); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.65;
+  }
+  main{max-width:840px;margin:0 auto}
+  .eyebrow{margin:0 0 6px;color:var(--gold);font-weight:850;font-size:14px;letter-spacing:.04em}
+  h1{margin:0;color:var(--green-dark);font-size:clamp(30px,6vw,44px);line-height:1.22}
+  .lead{margin:12px 0 0;font-size:17px}
+  .lead strong{color:var(--green-dark)}
+  .privacy{
+    margin:16px 0 0;padding:12px 14px;border:1px solid #a7f3d0;border-radius:12px;
+    background:var(--green-soft);color:#065f46;font-weight:700;
+  }
+  .panel{
+    margin-top:20px;padding:20px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;box-shadow:0 3px 12px rgba(73,52,10,.07);
+  }
+  h2{margin:0 0 6px;color:var(--green-dark);font-size:22px;line-height:1.35}
+  h3{margin:20px 0 8px;color:var(--green-dark);font-size:18px}
+  .note{margin:6px 0;color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+  label{display:block;font-weight:750}
+  label small{display:block;margin-top:2px;color:var(--muted);font-weight:400;line-height:1.45}
+  input{
+    display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #b8c2cc;
+    border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px;
+  }
+  input:focus,button:focus-visible,a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  button{appearance:none;border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:850;cursor:pointer}
+  .primary{background:var(--green);color:#fff;flex:1 1 220px}
+  .primary:hover{background:var(--green-dark)}
+  .secondary{background:#fff;color:var(--green-dark);border:1px solid var(--green)}
+  .ghost{background:transparent;color:var(--muted);border:1px solid #cbd5e1}
+  .error{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--red-soft);color:var(--red);font-weight:800}
+  .result{display:none}
+  .result.show{display:block}
+  .headline{
+    padding:18px;border-radius:16px;background:var(--green-soft);border:1px solid #a7f3d0;
+  }
+  .headline.warn{background:var(--gold-soft);border-color:#fde68a}
+  .headline.bad{background:var(--red-soft);border-color:#fecaca}
+  .headline .label{font-size:13px;font-weight:850;color:var(--muted)}
+  .headline .value{margin-top:2px;font-size:clamp(30px,6vw,42px);font-weight:900;line-height:1.2;color:var(--green-dark)}
+  .headline.warn .value{color:#92400e}
+  .headline.bad .value{color:var(--red)}
+  .headline p{margin:8px 0 0}
+  .stack{
+    display:flex;height:28px;margin-top:16px;overflow:hidden;border-radius:999px;
+    background:#e5e7eb;border:1px solid #d1d5db;
+  }
+  .stack span{display:block;height:100%;min-width:0}
+  .seg-protect{background:var(--green)}
+  .seg-use{background:#d97706}
+  .seg-undecided{background:#94a3b8}
+  .seg-over{background:#b91c1c}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;font-size:14px;color:var(--muted)}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:3px;vertical-align:-1px}
+  table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff}
+  th,td{padding:10px;border-bottom:1px solid #eadfbd;text-align:left;vertical-align:top}
+  th{color:var(--green-dark);background:#fffdf6}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  ol.actions-list{margin:8px 0 0;padding-left:1.5em}
+  ol.actions-list li{margin:8px 0}
+  .paid{
+    margin-top:22px;padding:18px;border:2px solid var(--green);border-radius:16px;
+    background:linear-gradient(180deg,#fff,#f0fdf4);
+  }
+  .paid .tag{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:850}
+  .paid h3{margin-top:10px;font-size:21px}
+  .paid ul{margin:8px 0;padding-left:1.3em}
+  .paid a{
+    display:block;margin-top:14px;padding:13px 16px;border-radius:11px;background:var(--green);
+    color:#fff;text-align:center;text-decoration:none;font-weight:900;
+  }
+  .paid a:hover{background:var(--green-dark)}
+  details{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fffdf6}
+  summary{cursor:pointer;font-weight:850;color:var(--green-dark)}
+  footer{margin-top:24px;color:var(--muted);font-size:13px}
+  @media (max-width:680px){
+    body{padding:22px 12px 36px}
+    .panel{padding:16px}
+    .grid{grid-template-columns:1fr}
+    th,td{padding:9px 7px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .actions,.paid a{display:none!important}
+    .panel{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">冬のボーナスを一部使ったあとの棚卸し</p>
+  <h1>ボーナス残り<br>配分チェック</h1>
+  <p class="lead">ボーナス額と使った額、いま残っている額を入れると、<strong>守るお金</strong>、<strong>使うお金</strong>、<strong>まだ決めていないお金</strong>に分けられます。</p>
+  <p class="privacy">入力内容はこのブラウザの中だけで計算し、外部へ送信しません。名前・口座番号・連絡先は入力しないでください。</p>
+
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title">1. いまの数字を入れる</h2>
+    <p class="note">年末年始の出費や年払いを思い浮かべながら、だいたいの額で大丈夫です。配分の割合に全家庭共通の正解はありません。</p>
+
+    <div class="grid">
+      <label>ボーナス手取り額（円）
+        <small>実際に受け取った額</small>
+        <input id="bonusAmount" type="number" min="0" step="1000" placeholder="例：500000" inputmode="numeric">
+      </label>
+      <label>すでに使った額（円）
+        <small>買い物・帰省・支払いなど</small>
+        <input id="spentAmount" type="number" min="0" step="1000" placeholder="例：120000" inputmode="numeric">
+      </label>
+      <label>いま残っている額（円）
+        <small>空欄なら、ボーナス額−使った額で計算します</small>
+        <input id="remainingAmount" type="number" min="0" step="1000" placeholder="例：380000" inputmode="numeric">
+      </label>
+      <label>守りたいお金（円）
+        <small>貯蓄・年払い・税金など、残しておきたい額</small>
+        <input id="protectAmount" type="number" min="0" step="1000" placeholder="例：200000" inputmode="numeric">
+      </label>
+      <label>使いたいお金（円）
+        <small>楽しみ・生活の補填など、これから使う上限</small>
+        <input id="useAmount" type="number" min="0" step="1000" placeholder="例：100000" inputmode="numeric">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="check" type="button">残りの配分を見る</button>
+      <button class="secondary" id="sample" type="button">例の数字で試す</button>
+      <button class="ghost" id="reset" type="button">入力を消す</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </section>
+
+  <section class="panel result" id="result" aria-live="polite" aria-labelledby="result-title">
+    <h2 id="result-title">2. 残りの配分</h2>
+    <p class="note" id="resultLead"></p>
+
+    <div class="headline" id="headlineCard">
+      <div class="label" id="headlineLabel">まだ決めていないお金</div>
+      <div class="value" id="headlineValue">—</div>
+      <p id="headlineText"></p>
+      <div class="stack" id="stack" aria-hidden="true">
+        <span class="seg-protect" id="segProtect"></span>
+        <span class="seg-use" id="segUse"></span>
+        <span class="seg-undecided" id="segUndecided"></span>
+        <span class="seg-over" id="segOver"></span>
+      </div>
+      <div class="legend">
+        <span><i class="seg-protect"></i>守るお金</span>
+        <span><i class="seg-use"></i>使うお金</span>
+        <span><i class="seg-undecided"></i>未決定</span>
+        <span id="legendOver" hidden><i class="seg-over"></i>不足分</span>
+      </div>
+    </div>
+
+    <h3>数字の内訳</h3>
+    <table>
+      <thead>
+        <tr><th>項目</th><th class="num">金額</th><th class="num">ボーナス比</th><th class="num">残り比</th></tr>
+      </thead>
+      <tbody id="resultRows"></tbody>
+    </table>
+    <p class="note" id="differenceNote"></p>
+
+    <h3>今週やる3つ</h3>
+    <ol class="actions-list" id="nextActions"></ol>
+
+    <div class="actions">
+      <button class="secondary" id="copy" type="button">結果をコピーする</button>
+      <button class="ghost" id="print" type="button">印刷する</button>
+    </div>
+    <p class="note" id="copyStatus" role="status"></p>
+
+    <div class="paid">
+      <span class="tag">次の一歩</span>
+      <h3>配分を表に残して、実際の振り分けまで管理したい方へ</h3>
+      <p>無料チェックは、いま残っているお金の分け方を見るための入口です。配分プラン、使い道の予算と実績、振り分け記録までExcelで残したい場合は、既存のボーナス配分シートがあります。</p>
+      <ul>
+        <li>手取り額と配分割合から金額を自動計算</li>
+        <li>使い道ごとの予算・実績と、振り分け記録</li>
+        <li>配分から実績確認までのチェックリスト付き</li>
+      </ul>
+      <a id="paidLink" href="https://kakeihakase.booth.pm/items/9519109?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=bonus_remaining_check_202612&amp;utm_content=paid_300" target="_blank" rel="noopener">ボーナス配分シート Excel（300円）を見る</a>
+    </div>
+
+    <details>
+      <summary>計算のしかたと注意</summary>
+      <p>いま残っている額を入れた場合は、その額を配分の土台にします。空欄の場合は、ボーナス手取り額からすでに使った額を引いて計算します。未決定のお金は「残り−守るお金−使うお金」です。守るお金と使うお金の合計が残りを超える場合は、不足分を表示します。</p>
+      <p>このチェックは一般的な家計管理の整理です。貯蓄や投資の商品、割合、売買を勧めるものではありません。税務・投資など個別の判断は専門家へご相談ください。</p>
+    </details>
+  </section>
+
+  <footer>家計博士｜入力内容は保存されません。ページを閉じると消えます。</footer>
+<p style="text-align:center;margin-top:28px"><a href="tools.html">無料ツール一覧</a>｜<a href="links.html">家計博士リンク集</a>｜<a href="privacy.html">プライバシーポリシー</a>｜<a href="contact.html">お問い合わせ</a></p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  function calculateAllocation(input){
+    var bonus = Number(input.bonusAmount || 0);
+    var spent = Number(input.spentAmount || 0);
+    var hasRemaining = input.remainingAmount !== null && input.remainingAmount !== undefined && input.remainingAmount !== "";
+    var remaining = hasRemaining ? Number(input.remainingAmount) : bonus - spent;
+    var protect = Number(input.protectAmount || 0);
+    var use = Number(input.useAmount || 0);
+    var expectedRemaining = bonus - spent;
+    var difference = remaining - expectedRemaining;
+    var allocated = protect + use;
+    var undecided = remaining - allocated;
+    var shortfall = Math.max(0, -undecided);
+    var status = "balanced";
+    if(shortfall > 0) status = "shortfall";
+    else if(undecided > 0) status = "undecided";
+    else if(remaining === 0) status = "empty";
+
+    function pct(value, base){
+      return base > 0 ? value / base * 100 : 0;
+    }
+
+    return {
+      bonus: bonus,
+      spent: spent,
+      remaining: remaining,
+      expectedRemaining: expectedRemaining,
+      difference: difference,
+      hasRemaining: hasRemaining,
+      protect: protect,
+      use: use,
+      allocated: allocated,
+      undecided: undecided,
+      shortfall: shortfall,
+      status: status,
+      percentages: {
+        spentBonus: pct(spent, bonus),
+        remainingBonus: pct(remaining, bonus),
+        protectBonus: pct(protect, bonus),
+        useBonus: pct(use, bonus),
+        undecidedBonus: pct(Math.max(undecided, 0), bonus),
+        protectRemaining: pct(protect, remaining),
+        useRemaining: pct(use, remaining),
+        undecidedRemaining: pct(Math.max(undecided, 0), remaining)
+      }
+    };
+  }
+
+  var api = { calculateAllocation: calculateAllocation };
+  if(typeof window !== "undefined") window.BonusRemainingCheck = api;
+  if(typeof module !== "undefined" && module.exports) module.exports = api;
+  if(typeof document === "undefined") return;
+
+  var ids = ["bonusAmount","spentAmount","remainingAmount","protectAmount","useAmount"];
+  var els = {};
+  ids.forEach(function(id){ els[id] = document.getElementById(id); });
+  var result = document.getElementById("result");
+  var error = document.getElementById("error");
+  var lastResult = null;
+  var lastText = "";
+
+  function yen(value){
+    var sign = value < 0 ? "−" : "";
+    return sign + Math.abs(Math.round(value)).toLocaleString("ja-JP") + "円";
+  }
+  function percent(value){
+    return value.toFixed(1).replace(/\.0$/, "") + "％";
+  }
+  function readInput(){
+    var input = {};
+    ids.forEach(function(id){
+      input[id] = els[id].value === "" ? "" : Number(els[id].value);
+    });
+    return input;
+  }
+  function validate(input){
+    if(!input.bonusAmount || input.bonusAmount <= 0) return "ボーナス手取り額を入れてください。";
+    for(var i=0;i<ids.length;i++){
+      var value = input[ids[i]];
+      if(value !== "" && (!Number.isFinite(value) || value < 0)) return "金額は0円以上で入れてください。";
+    }
+    return "";
+  }
+  function row(label, amount, bonusPct, remainingPct){
+    return "<tr><td>" + label + "</td><td class=\"num\">" + yen(amount) + "</td><td class=\"num\">" +
+      (bonusPct === null ? "—" : percent(bonusPct)) + "</td><td class=\"num\">" +
+      (remainingPct === null ? "—" : percent(remainingPct)) + "</td></tr>";
+  }
+  function buildActions(r){
+    var actions = [];
+    if(r.shortfall > 0){
+      actions.push("守るお金と使うお金の合計が、残りを" + yen(r.shortfall) + "超えています。どちらをいくら減らすか、合計で" + yen(r.shortfall) + "分だけ先に決めます。");
+      actions.push("年払い・税金など日付が決まっている支払いを先に書き出し、守るお金の中にその分が入っているか確かめます。");
+      actions.push("使うお金は品目と上限を決め、上限を超えた分は未決定のお金ができてからに回します。");
+      return actions;
+    }
+    if(r.remaining === 0){
+      actions.push("残りが0円なので、新しい配分は作らず、すでに使った額の内訳だけを記録します。");
+      actions.push("今後3か月の大きな支払いを書き出し、毎月の家計からいくら積み立てるか決めます。");
+      actions.push("次のボーナスでは、受け取る前に守る割合と使う上限を決めておきます。");
+      return actions;
+    }
+    actions.push("守るお金" + yen(r.protect) + "を、普段使いの残高と分けて見える場所へ移すか、メモで別枠として固定します。");
+    if(r.use > 0){
+      actions.push("使うお金" + yen(r.use) + "は、楽しみ・生活の補填ごとに上限を決め、上限を超えたら未決定分から出す前に一度止まります。");
+    }else{
+      actions.push("使うお金が0円なら、楽しみ枠を本当に0円にするか、小さな上限を決めるかを確認します。");
+    }
+    if(r.undecided > 0){
+      actions.push("未決定の" + yen(r.undecided) + "は、今週中に守る側・使う側のどちらへ入れるか決める日を決めます。決めるまでは使わないお金として扱います。");
+    }else{
+      actions.push("残りの配分が決まったので、実際に分けた日付と金額を記録し、月末に一度だけ残高と比べます。");
+    }
+    return actions;
+  }
+
+  function render(r){
+    lastResult = r;
+    var headline = document.getElementById("headlineCard");
+    var label = document.getElementById("headlineLabel");
+    var value = document.getElementById("headlineValue");
+    var text = document.getElementById("headlineText");
+    headline.className = "headline";
+
+    if(r.shortfall > 0){
+      headline.className += " bad";
+      label.textContent = "配分が残りを超えている額";
+      value.textContent = yen(r.shortfall) + " 不足";
+      text.textContent = "守るお金と使うお金の合計は" + yen(r.allocated) + "で、いま残っている" + yen(r.remaining) + "を超えています。";
+    }else if(r.undecided > 0){
+      headline.className += " warn";
+      label.textContent = "まだ決めていないお金";
+      value.textContent = yen(r.undecided);
+      text.textContent = "残り" + yen(r.remaining) + "のうち、守るお金と使うお金を決めたあとに残る分です。決めるまでは使わないお金として扱うと崩れにくくなります。";
+    }else if(r.remaining === 0){
+      label.textContent = "いま残っているお金";
+      value.textContent = "0円";
+      text.textContent = "今回のボーナス残りは0円です。次回に向けて、大きな支払いの積み立てを決める段階です。";
+    }else{
+      label.textContent = "残りの配分";
+      value.textContent = "決まりました";
+      text.textContent = "残り" + yen(r.remaining) + "を、守るお金" + yen(r.protect) + "と使うお金" + yen(r.use) + "に分け切れています。";
+    }
+
+    document.getElementById("resultLead").textContent =
+      "ボーナス" + yen(r.bonus) + "のうち、すでに使ったのは" + yen(r.spent) + "（" + percent(r.percentages.spentBonus) + "）、いま残っているのは" + yen(r.remaining) + "（" + percent(r.percentages.remainingBonus) + "）です。";
+
+    var stackBase = Math.max(r.remaining, r.allocated, 1);
+    document.getElementById("segProtect").style.width = (r.protect / stackBase * 100) + "%";
+    document.getElementById("segUse").style.width = (r.use / stackBase * 100) + "%";
+    document.getElementById("segUndecided").style.width = (Math.max(r.undecided,0) / stackBase * 100) + "%";
+    document.getElementById("segOver").style.width = (r.shortfall / stackBase * 100) + "%";
+    document.getElementById("legendOver").hidden = r.shortfall <= 0;
+
+    document.getElementById("resultRows").innerHTML =
+      row("すでに使ったお金", r.spent, r.percentages.spentBonus, null) +
+      row("いま残っているお金", r.remaining, r.percentages.remainingBonus, 100) +
+      row("守るお金", r.protect, r.percentages.protectBonus, r.percentages.protectRemaining) +
+      row("使うお金", r.use, r.percentages.useBonus, r.percentages.useRemaining) +
+      row(r.shortfall > 0 ? "不足分" : "まだ決めていないお金", Math.abs(r.undecided),
+          r.shortfall > 0 ? null : r.percentages.undecidedBonus,
+          r.shortfall > 0 ? null : r.percentages.undecidedRemaining);
+
+    var diffNote = document.getElementById("differenceNote");
+    if(r.hasRemaining && r.difference !== 0){
+      diffNote.textContent = "ボーナス額−使った額では" + yen(r.expectedRemaining) + "ですが、入力した残りは" + yen(r.remaining) +
+        "で、差は" + yen(r.difference) + "です。配分は入力した残りを土台に計算しています。差の理由が分からない場合は、入出金を一度確かめてください。";
+    }else if(!r.hasRemaining){
+      diffNote.textContent = "残りは、ボーナス額−使った額で計算しました。実際の残高と違う場合は、「いま残っている額」に入れて計算し直してください。";
+    }else{
+      diffNote.textContent = "ボーナス額−使った額と、入力した残りが一致しています。";
+    }
+
+    var actions = buildActions(r);
+    document.getElementById("nextActions").innerHTML = actions.map(function(action){
+      return "<li>" + action + "</li>";
+    }).join("");
+
+    lastText = [
+      "ボーナス残り配分チェック",
+      "ボーナス手取り：" + yen(r.bonus),
+      "すでに使った額：" + yen(r.spent) + "（" + percent(r.percentages.spentBonus) + "）",
+      "いま残っている額：" + yen(r.remaining) + "（" + percent(r.percentages.remainingBonus) + "）",
+      "守るお金：" + yen(r.protect),
+      "使うお金：" + yen(r.use),
+      r.shortfall > 0 ? "不足分：" + yen(r.shortfall) : "まだ決めていないお金：" + yen(r.undecided),
+      "今週やる3つ：",
+      "1. " + actions[0],
+      "2. " + actions[1],
+      "3. " + actions[2]
+    ].join("\n");
+
+    document.getElementById("copyStatus").textContent = "";
+    result.classList.add("show");
+  }
+
+  document.getElementById("check").addEventListener("click", function(){
+    var input = readInput();
+    var message = validate(input);
+    if(message){
+      error.textContent = message;
+      error.style.display = "block";
+      result.classList.remove("show");
+      return;
+    }
+    error.style.display = "none";
+    render(calculateAllocation(input));
+    result.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("sample").addEventListener("click", function(){
+    els.bonusAmount.value = 500000;
+    els.spentAmount.value = 120000;
+    els.remainingAmount.value = 380000;
+    els.protectAmount.value = 200000;
+    els.useAmount.value = 100000;
+    error.style.display = "none";
+    render(calculateAllocation(readInput()));
+    result.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    ids.forEach(function(id){ els[id].value = ""; });
+    error.style.display = "none";
+    result.classList.remove("show");
+    lastResult = null;
+    lastText = "";
+    els.bonusAmount.focus();
+  });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var status = document.getElementById("copyStatus");
+    if(!lastText){
+      status.textContent = "先に配分を見てください。";
+      return;
+    }
+    function done(){ status.textContent = "結果をコピーしました。"; }
+    function failed(){ status.textContent = "コピーできませんでした。画面の数字をメモしてください。"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastText).then(done).catch(failed);
+    }else{
+      var area = document.createElement("textarea");
+      area.value = lastText;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try{ document.execCommand("copy") ? done() : failed(); }
+      catch(e){ failed(); }
+      document.body.removeChild(area);
+    }
+  });
+
+  document.getElementById("print").addEventListener("click", function(){ window.print(); });
+})();
+</script>
+<script>
+/* tool_start / tool_result / paid_click: 各1セッション1回・入力値は送信しない */
+(function(){
+  var toolId='bonus_remaining_check';
+  function once(name){var k='kh_'+name+'_'+toolId;try{if(sessionStorage.getItem(k)==='1')return false;sessionStorage.setItem(k,'1');}catch(e){}return true;}
+  function fire(name,tid){if(once(name+(tid||''))&&typeof gtag==='function')gtag('event',name,{tool_id:tid||toolId});}
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))fire('tool_start');});
+  document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('input,select'))fire('tool_start');});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null; if(!a)return;
+    if(a.id==='paidLinkBooth')fire('paid_click',toolId+'_booth');
+    else if(a.id==='paidLinkCoconala')fire('paid_click',toolId+'_coconala');
+    else if(/booth\.pm\/items\//.test(a.href))fire('paid_click');
+  });
+  function checkResult(){setTimeout(function(){var r=document.getElementById('result');if(r&&(r.classList.contains('show')||r.textContent.trim().length>20))fire('tool_result');},80);}
+  ['check','sample'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',checkResult);});
+  var f=document.querySelector('form'); if(f)f.addEventListener('submit',checkResult);
+})();
+</script>
+</body>
+</html>
