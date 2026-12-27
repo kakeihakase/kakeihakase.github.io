@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>介護AI 1日30分候補診断｜家計博士</title>
+<meta name="description" content="介護事業所の繰り返し事務から、AIの下書きに向く候補と、人が確認すべき作業を仕分けします。利用者個人情報は入力しません。">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://kakeihakase.github.io/kaigo-ai-30min-shindan.html">
+<meta property="og:title" content="介護AI 1日30分候補診断｜家計博士">
+<meta property="og:description" content="介護事業所の繰り返し事務から、AIの下書きに向く候補と、人が確認すべき作業を仕分けします。利用者個人情報は入力しません。">
+<meta property="og:url" content="https://kakeihakase.github.io/kaigo-ai-30min-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+
+<style>
+:root{--ink:#24313a;--muted:#60707a;--line:#d8e2e7;--bg:#f6f9f7;--card:#fff;--accent:#16765d;--soft:#e8f4ef;--warn:#9a5b00;--warnbg:#fff4dd;--stop:#9b2c2c;--stopbg:#fdecec}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+main{max-width:980px;margin:0 auto;padding:24px 16px 56px}h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:8px 0}.lead{font-size:18px}.note,.small{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 4px 18px rgba(30,60,50,.06)}
+.notice{background:var(--warnbg);border-left:5px solid #d99a20;padding:14px 16px;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.task{border:1px solid var(--line);border-radius:14px;padding:14px}.task h3{margin:0 0 8px;font-size:18px}label{display:block;font-weight:650;margin:10px 0 4px}select,input{width:100%;padding:10px;border:1px solid #b9c8cf;border-radius:9px;font:inherit;background:#fff}.check{display:flex;gap:9px;align-items:flex-start;font-weight:700}.check input{width:auto;margin-top:6px}
+button{font:inherit;font-weight:750;border:0;border-radius:999px;padding:12px 20px;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:var(--soft);color:#0d5c48}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.result{display:none}.result.show{display:block}.big{font-size:34px;font-weight:850;color:var(--accent)}.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:750}.good{background:var(--soft);color:#0d5c48}.mid{background:var(--warnbg);color:var(--warn)}.bad{background:var(--stopbg);color:var(--stop)}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}th{background:#f0f5f3}.scroll{overflow-x:auto}textarea{width:100%;min-height:150px;padding:12px;border:1px solid #b9c8cf;border-radius:10px;font:inherit}
+@media(max-width:640px){.card{padding:16px}th,td{padding:8px 5px;font-size:14px}}
+@media print{button,.actions{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="small">家計博士｜介護事業所の事務効率化</p>
+<h1>介護AI「1日30分」候補診断</h1>
+<p class="lead">繰り返し事務を選ぶと、AIの下書きに向く候補、人が確認すべき点、1日あたりの削減見込み、今週試す1つが出ます。</p>
+<div class="notice"><strong>利用者・職員の個人情報は入力しないでください。</strong>この診断に入れるのは、作業名・回数・分数・情報の種類だけです。制度判断や個別助言をするものではありません。AI利用の可否は、事業所のルールと利用サービスの条件で確認してください。</div>
+
+<section class="card">
+<h2>1. 事務作業を選ぶ</h2>
+<p class="note">当てはまる作業にチェックし、1か月の回数と1回あたりの分数を入れてください。</p>
+<div id="tasks" class="grid"></div>
+<label for="workdays">1か月の稼働日数</label>
+<input id="workdays" type="number" min="1" max="31" value="22">
+<div class="actions">
+<button class="secondary" id="example" type="button">例の数字で試す</button>
+<button class="primary" id="diagnose" type="button">診断する</button>
+<button class="secondary" id="reset" type="button">リセット</button>
+</div>
+</section>
+
+<section class="card result" id="result" aria-live="polite">
+<h2>2. 診断結果</h2>
+<p>選択した事務は月 <strong id="monthly"></strong> 分です。</p>
+<p>削減見込みは月 <strong id="saving"></strong> 分、1日あたり <span class="big" id="perday"></span> 分です。</p>
+<p id="goal"></p>
+<div class="scroll"><table>
+<thead><tr><th>作業</th><th>仕分け</th><th>月時間</th><th>削減見込み</th><th>人が確認すること</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<h3>今週試す1つ</h3>
+<p id="trial"></p>
+<h3>結果をコピー</h3>
+<textarea id="copyText" readonly></textarea>
+<div class="actions">
+<button class="primary" id="copy" type="button">結果をコピーする</button>
+<button class="secondary" id="print" type="button">印刷する</button>
+</div>
+<p class="small">削減率は、個人情報を含まない下書き作業50％、匿名化が必要な作業30％、利用者情報を含む作業0％として置いた棚卸しの目安です。実際の削減を保証するものではありません。</p>
+<div style="margin-top:20px;padding:16px;border:1px solid #bcd8cc;border-radius:14px;background:#f2faf6">
+<h3 style="margin-top:0">次の一歩（必要な場合だけ）</h3>
+<p>無料診断は候補の発見までです。実務表へ落とし込む場合は、事務効率化テンプレート（980円・BOOTH）があります。事業所ごとのルール化が必要な場合は、ココナラ「介護事業所AI活用ルール」（2,000円）も用意しています。制度判断・個別助言は行いません。</p>
+<p><a id="paidLinkBooth" href="https://kakeihakase.booth.pm/items/9470320?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=kaigo_ai_30min_202612&amp;utm_content=paid_980" target="_blank" rel="noopener">事務効率化テンプレート 980円を見る（BOOTH）</a></p>
+<p><a id="paidLinkCoconala" href="https://coconala.com/services/4605131?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=kaigo_ai_30min_202612&amp;utm_content=paid_coconala" target="_blank" rel="noopener">介護事業所AI活用ルール 2,000円を見る（ココナラ）</a></p>
+</div>
+</section>
+<p style="text-align:center;margin-top:28px"><a href="tools.html">無料ツール一覧</a>｜<a href="links.html">家計博士リンク集</a>｜<a href="privacy.html">プライバシーポリシー</a>｜<a href="contact.html">お問い合わせ</a></p>
+</main>
+<script>
+const TASK_DEFS=[
+ {id:'notice',name:'お知らせ・案内文の下書き',kind:'draft',check:'日付、宛先、事業所名、誤解を招く表現'},
+ {id:'meeting',name:'会議メモの見出し整理',kind:'draft',check:'決定事項、担当、期限が元のメモと合うか'},
+ {id:'manual',name:'手順書・マニュアルのたたき台',kind:'draft',check:'現場の実際の手順、安全面、古い情報が混ざっていないか'},
+ {id:'shift',name:'シフト希望の集計表づくり',kind:'staff',check:'氏名を伏せたか、希望と配置の取り違えがないか'},
+ {id:'monthly',name:'月末チェック項目の洗い出し',kind:'draft',check:'締切、提出先、担当が今月の条件と合うか'},
+ {id:'family',name:'家族向け連絡文の下書き',kind:'user',check:'利用者を特定できる情報をAIへ入れない。文面は人が確認する'},
+ {id:'record',name:'支援記録・ケース記録の文章化',kind:'user',check:'利用者情報をAIへ入れない。記録内容は担当者が作成・確認する'},
+ {id:'judge',name:'加算・制度・請求の可否判断',kind:'judge',check:'公式資料と事業所の責任者で判断する。AIの答えだけで決めない'}
+];
+const INFO_LABEL={none:'個人情報なし',staff:'職員情報が関係する',user:'利用者情報が関係する',judge:'制度・請求の判断'};
+const tasksEl=document.getElementById('tasks');
+TASK_DEFS.forEach(t=>{
+ const div=document.createElement('div');div.className='task';div.dataset.id=t.id;
+ div.innerHTML=`<label class="check"><input type="checkbox" class="use"> ${t.name}</label>
+ <label>1か月の回数<input type="number" class="count" min="0" max="500" value="0"></label>
+ <label>1回あたり分数<input type="number" class="minutes" min="0" max="600" value="0"></label>
+ <label>情報の種類<select class="info">
+ <option value="none">個人情報なし</option><option value="staff">職員情報が関係する</option>
+ <option value="user">利用者情報が関係する</option><option value="judge">制度・請求の判断</option></select></label>`;
+ div.querySelector('.info').value=t.kind==='draft'?'none':t.kind;
+ tasksEl.appendChild(div);
+});
+// CALC_START
+function classify(task){
+ if(task.info==='user') return {label:'AIへ入れない',rate:0,cls:'bad'};
+ if(task.info==='judge') return {label:'人が判断する',rate:0,cls:'bad'};
+ if(task.info==='staff') return {label:'匿名化して下書き',rate:.3,cls:'mid'};
+ return {label:'AI下書き向き',rate:.5,cls:'good'};
+}
+function calculateDiagnosis(tasks,workdays){
+ const rows=tasks.filter(t=>t.use&&t.count>0&&t.minutes>0).map(t=>{
+  const c=classify(t),monthly=t.count*t.minutes;
+  return {...t,...c,monthly,saving:Math.round(monthly*c.rate)};
+ });
+ const monthly=rows.reduce((a,r)=>a+r.monthly,0);
+ const saving=rows.reduce((a,r)=>a+r.saving,0);
+ const perDay=workdays>0?saving/workdays:0;
+ const trial=[...rows].filter(r=>r.saving>0).sort((a,b)=>b.saving-a.saving)[0]||null;
+ return {rows,monthly,saving,perDay,trial};
+}
+// CALC_END
+function readTasks(){
+ return [...document.querySelectorAll('.task')].map(div=>{
+  const def=TASK_DEFS.find(t=>t.id===div.dataset.id);
+  return {...def,use:div.querySelector('.use').checked,
+   count:Number(div.querySelector('.count').value)||0,
+   minutes:Number(div.querySelector('.minutes').value)||0,
+   info:div.querySelector('.info').value};
+ });
+}
+function fmt(n){return Math.round(n).toLocaleString('ja-JP')}
+document.getElementById('diagnose').addEventListener('click',()=>{
+ const workdays=Math.max(1,Number(document.getElementById('workdays').value)||22);
+ const r=calculateDiagnosis(readTasks(),workdays);
+ const box=document.getElementById('result');box.classList.add('show');
+ document.getElementById('monthly').textContent=fmt(r.monthly);
+ document.getElementById('saving').textContent=fmt(r.saving);
+ document.getElementById('perday').textContent=(Math.round(r.perDay*10)/10).toLocaleString('ja-JP');
+ document.getElementById('goal').textContent=r.perDay>=30
+  ?'1日30分の目安に届く候補があります。まず安全な下書き作業から試してください。'
+  :'1日30分にはまだ届きません。回数が多い下書き作業を増やすか、作業手順そのものを見直してください。';
+ document.getElementById('rows').innerHTML=r.rows.length?r.rows.map(x=>
+  `<tr><td>${x.name}<br><span class="small">${INFO_LABEL[x.info]}</span></td><td><span class="badge ${x.cls}">${x.label}</span></td><td>${fmt(x.monthly)}分</td><td>${fmt(x.saving)}分</td><td>${x.check}</td></tr>`).join('')
+  :'<tr><td colspan="5">作業を1つ以上選び、回数と分数を入れてください。</td></tr>';
+ document.getElementById('trial').textContent=r.trial
+  ?`「${r.trial.name}」を、個人情報を伏せた形で1回だけ試し、元の作業時間と確認時間を含めて比べる。`
+  :'安全に試せる候補がありません。個人情報を含まない下書き作業から選び直してください。';
+ document.getElementById('copyText').value=
+`介護AI「1日30分」候補診断
+選択した事務：月${fmt(r.monthly)}分
+削減見込み：月${fmt(r.saving)}分（1日あたり${Math.round(r.perDay*10)/10}分）
+今週試す1つ：${r.trial?r.trial.name:'安全な候補なし'}
+※利用者・職員の個人情報はAIへ入れず、制度判断は公式資料と責任者で確認する。`;
+ box.scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('example').addEventListener('click',()=>{
+ const ex={notice:[8,20],meeting:[4,30],manual:[2,60],shift:[1,90],monthly:[1,60],family:[10,10],record:[20,10],judge:[2,30]};
+ document.querySelectorAll('.task').forEach(div=>{
+  const v=ex[div.dataset.id];div.querySelector('.use').checked=true;
+  div.querySelector('.count').value=v[0];div.querySelector('.minutes').value=v[1];
+ });
+ document.getElementById('workdays').value=22;
+ document.getElementById('diagnose').click();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ document.querySelectorAll('.task').forEach(div=>{
+  div.querySelector('.use').checked=false;div.querySelector('.count').value=0;div.querySelector('.minutes').value=0;
+  const def=TASK_DEFS.find(t=>t.id===div.dataset.id);
+  div.querySelector('.info').value=def.kind==='draft'?'none':def.kind;
+ });
+ document.getElementById('workdays').value=22;
+ document.getElementById('result').classList.remove('show');
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const el=document.getElementById('copyText');el.select();
+ try{await navigator.clipboard.writeText(el.value)}catch(e){document.execCommand('copy')}
+});
+document.getElementById('print').addEventListener('click',()=>window.print());
+</script>
+<script>
+/* tool_start / tool_result / paid_click: 各1セッション1回・入力値は送信しない */
+(function(){
+  var toolId='kaigo_ai_30min_shindan';
+  function once(name){var k='kh_'+name+'_'+toolId;try{if(sessionStorage.getItem(k)==='1')return false;sessionStorage.setItem(k,'1');}catch(e){}return true;}
+  function fire(name,tid){if(once(name+(tid||''))&&typeof gtag==='function')gtag('event',name,{tool_id:tid||toolId});}
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))fire('tool_start');});
+  document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('input,select'))fire('tool_start');});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null; if(!a)return;
+    if(a.id==='paidLinkBooth')fire('paid_click',toolId+'_booth');
+    else if(a.id==='paidLinkCoconala')fire('paid_click',toolId+'_coconala');
+    else if(/booth\.pm\/items\//.test(a.href))fire('paid_click');
+  });
+  function checkResult(){setTimeout(function(){var r=document.getElementById('result');if(r&&(r.classList.contains('show')||r.textContent.trim().length>20))fire('tool_result');},80);}
+  ['diagnose','example'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',checkResult);});
+  var f=document.querySelector('form'); if(f)f.addEventListener('submit',checkResult);
+})();
+</script>
+</body>
+</html>
