@@ -104,7 +104,8 @@ const PRODUCTS=[
 {id:9520979,name:"交通費・定期券損益分岐シート",area:["home","fixed"],scene:["cut","goal"],freq:["rare","monthly"],reason:"定期券を買う方が得かどうかを回数から判断できます。",use:"通勤・通学の頻度が変わった時に。"},
 {id:9532627,name:"お小遣い目安シート",area:["daily"],scene:["budget","record"],freq:["monthly","weekly"],reason:"手取りの10％から月枠・週枠・年枠を自動計算できます。",use:"お小遣いの枠を先に決めたい月に。"},
 {id:9534824,name:"医療費積立シート",area:["save"],scene:["goal","record"],freq:["monthly"],reason:"月5,000円の積立と残高を自動計算し、通院や薬代に備えられます。",use:"医療費が重なる月に慌てたくない時に。"},
-{id:9537004,name:"家電買い替え積立シート",area:["save","home"],scene:["goal","record"],freq:["monthly"],reason:"月3,000円の積立と残高を自動計算し、家電の買い替えに備えられます。",use:"冷蔵庫や洗濯機の買い替え時期が見えてきた時に。"}
+{id:9537004,name:"家電買い替え積立シート",area:["save","home"],scene:["goal","record"],freq:["monthly"],reason:"月3,000円の積立と残高を自動計算し、家電の買い替えに備えられます。",use:"冷蔵庫や洗濯機の買い替え時期が見えてきた時に。"},
+{id:9538649,name:"娯楽費予算シート",area:["daily"],scene:["budget","record"],freq:["monthly"],reason:"月1万円枠から週枠・年枠を自動計算できます。",use:"楽しみを我慢せず、月の枠で管理したい時に。"}
 ];
 function recommend(a){
   if(a.area==="free"||a.freq==="rare"&&a.scene==="record"&&a.area==="daily"){
