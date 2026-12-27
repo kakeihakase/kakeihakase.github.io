@@ -101,7 +101,10 @@ const PRODUCTS=[
 {id:9512639,name:"ポイント有効期限チェックシート",area:["yearly"],scene:["forget"],freq:["rare","monthly"],reason:"失効しやすいポイントを期限順に確認できます。",use:"ポイントをためているサービスの棚卸しに。"},
 {id:9514210,name:"ATM・振込手数料チェックシート",area:["yearly","fixed"],scene:["cut","record"],freq:["monthly"],reason:"小さな手数料の積み重なりを見える化できます。",use:"銀行手数料が多いと感じた月に。"},
 {id:9499271,name:"特別費記録シート",area:["yearly","save"],scene:["record","budget"],freq:["monthly","rare"],reason:"年に数回の大きな支出を記録し、次回の備えにつなげられます。",use:"税金・車検・行事費が出た月に。"},
-{id:9520979,name:"交通費・定期券損益分岐シート",area:["home","fixed"],scene:["cut","goal"],freq:["rare","monthly"],reason:"定期券を買う方が得かどうかを回数から判断できます。",use:"通勤・通学の頻度が変わった時に。"}
+{id:9520979,name:"交通費・定期券損益分岐シート",area:["home","fixed"],scene:["cut","goal"],freq:["rare","monthly"],reason:"定期券を買う方が得かどうかを回数から判断できます。",use:"通勤・通学の頻度が変わった時に。"},
+{id:9532627,name:"お小遣い目安シート",area:["daily"],scene:["budget","record"],freq:["monthly","weekly"],reason:"手取りの10％から月枠・週枠・年枠を自動計算できます。",use:"お小遣いの枠を先に決めたい月に。"},
+{id:9534824,name:"医療費積立シート",area:["save"],scene:["goal","record"],freq:["monthly"],reason:"月5,000円の積立と残高を自動計算し、通院や薬代に備えられます。",use:"医療費が重なる月に慌てたくない時に。"},
+{id:9537004,name:"家電買い替え積立シート",area:["save","home"],scene:["goal","record"],freq:["monthly"],reason:"月3,000円の積立と残高を自動計算し、家電の買い替えに備えられます。",use:"冷蔵庫や洗濯機の買い替え時期が見えてきた時に。"}
 ];
 function recommend(a){
   if(a.area==="free"||a.freq==="rare"&&a.scene==="record"&&a.area==="daily"){
