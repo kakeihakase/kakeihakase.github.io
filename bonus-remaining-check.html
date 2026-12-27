@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ボーナス残り配分チェック｜家計博士</title>
-<meta name="description" content="ボーナス額、すでに使った額、いま残っている額、守りたいお金、使いたいお金を入れると、残りの配分と今週やる3つが分かります。入力内容は外部に送信されません。">
+<meta name="description" content="ボーナス額、すでに使った額、いま残っている額、守りたいお金、使いたいお金を入れると、残りの配分と次の一手が分かります。入力内容は外部に送信されません。">
 <meta name="theme-color" content="#1f5f99">
 <link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://kakeihakase.github.io/bonus-remaining-check.html">
 <meta property="og:title" content="ボーナス残り配分チェック｜家計博士">
-<meta property="og:description" content="ボーナス額、すでに使った額、いま残っている額、守りたいお金、使いたいお金を入れると、残りの配分と今週やる3つが分かります。入力内容は外部に送信されません。">
+<meta property="og:description" content="ボーナス額、すでに使った額、いま残っている額、守りたいお金、使いたいお金を入れると、残りの配分と次の一手が分かります。入力内容は外部に送信されません。">
 <meta property="og:url" content="https://kakeihakase.github.io/bonus-remaining-check.html">
 <meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -119,6 +119,7 @@
     .actions,.paid a{display:none!important}
     .panel{box-shadow:none;break-inside:avoid}
   }
+  .sub-actions{opacity:.72;font-size:.95em}
 </style>
 </head>
 <body>
@@ -126,7 +127,7 @@
   <p class="eyebrow">冬のボーナスを一部使ったあとの棚卸し</p>
   <h1>ボーナス残り<br>配分チェック</h1>
   <p class="lead">ボーナス額と使った額、いま残っている額を入れると、<strong>守るお金</strong>、<strong>使うお金</strong>、<strong>まだ決めていないお金</strong>に分けられます。</p>
-  <p class="privacy">入力内容はこのブラウザの中だけで計算し、外部へ送信しません。名前・口座番号・連絡先は入力しないでください。</p>
+  <p class="privacy"><strong>約3分・5項目</strong>｜入力内容はこのブラウザの中だけで計算し、外部へ送信しません。名前・口座番号・連絡先は入力しないでください。</p>
 
   <section class="panel" aria-labelledby="input-title">
     <h2 id="input-title">1. いまの数字を入れる</h2>
@@ -194,8 +195,10 @@
     </table>
     <p class="note" id="differenceNote"></p>
 
-    <h3>今週やる3つ</h3>
+    <h3>次の一手はこれ1つ</h3>
     <ol class="actions-list" id="nextActions"></ol>
+    <p class="note">余裕があれば、その次にやる2つ（今はやらなくて大丈夫です）</p>
+    <ol class="actions-list sub-actions" start="2" id="nextActionsSub"></ol>
 
     <div class="actions">
       <button class="secondary" id="copy" type="button">結果をコピーする</button>
@@ -403,7 +406,8 @@
     }
 
     var actions = buildActions(r);
-    document.getElementById("nextActions").innerHTML = actions.map(function(action){
+    document.getElementById("nextActions").innerHTML = "<li>" + actions[0] + "</li>";
+    document.getElementById("nextActionsSub").innerHTML = actions.slice(1).map(function(action){
       return "<li>" + action + "</li>";
     }).join("");
 
@@ -415,8 +419,9 @@
       "守るお金：" + yen(r.protect),
       "使うお金：" + yen(r.use),
       r.shortfall > 0 ? "不足分：" + yen(r.shortfall) : "まだ決めていないお金：" + yen(r.undecided),
-      "今週やる3つ：",
+      "次の一手はこれ1つ：",
       "1. " + actions[0],
+      "余裕があれば次に：",
       "2. " + actions[1],
       "3. " + actions[2]
     ].join("\n");

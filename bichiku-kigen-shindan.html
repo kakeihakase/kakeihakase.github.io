@@ -8,10 +8,10 @@
 <link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
 <title>備蓄期限切れ予備軍 3分診断｜家計博士</title>
 
-<meta name="description" content="人数と現在の備蓄量、期限が近い物の個数を入れると、何日分あるか、目標までの不足、期限リスク、今週やる3つが分かります。入力内容は外部に送信されません。">
+<meta name="description" content="人数と現在の備蓄量、期限が近い物の個数を入れると、何日分あるか、目標までの不足、期限リスク、次の一手が分かります。入力内容は外部に送信されません。">
 <link rel="canonical" href="https://kakeihakase.github.io/bichiku-kigen-shindan.html">
 <meta property="og:title" content="備蓄期限切れ予備軍 3分診断｜家計博士">
-<meta property="og:description" content="人数と現在の備蓄量、期限が近い物の個数を入れると、何日分あるか、目標までの不足、期限リスク、今週やる3つが分かります。入力内容は外部に送信されません。">
+<meta property="og:description" content="人数と現在の備蓄量、期限が近い物の個数を入れると、何日分あるか、目標までの不足、期限リスク、次の一手が分かります。入力内容は外部に送信されません。">
 <meta property="og:url" content="https://kakeihakase.github.io/bichiku-kigen-shindan.html">
 <meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -127,14 +127,15 @@
     .actions,.paid a{display:none!important}
     .panel{box-shadow:none;break-inside:avoid}
   }
+  .sub-actions{opacity:.72;font-size:.95em}
 </style>
 </head>
 <body>
 <main>
   <p class="eyebrow">防災備蓄を買ったあとの棚卸し</p>
   <h1>備蓄期限切れ予備軍<br>3分診断</h1>
-  <p class="lead">人数と今ある量、期限が近い物の個数を入れると、<strong>何日分あるか</strong>、<strong>目標までの不足</strong>、<strong>今週やる3つ</strong>が分かります。</p>
-  <p class="privacy">入力内容はこのブラウザの中だけで計算し、外部へ送信しません。名前・住所・連絡先は入力しないでください。</p>
+  <p class="lead">人数と今ある量、期限が近い物の個数を入れると、<strong>何日分あるか</strong>、<strong>目標までの不足</strong>、<strong>次の一手</strong>が分かります。</p>
+  <p class="privacy"><strong>約3分・12項目</strong>｜入力内容はこのブラウザの中だけで計算し、外部へ送信しません。名前・住所・連絡先は入力しないでください。</p>
 
   <section class="panel" aria-labelledby="input-title">
     <h2 id="input-title">1. 今ある備蓄を入れる</h2>
@@ -241,8 +242,10 @@
       <tbody id="shortageBody"></tbody>
     </table>
 
-    <h3>今週やる3つ</h3>
+    <h3>次の一手はこれ1つ</h3>
     <ol class="actions-list" id="nextActions"></ol>
+    <p class="note">余裕があれば、その次にやる2つ（今はやらなくて大丈夫です）</p>
+    <ol class="actions-list sub-actions" start="2" id="nextActionsSub"></ol>
 
     <div class="actions">
       <button class="secondary" id="copy" type="button">結果をコピーする</button>
@@ -260,7 +263,7 @@
         <li>持ち出し袋と家族の連絡・避難メモも同じファイルで管理</li>
       </ul>
       <a id="paidLink" data-event="paid_click" href="https://kakeihakase.booth.pm/items/9470330?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=bichiku_kigen_shindan_202612&amp;utm_content=paid_980">備蓄管理シート Excel 980円を見る（BOOTH）</a>
-      <p class="note">買わなくても、上の「今週やる3つ」は今日から使えます。必要量だけ確かめたい方は、無料の<a class="sub" href="bichiku-calc.html?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=bichiku_kigen_shindan_202612&amp;utm_content=related_bichiku_calc">備蓄計算ツール</a>も使えます。</p>
+      <p class="note">買わなくても、上の「次の一手」は今日から使えます。必要量だけ確かめたい方は、無料の<a class="sub" href="bichiku-calc.html?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=bichiku_kigen_shindan_202612&amp;utm_content=related_bichiku_calc">備蓄計算ツール</a>も使えます。</p>
     </div>
   </section>
 
@@ -513,10 +516,12 @@
 
     var actions = buildActions(r);
     el.nextActions.innerHTML = "";
-    actions.forEach(function (action) {
+    var subList = document.getElementById("nextActionsSub");
+    subList.innerHTML = "";
+    actions.forEach(function (action, index) {
       var li = document.createElement("li");
       li.textContent = action;
-      el.nextActions.appendChild(li);
+      (index === 0 ? el.nextActions : subList).appendChild(li);
     });
 
     lastText = [
@@ -526,8 +531,9 @@
       "期限リスク：" + r.risk + "/100（" + r.riskBand + "）",
       "不足：水" + fmt(r.shortage.water, 1) + "L、食料" + fmt(r.shortage.meals) +
         "食分、携帯トイレ" + fmt(r.shortage.toilet) + "回分",
-      "今週やる3つ：",
+      "次の一手はこれ1つ：",
       "1. " + actions[0],
+      "余裕があれば次に：",
       "2. " + actions[1],
       "3. " + actions[2]
     ].join("\n");

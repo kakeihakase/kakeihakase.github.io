@@ -29,7 +29,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:1.08rem;ma
 label.choice{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;background:#fff}label.choice:has(input:checked){border-color:var(--accent);background:var(--accent2)}
 button{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer}.primary{background:var(--accent);color:#fff}.sub{background:var(--accent2);color:var(--accent)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .result{display:none}.result.show{display:block}.item{border-top:1px solid var(--line);padding:14px 0}.item:first-of-type{border-top:0}.price{font-weight:800;color:var(--accent)}
-.free{background:var(--warn);border-radius:12px;padding:14px}.small{font-size:.92rem;color:var(--muted)}a{color:var(--accent);font-weight:700}
+.free{background:var(--warn);border-radius:12px;padding:14px}.subordinate{opacity:.72}.subordinate h3{font-size:1rem}.small{font-size:.92rem;color:var(--muted)}a{color:var(--accent);font-weight:700}
 :focus-visible{outline:3px solid #8fc7ae;outline-offset:2px}@media print{.actions{display:none}body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
@@ -37,7 +37,7 @@ button{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:poi
 <main>
 <p class="small">家計博士の無料ツール</p>
 <h1>300円シート選び処方箋</h1>
-<p class="lead">商品が多くて迷う方へ。3つの質問に答えると、今の困りごとに合う300円シート候補を最大3つ出します。買わなくても済む場合は、無料入口を先に案内します。入力内容は外部送信されません。</p>
+<p class="lead"><strong>約1分・3問</strong>｜商品が多くて迷う方へ。3つの質問に答えると、今の困りごとに合う300円シート候補を最大3つ出します。買わなくても済む場合は、無料入口を先に案内します。入力内容は外部送信されません。</p>
 
 <form id="quiz">
 <section class="card"><fieldset><legend>1. いちばん気になるのは、どれですか？</legend><div class="choices">
@@ -128,8 +128,12 @@ function render(){
   if(r.free){
     html+=`<div class="free"><strong>まずは無料で十分です。</strong><p>今の答えなら、シートを買う前に無料の固定費チェックリストや家計管理アプリで一度見える化するのがおすすめです。困りごとが1つに絞れてから300円シートを選んでも遅くありません。</p><p><a href="https://kakeihakase.github.io/" target="_blank" rel="noopener">無料家計管理アプリを開く</a></p></div>`;
   }else{
-    html+=r.items.map((p,i)=>`<article class="item"><h3>${i+1}. ${p.name} <span class="price">300円</span></h3><p><strong>選ぶ理由：</strong>${p.reason}</p><p><strong>使う場面：</strong>${p.use}</p><p><a href="https://kakeihakase.booth.pm/items/${p.id}" target="_blank" rel="noopener">BOOTHで見る</a></p></article>`).join("");
-    html+=`<p class="small">迷ったら1位だけを選んでください。合わなければ、無料入口からやり直せます。</p>`;
+    const itemHtml=(p,i)=>`<article class="item"><h3>${i+1}. ${p.name} <span class="price">300円</span></h3><p><strong>選ぶ理由：</strong>${p.reason}</p><p><strong>使う場面：</strong>${p.use}</p><p><a href="https://kakeihakase.booth.pm/items/${p.id}" target="_blank" rel="noopener">BOOTHで見る</a></p></article>`;
+    html+=`<p><strong>次の一手はこれ1つ：</strong>まず1位だけを見てください。</p>`+itemHtml(r.items[0],0);
+    if(r.items.length>1){
+      html+=`<div class="subordinate"><p class="small">次点候補（迷ったら選ばなくて大丈夫です）</p>`+r.items.slice(1).map((p,i)=>itemHtml(p,i+1)).join("")+`</div>`;
+    }
+    html+=`<p class="small">合わなければ、無料入口からやり直せます。</p>`;
   }
   html+=`<div class="actions"><button class="sub" type="button" id="copy">結果をコピー</button></div>`;
   result.className="card result show";result.innerHTML=html;

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>年間支払いの山ピーク診断｜家計博士</title>
-<meta name="description" content="今後12か月の大きな支払いを最大6件入れると、最も重い月と金額、月割り積立額、今週やる3つが分かります。入力内容は外部に送信されません。">
+<meta name="description" content="今後12か月の大きな支払いを最大6件入れると、最も重い月と金額、月割り積立額、次の一手が分かります。入力内容は外部に送信されません。">
 <meta name="theme-color" content="#1f5f99">
 <link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://kakeihakase.github.io/nenkan-shiharai-shindan.html">
 <meta property="og:title" content="年間支払いの山ピーク診断｜家計博士">
-<meta property="og:description" content="今後12か月の大きな支払いを最大6件入れると、最も重い月と金額、月割り積立額、今週やる3つが分かります。入力内容は外部に送信されません。">
+<meta property="og:description" content="今後12か月の大きな支払いを最大6件入れると、最も重い月と金額、月割り積立額、次の一手が分かります。入力内容は外部に送信されません。">
 <meta property="og:url" content="https://kakeihakase.github.io/nenkan-shiharai-shindan.html">
 <meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -125,14 +125,15 @@
     .actions,.paid a{display:none!important}
     .panel{box-shadow:none;break-inside:avoid}
   }
+  .sub-actions{opacity:.72;font-size:.95em}
 </style>
 </head>
 <body>
 <main>
   <p class="eyebrow">年に数回の大きな支払いで崩れないために</p>
   <h1>年間支払いの山<br>ピーク診断</h1>
-  <p class="lead">今後12か月の大きな支払いを最大6件入れると、<strong>最も重い月と金額</strong>、<strong>月割り積立額</strong>、<strong>今週やる3つ</strong>が分かります。</p>
-  <p class="privacy">入力内容はこのブラウザの中だけで計算し、外部へ送信しません。名前・住所・口座番号は入力しないでください。</p>
+  <p class="lead">今後12か月の大きな支払いを最大6件入れると、<strong>最も重い月と金額</strong>、<strong>月割り積立額</strong>、<strong>次の一手</strong>が分かります。</p>
+  <p class="privacy"><strong>約5分・最大6件</strong>（1件につき名前・月・金額。名前は任意です）｜入力内容はこのブラウザの中だけで計算し、外部へ送信しません。名前・住所・口座番号は入力しないでください。</p>
 
   <section class="panel" aria-labelledby="input-title">
     <h2 id="input-title">1. 大きな支払いを入れる（最大6件）</h2>
@@ -171,8 +172,10 @@
     </table>
     <p class="note" id="next-detail"></p>
 
-    <h3>今週やる3つ</h3>
+    <h3>次の一手はこれ1つ</h3>
     <ol class="actions-list" id="todo-list"></ol>
+    <p class="note">余裕があれば、その次にやる2つ（今はやらなくて大丈夫です）</p>
+    <ol class="actions-list sub-actions" start="2" id="todo-list-sub"></ol>
 
     <div class="actions">
       <button type="button" class="secondary" id="copy">結果をコピー</button>
@@ -363,19 +366,21 @@ function diagnose(){
       : "入れ忘れた年払い（保険・年会費・税金・車検）が他にないか、通帳やカード明細を1年分ざっと見る"
   ];
   const list = document.getElementById("todo-list");
+  const subList = document.getElementById("todo-list-sub");
   list.innerHTML = "";
-  for(const t of todos){
+  subList.innerHTML = "";
+  todos.forEach((t, index)=>{
     const li = document.createElement("li");
     li.textContent = t;
-    list.appendChild(li);
-  }
+    (index === 0 ? list : subList).appendChild(li);
+  });
 
   lastSummary =
     "年間支払いの山ピーク診断\n" +
     "最も重い月：" + r.peak.month + "月 " + yen(r.peak.total) + "（" + peakNames + "）\n" +
     "入れた年間合計：" + yen(r.annualTotal) + "（" + rows.length + "件）\n" +
     "月割り積立額の目安：月 " + yen(r.monthlyReserve) + "\n" +
-    "今週やる3つ：\n" + todos.map((t,i)=>(i+1)+". "+t).join("\n");
+    "次の一手はこれ1つ：\n1. " + todos[0] + "\n余裕があれば次に：\n2. " + todos[1] + "\n3. " + todos[2];
 
   resultEl.classList.add("show");
   resultEl.scrollIntoView({behavior:"smooth", block:"start"});
