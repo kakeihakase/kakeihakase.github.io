@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家電買い替え・修理 積立診断｜家計博士</title>
+<meta name="description" content="冷蔵庫・洗濯機・エアコンなどの買い替え予定額と、あと何年で買い替えたいか、今ある積立を入れると、毎月の積立目安と次の一手が分かります。入力内容は外部に送信されません。">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://kakeihakase.github.io/kaden-kaikae-shindan.html">
+<meta property="og:title" content="家電買い替え・修理 積立診断｜家計博士">
+<meta property="og:description" content="家電の買い替え予定額から、毎月の積立目安と次の一手が分かります。入力内容は外部に送信されません。">
+<meta property="og:url" content="https://kakeihakase.github.io/kaden-kaikae-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+  :root{--ink:#1f2937;--muted:#5b6472;--line:#d8c9a3;--cream:#fff8e6;--green:#0b5442;--green-dark:#073f31;--green-soft:#ecfdf5;--red:#8c2d20;--red-soft:#fff1ed;--amber:#92400e;--amber-soft:#fffbeb;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 16px 44px;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.65}
+  main{max-width:820px;margin:0 auto}
+  .eyebrow{margin:0 0 6px;color:var(--amber);font-weight:800;font-size:14px;letter-spacing:.04em}
+  h1{margin:0;color:var(--green-dark);font-size:clamp(28px,6vw,42px);line-height:1.25}
+  .lead{margin:12px 0 0;font-size:17px}.lead strong{color:var(--green-dark)}
+  .privacy{margin:16px 0 0;padding:12px 14px;border:1px solid #a7f3d0;border-radius:12px;background:var(--green-soft);color:#065f46;font-weight:700}
+  .panel{margin-top:20px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 12px rgba(73,52,10,.07)}
+  h2{margin:0 0 6px;color:var(--green-dark);font-size:22px;line-height:1.35}
+  h3{margin:20px 0 8px;color:var(--green-dark);font-size:18px}
+  .note{margin:6px 0;color:var(--muted);font-size:14px}
+  .rows{display:grid;gap:10px;margin-top:16px}
+  label{display:block;font-weight:750;font-size:14px;padding:12px;border:1px solid #eadfbd;border-radius:12px;background:#fffdf6}
+  label small{display:block;margin-top:2px;color:var(--muted);font-weight:400;line-height:1.45}
+  input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #b8c2cc;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+  input:focus,button:focus-visible,a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  button{appearance:none;border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:850;cursor:pointer}
+  .primary{background:var(--green);color:#fff;flex:1 1 220px}.primary:hover{background:var(--green-dark)}
+  .secondary{background:#fff;color:var(--green-dark);border:1px solid var(--green)}
+  .ghost{background:transparent;color:var(--muted);border:1px solid #cbd5e1}
+  .error{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--red-soft);color:var(--red);font-weight:800}
+  .result{display:none}.result.show{display:block}
+  .score-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .metric{padding:16px;border-radius:14px;background:var(--amber-soft);border:1px solid #fde68a}
+  .metric.good{background:var(--green-soft);border-color:#a7f3d0}
+  .metric .label{font-size:13px;font-weight:850;color:var(--muted)}
+  .metric .value{margin-top:2px;font-size:32px;font-weight:900;line-height:1.2;color:var(--amber)}
+  .metric.good .value{color:var(--green-dark)}
+  .metric p{margin:6px 0 0}
+  table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff}
+  th,td{padding:10px;border-bottom:1px solid #eadfbd;text-align:left;vertical-align:top}
+  th{color:var(--green-dark);background:#fffdf6}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  ol.actions-list{margin:8px 0 0;padding-left:1.5em}ol.actions-list li{margin:8px 0}
+  details{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fffdf6}
+  summary{cursor:pointer;font-weight:850;color:var(--green-dark)}
+  footer{margin-top:24px;color:var(--muted);font-size:13px}
+  @media (max-width:680px){body{padding:22px 12px 36px}.panel{padding:16px}.score-row{grid-template-columns:1fr}.metric .value{font-size:28px}th,td{padding:9px 7px}}
+  @media print{body{background:#fff;padding:0}.actions{display:none!important}.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">壊れてから慌てて買わないために</p>
+  <h1>家電買い替え・修理<br>積立診断</h1>
+  <p class="lead">冷蔵庫・洗濯機・エアコンなど、次に買い替えそうな家電1つの予定額と時期を入れると、<strong>毎月の積立目安</strong>と<strong>次の一手</strong>が分かります。</p>
+  <p class="privacy"><strong>約3分・6項目</strong>｜入力内容はこのブラウザの中だけで計算し、外部へ送信しません。共有URLにも入力値は入りません。名前・住所・口座番号は入力しないでください。</p>
+
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title">1. 買い替えそうな家電1つを入れる（6項目）</h2>
+    <p class="note">金額は目安で構いません。分からない項目は空欄（0円）でも計算できますが、買い替え予定額だけは入れてください。家電が複数ある場合は、時期が一番近いものから1つずつ診断してください。</p>
+    <div class="rows">
+      <label>買い替え予定額（円）<small>本体価格に、設置・リサイクル・処分などの費用も含めた合計の目安</small>
+        <input type="number" id="price" min="0" step="1000" inputmode="numeric" placeholder="例：150000"></label>
+      <label>あと何か月で買い替えたいか（か月）<small>今すぐなら0、1年後なら12、3年後なら36</small>
+        <input type="number" id="months" min="0" max="120" step="1" inputmode="numeric" placeholder="例：24"></label>
+      <label>すでに用意できている額（円）<small>家電用に分けている貯金や現金。なければ空欄で大丈夫です</small>
+        <input type="number" id="saved" min="0" step="1000" inputmode="numeric" placeholder="例：30000"></label>
+      <label>毎月積み立てられそうな額（円）<small>無理のない範囲の目安。空欄でも診断できます</small>
+        <input type="number" id="monthly" min="0" step="500" inputmode="numeric" placeholder="例：5000"></label>
+      <label>修理で延ばす場合の修理費目安（円）<small>見積もりや目安があれば。分からなければ空欄で大丈夫です</small>
+        <input type="number" id="repair" min="0" step="1000" inputmode="numeric" placeholder="例：30000"></label>
+      <label>今の家電を使っている年数（年）<small>買った年が分かればその差。分からなければ空欄で大丈夫です</small>
+        <input type="number" id="years" min="0" max="40" step="1" inputmode="numeric" placeholder="例：9"></label>
+    </div>
+    <div class="error" id="error" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="primary" id="diagnose">積立の目安を見る</button>
+      <button type="button" class="secondary" id="example">例の数字を入れる</button>
+      <button type="button" class="ghost" id="reset">リセット</button>
+    </div>
+  </section>
+
+  <section class="panel result" id="result" aria-labelledby="result-title" aria-live="polite">
+    <h2 id="result-title">2. 診断結果</h2>
+    <div class="score-row">
+      <div class="metric">
+        <div class="label">買い替えまでに足りない額</div>
+        <div class="value" id="shortage-value">-</div>
+        <p id="shortage-detail"></p>
+      </div>
+      <div class="metric good">
+        <div class="label">毎月の積立目安</div>
+        <div class="value" id="monthly-value">-</div>
+        <p id="monthly-detail"></p>
+      </div>
+    </div>
+    <h3>内訳</h3>
+    <table>
+      <thead><tr><th>項目</th><th class="num">金額・時期</th></tr></thead>
+      <tbody id="detail-body"></tbody>
+    </table>
+    <p class="note" id="next-detail"></p>
+    <h3>次の一手はこれ1つ</h3>
+    <ol class="actions-list" id="todo-list"></ol>
+    <div class="actions">
+      <button type="button" class="secondary" id="copy">結果をコピー</button>
+      <button type="button" class="ghost" id="print">印刷する</button>
+    </div>
+    <p class="note" id="copy-status"></p>
+  </section>
+
+  <details>
+    <summary>計算のしかたと注意</summary>
+    <p>足りない額は「買い替え予定額−用意できている額」（0円未満は0円）、毎月の積立目安は足りない額を買い替えまでの月数で割り、100円単位に切り上げた額です。買い替えが今月（0か月）の場合は積立では間に合わないため、その旨を表示します。修理費目安を入れた場合は、買い替え予定額との割合も表示しますが、修理すべきか買い替えるべきかの個別判断は行いません。家電の寿命・故障の見込み・修理の可否は機種や状態で変わるため、メーカーや販売店・修理業者の案内で確認してください。この診断は家計の棚卸しの目安です。</p>
+  </details>
+
+  <footer>家計博士｜家電買い替え・修理 積立診断</footer>
+  <p style="text-align:center;margin-top:28px"><a href="tools.html">無料ツール一覧</a>｜<a href="links.html">家計博士リンク集</a>｜<a href="privacy.html">プライバシーポリシー</a>｜<a href="contact.html">お問い合わせ</a></p>
+</main>
+
+<script>
+"use strict";
+/*CALC-BEGIN*/
+// 純粋な計算部分。すべて数値。months: 買い替えまでの月数（今月=0）
+function computeKaden(price, months, saved, monthly, repair){
+  const shortage = Math.max(price - saved, 0);
+  const needMonthly = shortage === 0 ? 0 : (months === 0 ? shortage : Math.ceil((shortage / months) / 100) * 100);
+  const gap = monthly > 0 ? needMonthly - monthly : null;
+  const repairRate = repair > 0 && price > 0 ? Math.round((repair / price) * 100) : null;
+  return {shortage, needMonthly, gap, repairRate};
+}
+/*CALC-END*/
+
+const yen = n => n.toLocaleString("ja-JP") + "円";
+const ids = ["price","months","saved","monthly","repair","years"];
+const errorEl = document.getElementById("error");
+const resultEl = document.getElementById("result");
+let lastSummary = "";
+
+function readInputs(){
+  const v = {};
+  let problem = "";
+  for(const id of ids){
+    const raw = document.getElementById(id).value;
+    const n = raw === "" ? 0 : Number(raw);
+    if(raw !== "" && (!Number.isFinite(n) || n < 0)){
+      problem = "数字は0以上で入れてください。";
+    }
+    v[id] = Math.round(n);
+  }
+  if(!problem && v.price <= 0){
+    problem = "買い替え予定額を入れてください。迷ったら「例の数字を入れる」から試せます。";
+  }
+  if(!problem && v.months > 120){
+    problem = "買い替えまでの月数は0〜120か月で入れてください。";
+  }
+  if(!problem && v.years > 40){
+    problem = "使っている年数は0〜40年で入れてください。";
+  }
+  return {v, problem};
+}
+
+function diagnose(){
+  const {v, problem} = readInputs();
+  errorEl.style.display = "none";
+  if(problem){
+    errorEl.textContent = problem;
+    errorEl.style.display = "block";
+    resultEl.classList.remove("show");
+    return;
+  }
+  const r = computeKaden(v.price, v.months, v.saved, v.monthly, v.repair);
+
+  document.getElementById("shortage-value").textContent = yen(r.shortage);
+  document.getElementById("shortage-detail").textContent =
+    "買い替え予定額 " + yen(v.price) + " − 用意できている額 " + yen(v.saved) + " です。";
+  document.getElementById("monthly-value").textContent = r.shortage === 0 ? "不足なし" : (v.months === 0 ? "今月中に " + yen(r.shortage) : "月 " + yen(r.needMonthly));
+  document.getElementById("monthly-detail").textContent =
+    r.shortage === 0 ? "買い替え予定額はすでに用意できています。" :
+    (v.months === 0 ? "買い替えは今月のため、積立では間に合いません。" :
+    "足りない額 " + yen(r.shortage) + " ÷ " + v.months + "か月を100円単位に切り上げた目安です。");
+
+  const rows = [
+    ["買い替え予定額（設置・処分込み）", yen(v.price)],
+    ["用意できている額", yen(v.saved)],
+    ["足りない額", yen(r.shortage)],
+    ["買い替えまで", v.months === 0 ? "今月" : "あと" + v.months + "か月"],
+    ["間に合わせる必要月額", r.shortage === 0 ? "不足なし" : (v.months === 0 ? "今月中に " + yen(r.shortage) : "月 " + yen(r.needMonthly))]
+  ];
+  if(v.monthly > 0 && r.shortage > 0 && v.months > 0){
+    rows.push(["積み立てられそうな額との差", r.gap <= 0 ? "足りる見込み（月 " + yen(-r.gap) + " の余裕）" : "月 " + yen(r.gap) + " 不足"]);
+  }
+  if(r.repairRate !== null){
+    rows.push(["修理費目安と買い替え予定額の割合", yen(v.repair) + "（買い替え予定額の約" + r.repairRate + "%）"]);
+  }
+  if(v.years > 0){
+    rows.push(["今の家電を使っている年数", v.years + "年"]);
+  }
+  const body = document.getElementById("detail-body");
+  body.innerHTML = "";
+  for(const [label, value] of rows){
+    const tr = document.createElement("tr");
+    const td1 = document.createElement("td"); td1.textContent = label;
+    const td2 = document.createElement("td"); td2.className = "num"; td2.textContent = value;
+    tr.appendChild(td1); tr.appendChild(td2);
+    body.appendChild(tr);
+  }
+
+  const nextEl = document.getElementById("next-detail");
+  let todo;
+  if(r.shortage === 0){
+    nextEl.textContent = "買い替え予定額はすでに用意できています。買う時期が来るまで、生活費と分けて置いておくと慌てずに済みます。";
+    todo = "用意できている " + yen(v.price) + " を生活費と分けられる場所（別口座や封筒など）に移して、使わない形にする";
+  }else if(v.months === 0){
+    nextEl.textContent = "買い替えは今月のため、積立では間に合いません。足りない額 " + yen(r.shortage) + " の原資をまず確認し、次に買い替えそうな家電のために来月から積立を始めてください。";
+    todo = "今月の不足額 " + yen(r.shortage) + " の原資がどこから出るか、通帳や残高で1つ確認する";
+  }else if(v.monthly > 0 && r.gap > 0){
+    nextEl.textContent = "買い替えまであと" + v.months + "か月、足りない額は " + yen(r.shortage) + " です。必要月額は月 " + yen(r.needMonthly) + " で、積み立てられそうな額より月 " + yen(r.gap) + " 多い計算です。予定額を下げるか、時期を延ばすか、積立額を上げるか、どれか1つを決めると前に進みます。";
+    todo = "買い替え予定額 " + yen(v.price) + " の内訳（本体・設置・処分）の中で、見直せそうな項目を1つだけ選んで金額を書き出す";
+  }else{
+    nextEl.textContent = "買い替えまであと" + v.months + "か月、足りない額は " + yen(r.shortage) + " です。今から月 " + yen(r.needMonthly) + " を積み立てると買い替え時期に間に合います。";
+    todo = "給料日の翌日に、月 " + yen(r.needMonthly) + " を別口座や封筒など生活費と分けられる場所へ移す設定をする";
+  }
+  const list = document.getElementById("todo-list");
+  list.innerHTML = "";
+  const li = document.createElement("li");
+  li.textContent = todo;
+  list.appendChild(li);
+
+  lastSummary =
+    "家電買い替え・修理 積立診断\n" +
+    "買い替え予定額：" + yen(v.price) + "\n" +
+    "用意できている額：" + yen(v.saved) + "\n" +
+    "足りない額：" + yen(r.shortage) + "\n" +
+    "毎月の積立目安：" + (r.shortage === 0 ? "不足なし" : (v.months === 0 ? "今月中に " + yen(r.shortage) : "月 " + yen(r.needMonthly))) + "\n" +
+    "次の一手はこれ1つ：\n1. " + todo;
+
+  resultEl.classList.add("show");
+  resultEl.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+document.getElementById("diagnose").addEventListener("click", diagnose);
+document.getElementById("example").addEventListener("click", ()=>{
+  const ex = {price:150000, months:24, saved:30000, monthly:5000, repair:30000, years:9};
+  for(const id of ids){ document.getElementById(id).value = String(ex[id]); }
+  diagnose();
+});
+document.getElementById("reset").addEventListener("click", ()=>{
+  for(const id of ids){ document.getElementById(id).value = ""; }
+  errorEl.style.display = "none";
+  resultEl.classList.remove("show");
+  document.getElementById("copy-status").textContent = "";
+  lastSummary = "";
+});
+document.getElementById("copy").addEventListener("click", async ()=>{
+  const status = document.getElementById("copy-status");
+  if(!lastSummary){ status.textContent = "先に診断してください。"; return; }
+  try{
+    await navigator.clipboard.writeText(lastSummary);
+    status.textContent = "結果をコピーしました。";
+  }catch(e){
+    status.textContent = "コピーできませんでした。結果画面をそのまま保存してください。";
+  }
+});
+document.getElementById("print").addEventListener("click", ()=>window.print());
+</script>
+<script>
+/* tool_start / tool_result のみ・各1セッション1回・入力値は送信しない */
+(function(){
+  var toolId='kaden_kaikae_shindan';
+  function once(name){var k='kh_'+name+'_'+toolId;try{if(sessionStorage.getItem(k)==='1')return false;sessionStorage.setItem(k,'1');}catch(e){}return true;}
+  function fire(name){if(once(name)&&typeof gtag==='function')gtag('event',name,{tool_id:toolId});}
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))fire('tool_start');});
+  document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('input,select'))fire('tool_start');});
+  function checkResult(){setTimeout(function(){var r=document.getElementById('result');if(r&&r.classList.contains('show'))fire('tool_result');},80);}
+  ['diagnose','example'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',checkResult);});
+})();
+</script>
+</body>
+</html>
