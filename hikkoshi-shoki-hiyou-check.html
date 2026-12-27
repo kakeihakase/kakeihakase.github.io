@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引っ越し初期費用逆算チェック｜家計博士</title>
+<meta name="description" content="家賃・契約時費用・引越し代・買い足しから初期費用の合計と月あたり積立額を出す無料チェック（約3分・6項目）。入力値は外部送信しません。">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://kakeihakase.github.io/hikkoshi-shoki-hiyou-check.html">
+<meta property="og:title" content="引っ越し初期費用逆算チェック｜家計博士">
+<meta property="og:description" content="家賃・契約時費用・引越し代・買い足しから初期費用の合計と月あたり積立額を出す無料チェック（約3分・6項目）。入力値は外部送信しません。">
+<meta property="og:url" content="https://kakeihakase.github.io/hikkoshi-shoki-hiyou-check.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>:root{--ink:#1f2a2e;--muted:#5b6b70;--line:#d8e2e4;--accent:#0f6b5c;--accent2:#e7f3f0;--warnbg:#fff6e0;--radius:14px}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:#f7faf9;line-height:1.7}main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.55rem;line-height:1.4;margin:8px 0}.lead{color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}label{display:block;margin:12px 0 4px;font-weight:700}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:#fff;font-weight:400}button{border:0;border-radius:10px;padding:12px 16px;font-size:1rem;cursor:pointer}.primary{background:var(--accent);color:#fff;width:100%;font-weight:700;margin-top:16px}.sub{background:var(--accent2);color:var(--ink);margin:6px 6px 0 0}:focus-visible{outline:3px solid #f2b705;outline-offset:2px}.note{background:var(--warnbg);border-left:4px solid #f2b705;padding:10px 12px;border-radius:8px}.result{background:#f4f7f4;border:1px solid #b9c9b9;padding:16px;margin-top:20px;white-space:pre-wrap}.small{font-size:.9rem;color:var(--muted)}@media print{button{display:none}body{background:#fff}.card{border:0}}</style>
+</head>
+<body>
+<main>
+<p class="small">家計博士の無料チェック</p>
+<h1>引っ越し初期費用逆算チェック</h1>
+<p class="lead"><strong>約3分・6項目</strong>（家賃、契約時費用、引越し代、買い足し、今あるお金、引っ越しまでの月数）で、初期費用の合計と、引っ越し日までに月いくら積み立てればよいかが出ます。入力値はこの画面の中だけで使い、外部送信しません。</p>
+<p class="note"><strong>線引き：</strong>金額は目安の整理です。物件の推薦や契約判断、不動産取引の判断・交渉代行はしません。契約時費用の内訳は不動産会社・引越し会社の見積もりで必ず確認してください。</p>
+<section class="card" aria-labelledby="input-h">
+<h2 id="input-h">1. いまの状態を入れる</h2>
+<label>家賃（円／月）<input id="rent" type="number" value="70000"></label>
+<label>敷金・礼金・仲介手数料など契約時費用（円）<input id="contract" type="number" value="210000"></label>
+<label>引越し代（円）<input id="move" type="number" value="80000"></label>
+<label>家具・家電・日用品の買い足し（円）<input id="goods" type="number" value="100000"></label>
+<label>今ある引っ越し用のお金（円）<input id="have" type="number" value="150000"></label>
+<label>引っ越しまでの月数<input id="months" type="number" value="4" min="1" max="24"></label>
+<button class="primary" id="run" type="button">結果を見る</button>
+<button class="sub" id="example" type="button">例を入れる</button>
+<button class="sub" id="reset" type="button">リセット</button>
+</section>
+<section class="card" id="result" aria-live="polite" hidden>
+<h2>2. 結果</h2>
+<div class="result" id="out"></div>
+<h3>次の一手はこれ1つ</h3>
+<p class="note" id="nextOne"></p>
+<button class="sub" id="copy" type="button">結果をコピー</button>
+<button class="sub" id="share" type="button">この診断のURLをコピー（入力値は入りません）</button>
+<button class="sub" id="print" type="button">印刷する</button>
+<p class="small" id="shareStatus" aria-live="polite"></p>
+</section>
+</main>
+<script>
+"use strict";
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+function calc(){const rent=+document.getElementById('rent').value||0,c=+document.getElementById('contract').value||0,mv=+document.getElementById('move').value||0,g=+document.getElementById('goods').value||0,h=+document.getElementById('have').value||0,mo=Math.max(1,+document.getElementById('months').value||1);const first=rent+c;const total=first+mv+g;const lack=Math.max(0,total-h);const per=Math.ceil(lack/mo);let t='【引っ越し初期費用の逆算】\n契約時に要るお金（初月家賃＋契約時費用）：'+yen(first)+'\n初期費用の合計：'+yen(total)+'\n今あるお金：'+yen(h)+'\n不足分：'+yen(lack)+'\n'+mo+'か月で貯めるなら月あたり：'+yen(per)+'\n\n余裕があれば今週やること\n1. 引越し代は2社以上で見積もりを比べる\n2. 家具・家電は「初日に要る物」と「後でよい物」に分ける\n3. 契約時費用の内訳を不動産会社に書面でもらう\n\n持ち帰り1行：初期費用は'+yen(total)+'、月'+yen(per)+'の積み立てで間に合う計算です。';document.getElementById('result').hidden=false;document.getElementById('out').textContent=t;document.getElementById('nextOne').textContent=lack>0?('次の給料日に、月あたり積立額'+yen(per)+'を引っ越し用に先に分ける'):'契約時費用の内訳を不動産会社に書面でもらい、この計算と照らす';}
+function example(){document.getElementById('rent').value=70000;document.getElementById('contract').value=210000;document.getElementById('move').value=80000;document.getElementById('goods').value=100000;document.getElementById('have').value=150000;document.getElementById('months').value=4;calc();}
+document.getElementById("run").addEventListener("click",calc);
+document.getElementById("example").addEventListener("click",example);
+document.getElementById("reset").addEventListener("click",()=>location.reload());
+document.getElementById("print").addEventListener("click",()=>window.print());
+document.getElementById("copy").addEventListener("click",async()=>{
+  const t=document.getElementById("out").textContent+"\n\n次の一手はこれ1つ："+document.getElementById("nextOne").textContent;
+  try{await navigator.clipboard.writeText(t);alert("コピーしました");}catch(e){prompt("コピーしてください",t);}
+});
+document.getElementById("share").addEventListener("click",async()=>{
+  const url="https://kakeihakase.github.io/hikkoshi-shoki-hiyou-check.html";const s=document.getElementById("shareStatus");
+  try{await navigator.clipboard.writeText(url);s.textContent="URLをコピーしました。入力値はURLに入っていません。";}
+  catch(e){s.textContent=url;}
+});
+</script>
+<p style="text-align:center;margin-top:28px"><a href="tools.html">無料ツール一覧</a>｜<a href="links.html">家計博士リンク集</a>｜<a href="privacy.html">プライバシーポリシー</a>｜<a href="contact.html">お問い合わせ</a></p>
+<script>
+/* tool_start / tool_result / paid_click: 各1セッション1回・入力値は送信しない（tool_idのみ） */
+(function(){
+  var toolId='hikkoshi_shoki_hiyou_check';
+  function once(name){var k='kh_'+name+'_'+toolId;try{if(sessionStorage.getItem(k)==='1')return false;sessionStorage.setItem(k,'1');}catch(e){}return true;}
+  function fire(name,tid){if(once(name+(tid||''))&&typeof gtag==='function')gtag('event',name,{tool_id:tid||toolId});}
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))fire('tool_start');});
+  document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('input,select'))fire('tool_start');});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null; if(!a)return;
+    if(a.id==='paidLinkBooth')fire('paid_click',toolId+'_booth');
+    else if(a.id==='paidLinkCoconala')fire('paid_click',toolId+'_coconala');
+    else if(/booth\.pm\/items\//.test(a.href))fire('paid_click');
+  });
+  function checkResult(){setTimeout(function(){var r=document.getElementById('result');if(r&&!r.hidden&&r.textContent.trim().length>20)fire('tool_result');},80);}
+  ['run','example'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',checkResult);});
+})();
+</script>
+</body>
+</html>

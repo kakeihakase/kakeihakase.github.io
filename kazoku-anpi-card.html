@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家族安否確認カード作成｜家計博士</title>
+<meta name="description" content="災害時の集合場所・連絡の順番・待ち時間を決めてカードにする無料チェック（約3分・5項目）。入力値は外部送信しません。">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://kakeihakase.github.io/kazoku-anpi-card.html">
+<meta property="og:title" content="家族安否確認カード作成｜家計博士">
+<meta property="og:description" content="災害時の集合場所・連絡の順番・待ち時間を決めてカードにする無料チェック（約3分・5項目）。入力値は外部送信しません。">
+<meta property="og:url" content="https://kakeihakase.github.io/kazoku-anpi-card.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>:root{--ink:#1f2a2e;--muted:#5b6b70;--line:#d8e2e4;--accent:#0f6b5c;--accent2:#e7f3f0;--warnbg:#fff6e0;--radius:14px}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:#f7faf9;line-height:1.7}main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.55rem;line-height:1.4;margin:8px 0}.lead{color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}label{display:block;margin:12px 0 4px;font-weight:700}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:#fff;font-weight:400}button{border:0;border-radius:10px;padding:12px 16px;font-size:1rem;cursor:pointer}.primary{background:var(--accent);color:#fff;width:100%;font-weight:700;margin-top:16px}.sub{background:var(--accent2);color:var(--ink);margin:6px 6px 0 0}:focus-visible{outline:3px solid #f2b705;outline-offset:2px}.note{background:var(--warnbg);border-left:4px solid #f2b705;padding:10px 12px;border-radius:8px}.result{background:#f4f7f4;border:1px solid #b9c9b9;padding:16px;margin-top:20px;white-space:pre-wrap}.small{font-size:.9rem;color:var(--muted)}@media print{button{display:none}body{background:#fff}.card{border:0}}</style>
+</head>
+<body>
+<main>
+<p class="small">家計博士の無料チェック</p>
+<h1>家族安否確認カード作成</h1>
+<p class="lead"><strong>約3分・5項目</strong>（家族の呼び名、集合場所2つ、連絡方法の順番、待ち時間）で、災害時に家族が連絡を取り合うためのカードを作ります。入力値はこの画面の中だけで使い、外部送信しません。この画面を閉じると消えます。氏名・住所・電話番号は入力しないでください（呼び名だけで作れます）。</p>
+<p class="note"><strong>線引き：</strong>これは連絡と集合の段取りを整理する道具です。避難先が安全かどうかの判断はしません。集合場所は自治体のハザードマップで確認してください。印刷した紙の保管場所には注意してください。</p>
+<section class="card" aria-labelledby="input-h">
+<h2 id="input-h">1. いまの状態を入れる</h2>
+<label>家族の呼び名（例：父・母・長女／1行に1人）<textarea id="members" rows="3">父
+母
+長女</textarea></label>
+<label>集合場所（第1）<input id="place1" value="自宅近くの公園"></label>
+<label>集合場所（第2・第1に行けないとき）<input id="place2" value="小学校の校庭"></label>
+<label>連絡方法の順番<select id="method"><option>災害用伝言ダイヤル171→LINE→SMS</option><option>LINE→SMS→電話</option><option>SMS→電話→災害用伝言板</option></select></label>
+<label>連絡が取れないときの待ち時間（時間）<input id="wait" type="number" value="3" min="1" max="24"></label>
+<button class="primary" id="run" type="button">結果を見る</button>
+<button class="sub" id="example" type="button">例を入れる</button>
+<button class="sub" id="reset" type="button">リセット</button>
+</section>
+<section class="card" id="result" aria-live="polite" hidden>
+<h2>2. 結果</h2>
+<div class="result" id="out"></div>
+<h3>次の一手はこれ1つ</h3>
+<p class="note" id="nextOne"></p>
+<button class="sub" id="copy" type="button">結果をコピー</button>
+<button class="sub" id="share" type="button">この診断のURLをコピー（入力値は入りません）</button>
+<button class="sub" id="print" type="button">印刷する</button>
+<p class="small" id="shareStatus" aria-live="polite"></p>
+</section>
+</main>
+<script>
+"use strict";
+function calc(){const m=document.getElementById('members').value.split('\n').map(s=>s.trim()).filter(Boolean);const p1=document.getElementById('place1').value.trim(),p2=document.getElementById('place2').value.trim(),me=document.getElementById('method').value,wa=+document.getElementById('wait').value||3;let miss=[];if(!m.length)miss.push('家族の呼び名');if(!p1)miss.push('集合場所（第1）');if(!p2)miss.push('集合場所（第2）');let t='【家族安否確認カード】\n対象：'+m.join('・')+'（'+m.length+'人）\n集合場所 第1：'+(p1||'未入力')+'\n集合場所 第2：'+(p2||'未入力')+'\n連絡の順番：'+me+'\n連絡が取れないとき：'+wa+'時間待ってから第2集合場所へ\n\n余裕があれば今週やること\n1. 財布・防災袋・玄関に1枚ずつ置く\n2. 集合場所まで実際に歩いて時間を測る\n3. 自治体のハザードマップで集合場所を確認する\n\n持ち帰り1行：連絡が取れないときは、'+wa+'時間待って第2集合場所へ。';if(miss.length)t+='\n\n未入力：'+miss.join('、')+'（分母は入力5項目のうち必須3項目）';document.getElementById('result').hidden=false;document.getElementById('out').textContent=t;document.getElementById('nextOne').textContent=miss.length?('未入力の「'+miss[0]+'」を家族で決めて、このカードを完成させる'): 'このカードを家族全員で読み合わせる（集合場所2つ・連絡の順番・待ち時間を確認）';}
+function example(){document.getElementById('members').value='父\n母\n長女';document.getElementById('place1').value='自宅近くの公園';document.getElementById('place2').value='小学校の校庭';calc();}
+document.getElementById("run").addEventListener("click",calc);
+document.getElementById("example").addEventListener("click",example);
+document.getElementById("reset").addEventListener("click",()=>location.reload());
+document.getElementById("print").addEventListener("click",()=>window.print());
+document.getElementById("copy").addEventListener("click",async()=>{
+  const t=document.getElementById("out").textContent+"\n\n次の一手はこれ1つ："+document.getElementById("nextOne").textContent;
+  try{await navigator.clipboard.writeText(t);alert("コピーしました");}catch(e){prompt("コピーしてください",t);}
+});
+document.getElementById("share").addEventListener("click",async()=>{
+  const url="https://kakeihakase.github.io/kazoku-anpi-card.html";const s=document.getElementById("shareStatus");
+  try{await navigator.clipboard.writeText(url);s.textContent="URLをコピーしました。入力値はURLに入っていません。";}
+  catch(e){s.textContent=url;}
+});
+</script>
+<p style="text-align:center;margin-top:28px"><a href="tools.html">無料ツール一覧</a>｜<a href="links.html">家計博士リンク集</a>｜<a href="privacy.html">プライバシーポリシー</a>｜<a href="contact.html">お問い合わせ</a></p>
+<script>
+/* tool_start / tool_result / paid_click: 各1セッション1回・入力値は送信しない（tool_idのみ） */
+(function(){
+  var toolId='kazoku_anpi_card';
+  function once(name){var k='kh_'+name+'_'+toolId;try{if(sessionStorage.getItem(k)==='1')return false;sessionStorage.setItem(k,'1');}catch(e){}return true;}
+  function fire(name,tid){if(once(name+(tid||''))&&typeof gtag==='function')gtag('event',name,{tool_id:tid||toolId});}
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))fire('tool_start');});
+  document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('input,select'))fire('tool_start');});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null; if(!a)return;
+    if(a.id==='paidLinkBooth')fire('paid_click',toolId+'_booth');
+    else if(a.id==='paidLinkCoconala')fire('paid_click',toolId+'_coconala');
+    else if(/booth\.pm\/items\//.test(a.href))fire('paid_click');
+  });
+  function checkResult(){setTimeout(function(){var r=document.getElementById('result');if(r&&!r.hidden&&r.textContent.trim().length>20)fire('tool_result');},80);}
+  ['run','example'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',checkResult);});
+})();
+</script>
+</body>
+</html>

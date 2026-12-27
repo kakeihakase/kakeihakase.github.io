@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>親の通院付き添い段取りチェック｜家計博士</title>
+<meta name="description" content="予約時刻と移動時間から出発の目安を出し、持ち物と医師に聞くことを1枚にそろえる無料チェック（約3分・5項目）。入力値は外部送信しません。医療の個別判断はしません。">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://kakeihakase.github.io/tsuin-tsukisoi-check.html">
+<meta property="og:title" content="親の通院付き添い段取りチェック｜家計博士">
+<meta property="og:description" content="予約時刻と移動時間から出発の目安を出し、持ち物と医師に聞くことを1枚にそろえる無料チェック（約3分・5項目）。入力値は外部送信しません。医療の個別判断はしません。">
+<meta property="og:url" content="https://kakeihakase.github.io/tsuin-tsukisoi-check.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>:root{--ink:#1f2a2e;--muted:#5b6b70;--line:#d8e2e4;--accent:#0f6b5c;--accent2:#e7f3f0;--warnbg:#fff6e0;--radius:14px}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:#f7faf9;line-height:1.7}main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.55rem;line-height:1.4;margin:8px 0}.lead{color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}label{display:block;margin:12px 0 4px;font-weight:700}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:#fff;font-weight:400}button{border:0;border-radius:10px;padding:12px 16px;font-size:1rem;cursor:pointer}.primary{background:var(--accent);color:#fff;width:100%;font-weight:700;margin-top:16px}.sub{background:var(--accent2);color:var(--ink);margin:6px 6px 0 0}:focus-visible{outline:3px solid #f2b705;outline-offset:2px}.note{background:var(--warnbg);border-left:4px solid #f2b705;padding:10px 12px;border-radius:8px}.result{background:#f4f7f4;border:1px solid #b9c9b9;padding:16px;margin-top:20px;white-space:pre-wrap}.small{font-size:.9rem;color:var(--muted)}@media print{button{display:none}body{background:#fff}.card{border:0}}</style>
+</head>
+<body>
+<main>
+<p class="small">家計博士の無料チェック</p>
+<h1>親の通院付き添い段取りチェック</h1>
+<p class="lead"><strong>約3分・5項目</strong>（通院の目的、移動方法、予約時刻、移動時間、医師に聞きたいこと）で、親の通院に付き添う日の段取りを整理します。入力値はこの画面の中だけで使い、外部送信しません。氏名・病名・薬の名前などは入力しないでください。</p>
+<p class="note"><strong>線引き：</strong>医療・介護の個別判断はしません。症状・薬・治療のことは医師・薬剤師に、介護サービスのことは担当のケアマネジャーや地域包括支援センターに確認してください。ここでは持ち物と連絡の段取りだけを整理します。</p>
+<section class="card" aria-labelledby="input-h">
+<h2 id="input-h">1. いまの状態を入れる</h2>
+<label>通院の目的<select id="purpose"><option>定期受診</option><option>検査</option><option>紹介先の初診</option><option>退院後の受診</option></select></label>
+<label>移動方法<select id="trans"><option>車（家族が運転）</option><option>タクシー</option><option>バス・電車</option><option>介護タクシー</option></select></label>
+<label>予約時刻<input id="time" type="time" value="10:00"></label>
+<label>移動にかかる時間（分）<input id="travel" type="number" value="40" min="0" max="300"></label>
+<label>医師に聞きたいこと（1行に1つ）<textarea id="qs" rows="3">薬の飲み忘れが多いときの工夫
+次回の検査の時期</textarea></label>
+<button class="primary" id="run" type="button">結果を見る</button>
+<button class="sub" id="example" type="button">例を入れる</button>
+<button class="sub" id="reset" type="button">リセット</button>
+</section>
+<section class="card" id="result" aria-live="polite" hidden>
+<h2>2. 結果</h2>
+<div class="result" id="out"></div>
+<h3>次の一手はこれ1つ</h3>
+<p class="note" id="nextOne"></p>
+<button class="sub" id="copy" type="button">結果をコピー</button>
+<button class="sub" id="share" type="button">この診断のURLをコピー（入力値は入りません）</button>
+<button class="sub" id="print" type="button">印刷する</button>
+<p class="small" id="shareStatus" aria-live="polite"></p>
+</section>
+</main>
+<script>
+"use strict";
+function calc(){const pu=document.getElementById('purpose').value,tr=document.getElementById('trans').value,tm=document.getElementById('time').value||'10:00',tv=+document.getElementById('travel').value||0;const qs=document.getElementById('qs').value.split('\n').map(s=>s.trim()).filter(Boolean);const parts=tm.split(':').map(Number);const dep=new Date(2000,0,1,parts[0],parts[1]-tv-30);const depS=String(dep.getHours()).padStart(2,'0')+':'+String(dep.getMinutes()).padStart(2,'0');let t='【通院付き添いの段取り】\n目的：'+pu+'／移動：'+tr+'\n予約：'+tm+'／出発の目安：'+depS+'（移動'+tv+'分＋受付30分前）\n\n持ち物チェック\n□ 保険証・診察券・お薬手帳\n□ 紹介状・検査結果（ある場合）\n□ 現金・支払い手段\n□ 飲み物・軽食・上着\n\n医師に聞くこと（'+qs.length+'件）\n'+(qs.length?qs.map((q,i)=>(i+1)+'. '+q).join('\n'):'（未入力）')+'\n\n余裕があれば帰宅後にやること\n1. 次回予約日を家族のカレンダーに入れる\n2. 薬の変更があればお薬手帳とメモをそろえる\n3. 聞いた答えを1行ずつ書き残す\n\n持ち帰り1行：'+depS+'に出発、聞くことは'+qs.length+'件です。';document.getElementById('result').hidden=false;document.getElementById('out').textContent=t;document.getElementById('nextOne').textContent=qs.length?('前日に持ち物と「医師に聞くこと'+qs.length+'件」を1枚にそろえ、'+depS+'出発を家族で確認する'):'医師に聞きたいことを1つだけ書く（聞き忘れ防止の出発点）';}
+function example(){document.getElementById('purpose').value='定期受診';document.getElementById('trans').value='車（家族が運転）';document.getElementById('time').value='10:00';document.getElementById('travel').value=40;document.getElementById('qs').value='薬の飲み忘れが多いときの工夫\n次回の検査の時期';calc();}
+document.getElementById("run").addEventListener("click",calc);
+document.getElementById("example").addEventListener("click",example);
+document.getElementById("reset").addEventListener("click",()=>location.reload());
+document.getElementById("print").addEventListener("click",()=>window.print());
+document.getElementById("copy").addEventListener("click",async()=>{
+  const t=document.getElementById("out").textContent+"\n\n次の一手はこれ1つ："+document.getElementById("nextOne").textContent;
+  try{await navigator.clipboard.writeText(t);alert("コピーしました");}catch(e){prompt("コピーしてください",t);}
+});
+document.getElementById("share").addEventListener("click",async()=>{
+  const url="https://kakeihakase.github.io/tsuin-tsukisoi-check.html";const s=document.getElementById("shareStatus");
+  try{await navigator.clipboard.writeText(url);s.textContent="URLをコピーしました。入力値はURLに入っていません。";}
+  catch(e){s.textContent=url;}
+});
+</script>
+<p style="text-align:center;margin-top:28px"><a href="tools.html">無料ツール一覧</a>｜<a href="links.html">家計博士リンク集</a>｜<a href="privacy.html">プライバシーポリシー</a>｜<a href="contact.html">お問い合わせ</a></p>
+<script>
+/* tool_start / tool_result / paid_click: 各1セッション1回・入力値は送信しない（tool_idのみ） */
+(function(){
+  var toolId='tsuin_tsukisoi_check';
+  function once(name){var k='kh_'+name+'_'+toolId;try{if(sessionStorage.getItem(k)==='1')return false;sessionStorage.setItem(k,'1');}catch(e){}return true;}
+  function fire(name,tid){if(once(name+(tid||''))&&typeof gtag==='function')gtag('event',name,{tool_id:tid||toolId});}
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))fire('tool_start');});
+  document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('input,select'))fire('tool_start');});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null; if(!a)return;
+    if(a.id==='paidLinkBooth')fire('paid_click',toolId+'_booth');
+    else if(a.id==='paidLinkCoconala')fire('paid_click',toolId+'_coconala');
+    else if(/booth\.pm\/items\//.test(a.href))fire('paid_click');
+  });
+  function checkResult(){setTimeout(function(){var r=document.getElementById('result');if(r&&!r.hidden&&r.textContent.trim().length>20)fire('tool_result');},80);}
+  ['run','example'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',checkResult);});
+})();
+</script>
+</body>
+</html>
