@@ -149,6 +149,10 @@
   .annual-cal-empty { font-size:12.5px; color:#9aa7b4; padding:2px 0; }
   .annual-cal-total { display:flex; justify-content:space-between; border-top:1px solid #e3ebf3; margin-top:7px; padding-top:6px; font-size:13px; font-weight:700; }
   .annual-cal-month.is-peak .annual-cal-total { color:#b45309; }
+  .calc-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .calc-row input[type="text"] { flex:2 1 200px; padding:10px 8px; border:1px solid #d5dfe9; border-radius:7px; font-size:16px; background:#fffdf2; }
+  .calc-row select { flex:1 1 140px; padding:10px 6px; border:1px solid #d5dfe9; border-radius:7px; font-size:15px; background:#fff; }
+  .calc-result { font-size:15px; font-weight:700; color:#1f5f99; margin-top:8px; text-align:center; min-height:22px; }
   @media (max-width: 560px) { .annual-cal-grid { grid-template-columns:repeat(2, 1fr); } }
   @media (max-width: 480px) {
     .summary .value { font-size: 15px; }
@@ -203,6 +207,26 @@
       <div class="bar-labels" id="trend-labels"></div>
       <div class="trend-note" id="trend-summary"></div>
       <p class="note">表示中の月までの12か月分です。月平均と一番多かった月が分かると、光熱費など季節で変わる支出の予算を立てやすくなります。</p>
+    </div>
+    <div class="card">
+      <h2 id="year-summary-title">年間収支</h2>
+      <div class="summary">
+        <div class="box"><div class="label">収入合計（実績）</div><div class="value" id="year-income">0円</div></div>
+        <div class="box"><div class="label">支出合計（実績）</div><div class="value" id="year-expense">0円</div></div>
+        <div class="box"><div class="label">収支合計</div><div class="value" id="year-balance">0円</div></div>
+      </div>
+      <div class="trend-note" id="year-summary-note"></div>
+      <p class="note">表示中の月と同じ年の、入力済みの月だけを合計しています。月を前後に動かすと、年も切り替わります。</p>
+    </div>
+    <div class="card">
+      <h2>レシート電卓</h2>
+      <div class="calc-row">
+        <input type="text" id="calc-expr" inputmode="decimal" placeholder="例：1200+350+98" aria-label="計算式">
+        <select id="calc-target" aria-label="足す支出項目"></select>
+      </div>
+      <div class="calc-result" id="calc-result" aria-live="polite"></div>
+      <button class="tool-btn" id="calc-add" type="button">計算結果を選んだ支出の実績に足す</button>
+      <p class="note">レシートの金額を「＋」でつないで入力すると合計が出ます（×・÷・かっこも使えます）。足す先の項目を選んでボタンを押すと、その項目の実績に加算されます。計算はこの端末の中だけで行われます。</p>
     </div>
     <div class="card">
       <h2>収入</h2>
@@ -526,6 +550,81 @@ function updateMonthlyTotals() {
   renderBreakdown(m, ea);
   renderPrevCompare(ia, ea, bal);
   renderTrend();
+  renderYearSummary();
+  renderCalcTargets();
+}
+function renderYearSummary() {
+  var year = data.month.split("-")[0];
+  var income = 0, expense = 0, months = 0, blackMonths = 0;
+  Object.keys(data.monthly).forEach(function (k) {
+    if (k.slice(0, 4) !== year) return;
+    var md = data.monthly[k];
+    if (!md || !md.income || !md.expense) return;
+    var ia = sumField(md.income, "actual"), ea = sumField(md.expense, "actual");
+    if (ia <= 0 && ea <= 0) return;
+    income += ia; expense += ea; months++;
+    if (ia - ea > 0) blackMonths++;
+  });
+  var bal = income - expense;
+  document.getElementById("year-summary-title").textContent = year + "年の年間収支";
+  document.getElementById("year-income").textContent = fmt(income);
+  document.getElementById("year-expense").textContent = fmt(expense);
+  var balEl = document.getElementById("year-balance");
+  balEl.textContent = fmt(bal);
+  balEl.className = "value " + (bal > 0 ? "pos" : bal < 0 ? "neg" : "");
+  document.getElementById("year-summary-note").innerHTML = months
+    ? "入力済み <b>" + months + "か月</b> ／ 黒字の月 <b>" + blackMonths + "か月</b>"
+      + " ／ 収支の月平均 <b>" + fmt(bal / months) + "</b>"
+    : "この年の実績を入力すると、年間の合計がここに表示されます。";
+}
+function renderCalcTargets() {
+  var sel = document.getElementById("calc-target");
+  if (!sel || document.activeElement === sel) return;
+  var prev = sel.value;
+  sel.innerHTML = monthData().expense.map(function (it) {
+    return "<option value=\"" + esc(it.id) + "\">" + esc((it.name || "").trim() || "（無名）") + "</option>";
+  }).join("");
+  if (prev && monthData().expense.some(function (it) { return it.id === prev; })) sel.value = prev;
+}
+function evalCalcExpr(expr) {
+  var s = String(expr || "")
+    .replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/[＋]/g, "+").replace(/[－−]/g, "-").replace(/[×＊]/g, "*").replace(/[÷／]/g, "/")
+    .replace(/[（]/g, "(").replace(/[）]/g, ")").replace(/[,、\s円]/g, "");
+  if (!s || !/^[0-9+\-*/().]+$/.test(s)) return null;
+  var pos = 0;
+  function parseExpr() {
+    var v = parseTerm();
+    while (s[pos] === "+" || s[pos] === "-") { var op = s[pos++]; var r = parseTerm(); v = op === "+" ? v + r : v - r; }
+    return v;
+  }
+  function parseTerm() {
+    var v = parseFactor();
+    while (s[pos] === "*" || s[pos] === "/") { var op = s[pos++]; var r = parseFactor(); v = op === "*" ? v * r : v / r; }
+    return v;
+  }
+  function parseFactor() {
+    if (s[pos] === "(") { pos++; var v = parseExpr(); if (s[pos] !== ")") throw new Error("paren"); pos++; return v; }
+    if (s[pos] === "-") { pos++; return -parseFactor(); }
+    if (s[pos] === "+") { pos++; return parseFactor(); }
+    var m = /^[0-9]*\.?[0-9]+/.exec(s.slice(pos));
+    if (!m) throw new Error("num");
+    pos += m[0].length;
+    return parseFloat(m[0]);
+  }
+  try {
+    var result = parseExpr();
+    if (pos !== s.length || !isFinite(result)) return null;
+    return result;
+  } catch (e) { return null; }
+}
+function updateCalcResult() {
+  var el = document.getElementById("calc-result");
+  var expr = document.getElementById("calc-expr").value;
+  if (!expr.trim()) { el.textContent = ""; return null; }
+  var v = evalCalcExpr(expr);
+  el.textContent = v === null ? "計算できません。数字と ＋ − × ÷ かっこで入力してください。" : "合計 " + fmt(v);
+  return v;
 }
 function renderBreakdown(m, total) {
   var rows = m.expense.filter(function (it) { return num(it.actual) > 0; })
@@ -594,6 +693,24 @@ function shiftMonth(delta) {
 }
 document.getElementById("prev-month").addEventListener("click", function () { shiftMonth(-1); });
 document.getElementById("next-month").addEventListener("click", function () { shiftMonth(1); });
+document.getElementById("calc-expr").addEventListener("input", updateCalcResult);
+document.getElementById("calc-add").addEventListener("click", function () {
+  var v = updateCalcResult();
+  var el = document.getElementById("calc-result");
+  if (v === null || Math.round(v) <= 0) {
+    el.textContent = "先に計算式を入力してください（例：1200+350+98）。";
+    return;
+  }
+  var targetId = document.getElementById("calc-target").value;
+  var item = monthData().expense.find(function (it) { return it.id === targetId; });
+  if (!item) { el.textContent = "足す先の支出項目がありません。下で項目を追加してください。"; return; }
+  var added = Math.round(v);
+  item.actual = num(item.actual) + added;
+  save(); renderMonthly();
+  document.getElementById("calc-expr").value = "";
+  el.textContent = "「" + ((item.name || "").trim() || "（無名）") + "」の実績に " + fmt(added)
+    + "を足しました（合計 " + fmt(num(item.actual)) + "）。";
+});
 
 /* ---------- 固定費 ---------- */
 function renderFixed() {
