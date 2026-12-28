@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5442">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<title>デジタル終活チェック 無料診断｜スマホの中の見えない契約の次の一手｜家計博士</title>
+<meta name="description" content="契約一覧・引き継ぎ設定・携帯契約・家族への伝え方の8つの質問で、今いちばん先に整える場所と次の一手が分かる無料診断。パスワードは入力しません。入力欄自体がなく、選ぶだけです。">
+<link rel="canonical" href="https://kakeihakase.github.io/digital-shukatsu-check.html">
+<meta property="og:title" content="デジタル終活チェック 無料診断｜家計博士">
+<meta property="og:description" content="スマホの中の見えない契約を、8つの質問で棚卸し。パスワードは受け取りません。選ぶだけの無料診断です。">
+<meta property="og:url" content="https://kakeihakase.github.io/digital-shukatsu-check.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士">
+<meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --ink:#1f2937; --muted:#5b6472; --line:#d8c9a3; --cream:#fff8e6;
+    --green:#0b5442; --green-dark:#073f31; --green-soft:#ecfdf5;
+    --red:#8c2d20; --red-soft:#fff1ed; --amber:#92400e; --amber-soft:#fffbeb;
+    --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 16px 44px; background:var(--cream); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.65;
+  }
+  main{max-width:820px;margin:0 auto}
+  .eyebrow{margin:0 0 6px;color:var(--red);font-weight:800;font-size:14px;letter-spacing:.04em}
+  h1{margin:0;color:var(--green-dark);font-size:clamp(28px,6vw,42px);line-height:1.25}
+  .lead{margin:12px 0 0;font-size:17px}
+  .lead strong{color:var(--green-dark)}
+  .privacy{
+    margin:16px 0 0;padding:12px 14px;border:1px solid #a7f3d0;border-radius:12px;
+    background:var(--green-soft);color:#065f46;font-weight:700;
+  }
+  .notice{
+    margin:12px 0 0;padding:12px 14px;border:1px solid #fde68a;border-radius:12px;
+    background:var(--amber-soft);color:var(--amber);font-weight:700;
+  }
+  .panel{
+    margin-top:20px;padding:20px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;box-shadow:0 3px 12px rgba(73,52,10,.07);
+  }
+  h2{margin:0 0 6px;color:var(--green-dark);font-size:22px;line-height:1.35}
+  h3{margin:20px 0 8px;color:var(--green-dark);font-size:18px}
+  .note{margin:6px 0;color:var(--muted);font-size:14px}
+  .q{font-weight:800;margin:18px 0 6px}
+  .q small{display:block;margin-top:2px;color:var(--muted);font-weight:400;line-height:1.45}
+  .opt{
+    display:block;width:100%;text-align:left;font:inherit;font-size:16px;
+    padding:12px;margin:6px 0;border:1px solid #b8c2cc;border-radius:10px;
+    background:#fff;color:var(--ink);cursor:pointer;
+  }
+  .opt:hover{border-color:var(--green)}
+  .opt.sel{background:var(--green-soft);border-color:var(--green);font-weight:800}
+  button:focus-visible,a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  button{
+    appearance:none;border:0;border-radius:11px;padding:12px 16px;font:inherit;
+    font-weight:850;cursor:pointer;
+  }
+  .primary{background:var(--green);color:#fff;flex:1 1 220px}
+  .primary:hover{background:var(--green-dark)}
+  .secondary{background:#fff;color:var(--green-dark);border:1px solid var(--green)}
+  .ghost{background:transparent;color:var(--muted);border:1px solid #cbd5e1}
+  .error{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--red-soft);color:var(--red);font-weight:800}
+  .result{display:none}
+  .result.show{display:block}
+  .score-row{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:16px}
+  .metric{padding:16px;border-radius:14px;background:var(--green-soft);border:1px solid #a7f3d0}
+  .metric.warn{background:var(--amber-soft);border-color:#fde68a}
+  .metric.bad{background:var(--red-soft);border-color:#fecaca}
+  .metric .label{font-size:13px;font-weight:850;color:var(--muted)}
+  .metric .value{margin-top:2px;font-size:32px;font-weight:900;line-height:1.25;color:var(--green-dark)}
+  .metric.warn .value{color:var(--amber)}
+  .metric.bad .value{color:var(--red)}
+  .metric p{margin:6px 0 0}
+  .bar{height:12px;margin-top:12px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);border-radius:999px}
+  .bar.warn i{background:#d97706}.bar.bad i{background:#b91c1c}
+  table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff}
+  th,td{padding:10px;border-bottom:1px solid #eadfbd;text-align:left;vertical-align:top}
+  th{color:var(--green-dark);background:#fffdf6}
+  ol.actions-list{margin:8px 0 0;padding-left:1.5em}
+  ol.actions-list li{margin:8px 0}
+  .sub-actions{opacity:.72;font-size:.95em}
+  details{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fffdf6}
+  summary{cursor:pointer;font-weight:850;color:var(--green-dark)}
+  footer{margin-top:24px;color:var(--muted);font-size:13px}
+  @media (max-width:680px){
+    body{padding:22px 12px 36px}
+    .panel{padding:16px}
+    .score-row{grid-template-columns:1fr}
+    th,td{padding:9px 7px}
+    .metric .value{font-size:28px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .actions{display:none!important}
+    .panel{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">自分のスマホ・親のスマホが心配な方へ</p>
+  <h1>デジタル終活チェック<br>無料診断</h1>
+  <p class="lead">サブスクやネット口座など、<strong>スマホの中の見えない契約</strong>を、<strong>契約一覧</strong>・<strong>引き継ぎ設定</strong>・<strong>携帯契約</strong>・<strong>家族への伝え方</strong>の8つの質問で棚卸しし、今いちばん先に整える場所と<strong>次の一手</strong>が分かります。</p>
+  <p class="privacy"><strong>約3分・8項目</strong>｜パスワード・暗証番号・アクセスキーは入力しないでください。この診断では受け取りません。パスワードの入力欄自体を作っていません。文字を入力する欄もなく、選ぶだけです。選んだ内容はこのブラウザの中だけで計算し、外部へ送信しません。</p>
+  <p class="notice">順番の注意：携帯電話の契約を先に解約すると、他のサービスの確認コード（SMS認証）が受け取れなくなる場合があります。進め方は「契約一覧の洗い出し → 必要な引き継ぎ → 解約」の順が基本です。</p>
+
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title">1. 今の様子を選ぶ</h2>
+    <p class="note">サービス名や金額そのものは要りません。今の状態にいちばん近いものを選んでください。「分からない」も立派な答えです。その場合は、まず確認する場所が結果に出ます。</p>
+    <div id="quiz"></div>
+    <div class="actions">
+      <button class="primary" id="diagnose" type="button">診断する</button>
+      <button class="secondary" id="sample" type="button">例の回答で試す</button>
+      <button class="ghost" id="reset" type="button">回答を消す</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </section>
+
+  <section class="panel result" id="result" aria-live="polite" aria-labelledby="result-title">
+    <h2 id="result-title">2. 診断結果</h2>
+    <p class="note" id="resultLead"></p>
+
+    <div class="score-row">
+      <div class="metric" id="typeCard">
+        <div class="label">デジタル終活タイプ（家計博士の棚卸し目安）</div>
+        <div class="value" id="typeValue">—</div>
+        <p id="typeText"></p>
+      </div>
+      <div class="metric" id="scoreCard">
+        <div class="label">未整備スコア（低いほど整っています）</div>
+        <div class="value" id="scoreValue">—</div>
+        <p id="scoreText"></p>
+        <div class="bar" id="scoreBar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+
+    <h3>4つの場所の点検結果</h3>
+    <table>
+      <thead>
+        <tr><th>場所</th><th>状態</th><th>見るポイント</th></tr>
+      </thead>
+      <tbody id="domainBody"></tbody>
+    </table>
+
+    <h3>次の一手はこれ1つ</h3>
+    <ol class="actions-list" id="nextActions"></ol>
+    <p class="note">余裕があれば、その次にやる2つ（今はやらなくて大丈夫です）</p>
+    <ol class="actions-list sub-actions" start="2" id="nextActionsSub"></ol>
+    <p class="notice">解約を進めるときも、携帯電話の契約は最後にしてください。先に解約すると、他のサービスの確認コード（SMS認証）が受け取れなくなる場合があります。</p>
+
+    <div class="actions">
+      <button class="secondary" id="copy" type="button">結果をコピーする</button>
+      <button class="ghost" id="print" type="button">印刷する</button>
+    </div>
+
+    <h3>契約一覧シートに書くのは、ここまでで十分です</h3>
+    <table>
+      <thead>
+        <tr><th>書く項目</th><th>書き方の例</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>サービス名の種類</th><td>動画配信、音楽、ネット銀行、電子マネーなど（種類だけで大丈夫です）</td></tr>
+        <tr><th>月額の有無</th><td>月額あり／年払い／無料、の区別。金額を書く場合も手元保管のみで、誰にも送らない</td></tr>
+        <tr><th>引き落とし先の種類</th><td>クレジットカード／銀行口座／携帯料金合算、の種類だけ。カード番号・口座番号は書かない</td></tr>
+        <tr><th>問い合わせ先の記録</th><td>事業者の問い合わせ窓口がある場所（公式サイト・アプリ内など）</td></tr>
+        <tr><th>引き継ぎ設定の有無</th><td>Apple・Googleの公式の引き継ぎ設定をしたかどうか</td></tr>
+      </tbody>
+    </table>
+    <p class="note">パスワード・暗証番号・アクセスキー・復旧コードの欄は作らないでください。IDそのものも原則書かず、書く場合は本人の手元保管のみとし、こちらへ送らないでください。</p>
+  </section>
+
+  <details>
+    <summary>診断の考え方と注意</summary>
+    <p>契約一覧・引き継ぎ設定・携帯契約・家族への伝え方の4か所について、今の状態を選んでもらう棚卸しです。スコアは「整っている＝0、一部できている＝1、未整備・分からない＝2」の合計で、公式な判定ではありません。</p>
+    <p>国民生活センターは、サブスクリプションは解約手続きをしない限り請求が続き、契約者が亡くなっても事業者はその事実を知る手段がないため、遺族等が解約手続きを行う必要があると整理しています（<a href="https://www.kokusen.go.jp/pdf/n-20241120_1.pdf" target="_blank" rel="noopener">国民生活センター報道発表 2024年11月20日</a>）。</p>
+    <p>家族への共有は、パスワードそのものではなく、公式の引き継ぎ設定と契約一覧の存在場所を伝える形がおすすめです。iPhoneの方は<a href="https://support.apple.com/ja-jp/102631" target="_blank" rel="noopener">Apple「故人アカウント管理連絡先」</a>、Android・Googleアカウントの方は<a href="https://support.google.com/accounts/answer/3036546?hl=ja" target="_blank" rel="noopener">Google「アカウント無効化管理ツール」</a>が公式の設定です。対象外のデータ（iCloudキーチェーンのパスワード等）もあるため、公式案内で確認してください。</p>
+    <p>この診断は一般的な整理手順の目安です。アカウントの相続・解約の個別判断、端末のロック解除代行は行いません。資格判断や、解約でいくら節約できるかといった効果の保証も行いません。困ったときは、契約先事業者か、消費生活センター（消費者ホットライン188）へご相談ください。死亡時の手続きの必要書類・受付方法は事業者ごとに違います。</p>
+  </details>
+
+  <footer>
+    <p>提供：家計博士｜無料診断の結果は自己点検の目安です。パスワードは受け取りません。選んだ内容は外部に送信されません。</p>
+    <p><a href="https://kakeihakase.github.io/tools.html">無料計算ツール一覧</a>｜<a href="https://kakeihakase.github.io/privacy.html">プライバシーポリシー</a>｜<a href="https://kakeihakase.github.io/contact.html">お問い合わせ</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // 選択肢は [表示文, スコア]。スコアは 0=整っている / 1=一部 / 2=未整備・分からない。
+  // Q1（スマホの種類）はスコア対象外で、結果の案内文を切り替える。
+  // パスワード・ID・口座番号などの入力欄は作らない。聞くのは状態の選択だけ。
+  var QUESTIONS = [
+    {
+      id: "device",
+      q: "Q1. 主に使っているスマホは？",
+      note: "引き継ぎ設定の案内先を分けるための質問です。",
+      scored: false,
+      options: [
+        ["iPhone", "iphone"],
+        ["Android", "android"],
+        ["両方使っている", "both"],
+        ["分からない", "unknown"]
+      ]
+    },
+    {
+      id: "list",
+      q: "Q2. 契約一覧（サービス名の種類と月額の有無）はありますか？",
+      note: "サービス名や金額そのものは要りません。一覧があるかどうかだけ選んでください。",
+      scored: true,
+      domain: "list",
+      options: [
+        ["一覧があり、最近見直した", 0],
+        ["一覧はあるが、古い・途中まで", 1],
+        ["一覧はない", 2],
+        ["何を契約しているか分からない", 2]
+      ]
+    },
+    {
+      id: "monthly",
+      q: "Q3. 月額請求の全体像は把握していますか？",
+      note: "カード明細・口座明細で、毎月引かれているものを確かめたことがあるかです。",
+      scored: true,
+      domain: "list",
+      options: [
+        ["明細を見て、月額・年払いの区別まで把握している", 0],
+        ["合計のおおよそは分かる", 1],
+        ["明細をあまり見ていない", 2],
+        ["分からない", 2]
+      ]
+    },
+    {
+      id: "withdrawal",
+      q: "Q4. 引き落とし先の種類と問い合わせ先は記録していますか？",
+      note: "カード番号・口座番号は要りません。「カード／口座／携帯料金合算」の種類と、事業者の問い合わせ窓口の場所の記録です。",
+      scored: true,
+      domain: "list",
+      options: [
+        ["引き落とし先の種類と問い合わせ先を記録している", 0],
+        ["どちらか一方だけ記録している", 1],
+        ["記録していない", 2],
+        ["分からない", 2]
+      ]
+    },
+    {
+      id: "hikitsugi",
+      q: "Q5. 公式の引き継ぎ設定をしていますか？",
+      note: "Apple「故人アカウント管理連絡先」やGoogle「アカウント無効化管理ツール」などの設定です。アクセスキーは入力しないでください。",
+      scored: true,
+      domain: "hikitsugi",
+      options: [
+        ["設定済みで、指定した相手にも伝えている", 0],
+        ["設定はしたが、相手に伝えていない", 1],
+        ["設定していない", 2],
+        ["そういう設定があることを知らなかった", 2]
+      ]
+    },
+    {
+      id: "netbank",
+      q: "Q6. ネット銀行・証券・電子マネーの有無を、家族が知っていますか？",
+      note: "口座番号や残高は要りません。「ある／ない」を家族が知っているかだけです。",
+      scored: true,
+      domain: "kazoku",
+      options: [
+        ["有無を家族が知っている", 0],
+        ["一部の家族だけ知っている", 1],
+        ["家族は知らない", 2],
+        ["自分でも整理できていない", 2]
+      ]
+    },
+    {
+      id: "mobile",
+      q: "Q7. 携帯電話の契約先と名義を、家族が知っていますか？",
+      note: "契約は亡くなった後も自動では止まらず、承継か解約の手続きが要ります。手続きの細部は契約先事業者ごとに違います。",
+      scored: true,
+      domain: "keiyaku",
+      options: [
+        ["契約先と名義を家族が知っている", 0],
+        ["契約先だけ、または名義だけ知っている", 1],
+        ["家族は知らない", 2],
+        ["自分でも契約内容を把握していない", 2]
+      ]
+    },
+    {
+      id: "storage",
+      q: "Q8. エンディングノートや契約一覧の保管場所を、家族が知っていますか？",
+      note: "中身ではなく、置き場所を知っているかだけです。パスワードを書いた紙の場所を、ここで入力しないでください。",
+      scored: true,
+      domain: "kazoku",
+      options: [
+        ["保管場所を家族が知っている", 0],
+        ["ノートや一覧はあるが、場所は伝えていない", 1],
+        ["ノートも一覧もない", 2],
+        ["分からない", 2]
+      ]
+    }
+  ];
+
+  var DOMAINS = [
+    { id: "list", label: "契約一覧", max: 6,
+      point: "サービス名の種類・月額の有無・引き落とし先の種類・問い合わせ先の記録" },
+    { id: "hikitsugi", label: "引き継ぎ設定", max: 2,
+      point: "Apple・Googleの公式の引き継ぎ設定と、指定した相手への伝達" },
+    { id: "keiyaku", label: "携帯契約", max: 2,
+      point: "契約先・名義の共有と、解約は最後にする順番（SMS認証の注意）" },
+    { id: "kazoku", label: "家族への伝え方", max: 4,
+      point: "ネット口座の有無と、一覧・ノートの保管場所を家族が知っているか" }
+  ];
+
+  var DEVICE_NOTE = {
+    iphone: "iPhoneの方は、Apple「故人アカウント管理連絡先」の設定が公式の引き継ぎの入口です。iCloudキーチェーンのパスワード等は対象外なので、公式案内で確認してください。",
+    android: "Android・Googleアカウントの方は、Google「アカウント無効化管理ツール」の設定が公式の引き継ぎの入口です。設定しなかった場合の扱いも含め、公式案内で確認してください。",
+    both: "iPhoneとAndroidの両方をお使いの方は、Apple「故人アカウント管理連絡先」とGoogle「アカウント無効化管理ツール」の両方を確認してください。",
+    unknown: "スマホの種類が分からない場合は、まず設定画面で機種を確認し、Apple・Googleどちらのアカウントを使っているかから確かめてください。"
+  };
+
+  var DOMAIN_ACTIONS = {
+    list: "カード明細・口座明細を1か月分開き、毎月・毎年引かれているものを「サービス名の種類／月額の有無／引き落とし先の種類／問い合わせ先」だけの一覧に書き出す。パスワードやカード番号・口座番号の欄は作らない。",
+    hikitsugi: "公式の引き継ぎ設定（Apple「故人アカウント管理連絡先」またはGoogle「アカウント無効化管理ツール」）を1つ設定し、指定した相手に「設定したこと」だけを伝える。パスワードそのものは共有しない。",
+    keiyaku: "携帯電話の契約先と名義を家族に伝え、「解約は最後にする」順番をメモに残す。携帯を先に解約すると、他のサービスの確認コード（SMS認証）が受け取れなくなる場合があります。",
+    kazoku: "契約一覧やエンディングノートの保管場所と、ネット銀行・証券・電子マネーの有無だけを家族に伝える。中身やパスワードではなく、「どこにあるか」と「ある／ない」だけで十分です。"
+  };
+
+  function diagnoseDigitalShukatsu(answers) {
+    // answers: 質問id -> 選択肢の値（Q1は文字列、Q2〜Q8はスコア数値）
+    var missing = QUESTIONS.filter(function (item) {
+      return !(item.id in answers) || answers[item.id] === null || answers[item.id] === undefined;
+    });
+    if (missing.length > 0) {
+      throw new RangeError("未回答の質問があります（あと" + missing.length + "問）。すべて選んでから診断してください。");
+    }
+
+    var domainScore = { list: 0, hikitsugi: 0, keiyaku: 0, kazoku: 0 };
+    var total = 0;
+    QUESTIONS.forEach(function (item) {
+      if (!item.scored) return;
+      var score = Number(answers[item.id]);
+      if ([0, 1, 2].indexOf(score) === -1) {
+        throw new RangeError("回答の形式が正しくありません。選び直してください。");
+      }
+      domainScore[item.domain] += score;
+      total += score;
+    });
+
+    var type, typeText, level;
+    if (total <= 2) {
+      type = "整っている型"; level = "";
+      typeText = "一覧・引き継ぎ・家族への伝え方の土台がそろっています。次は、契約が増えたときに一覧へ足す習慣と、年1回の見直しが中心です。";
+    } else if (total <= 6) {
+      type = "あと一歩型"; level = "warn";
+      typeText = "大きな穴は少なめです。いちばん弱い場所を1つ固めると、家族が困る場面がかなり減ります。";
+    } else if (total <= 10) {
+      type = "要棚卸し型"; level = "warn";
+      typeText = "見えない契約が残りやすい状態です。全部を一度にやらず、次の一手1つから始めてください。";
+    } else {
+      type = "まず一覧型"; level = "bad";
+      typeText = "契約の全体像が見えていない段階です。明細を1か月分見ることから始めると、次にやることがはっきりします。";
+    }
+
+    // 弱い順（同点は契約一覧→引き継ぎ設定→携帯契約→家族への伝え方の順。
+    // 一覧がないと他の手続きの入口が分からないため、一覧を先にする）
+    var ranked = DOMAINS.map(function (d) {
+      return {
+        id: d.id, label: d.label, point: d.point,
+        score: domainScore[d.id], max: d.max,
+        ratio: domainScore[d.id] / d.max
+      };
+    }).sort(function (a, b) {
+      if (b.ratio !== a.ratio) return b.ratio - a.ratio;
+      return DOMAINS.findIndex(function (d) { return d.id === a.id; }) -
+             DOMAINS.findIndex(function (d) { return d.id === b.id; });
+    });
+
+    var actions = ranked.map(function (d) { return DOMAIN_ACTIONS[d.id]; });
+    // 合計が低くても、まるごと未整備の場所（ratio=1）があればそちらを次の一手にする
+    if (total <= 2 && ranked[0].ratio < 1) {
+      actions = [
+        "契約一覧に「最終見直し日」を書き、次回見直しを1年後の同じ月に決める。新しい契約をしたら、その場で1行足す。",
+        actions[0],
+        actions[1]
+      ];
+    }
+
+    return {
+      device: answers.device,
+      total: total,
+      maxTotal: 14,
+      type: type,
+      typeText: typeText,
+      level: level,
+      domains: ranked,
+      deviceNote: DEVICE_NOTE[answers.device] || DEVICE_NOTE.unknown,
+      actions: actions.slice(0, 3)
+    };
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { diagnoseDigitalShukatsu: diagnoseDigitalShukatsu, QUESTIONS: QUESTIONS };
+  }
+  if (typeof document === "undefined") return;
+
+  var answers = {};
+  var quiz = document.getElementById("quiz");
+  var el = {
+    error: document.getElementById("error"),
+    result: document.getElementById("result"),
+    resultLead: document.getElementById("resultLead"),
+    typeCard: document.getElementById("typeCard"),
+    typeValue: document.getElementById("typeValue"),
+    typeText: document.getElementById("typeText"),
+    scoreCard: document.getElementById("scoreCard"),
+    scoreValue: document.getElementById("scoreValue"),
+    scoreText: document.getElementById("scoreText"),
+    scoreBar: document.getElementById("scoreBar"),
+    domainBody: document.getElementById("domainBody"),
+    nextActions: document.getElementById("nextActions"),
+    nextActionsSub: document.getElementById("nextActionsSub"),
+    copy: document.getElementById("copy")
+  };
+  var lastText = "";
+
+  QUESTIONS.forEach(function (item) {
+    var head = document.createElement("p");
+    head.className = "q";
+    head.textContent = item.q;
+    if (item.note) {
+      var small = document.createElement("small");
+      small.textContent = item.note;
+      head.appendChild(small);
+    }
+    quiz.appendChild(head);
+    item.options.forEach(function (option) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "opt";
+      button.textContent = option[0];
+      button.setAttribute("data-q", item.id);
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", function () {
+        answers[item.id] = option[1];
+        var siblings = quiz.querySelectorAll('.opt[data-q="' + item.id + '"]');
+        siblings.forEach(function (sib) {
+          sib.classList.remove("sel");
+          sib.setAttribute("aria-pressed", "false");
+        });
+        button.classList.add("sel");
+        button.setAttribute("aria-pressed", "true");
+        el.error.style.display = "none";
+      });
+      quiz.appendChild(button);
+    });
+  });
+
+  function domainState(d) {
+    if (d.score === 0) return "整っている";
+    if (d.ratio >= 1) return "未整備・要確認";
+    return "一部できている";
+  }
+
+  function render(r) {
+    el.resultLead.textContent =
+      "いちばん先に整える場所は「" + r.domains[0].label + "」です。" + r.deviceNote;
+
+    el.typeCard.className = "metric" + (r.level ? " " + r.level : "");
+    el.typeValue.textContent = r.type;
+    el.typeText.textContent = r.typeText;
+
+    el.scoreCard.className = "metric" + (r.level ? " " + r.level : "");
+    el.scoreBar.className = "bar" + (r.level ? " " + r.level : "");
+    el.scoreValue.textContent = r.total + " / " + r.maxTotal;
+    el.scoreText.textContent =
+      "契約一覧・引き継ぎ設定・携帯契約・家族への伝え方の未整備の合計です。公式な判定ではなく、棚卸しの目安です。";
+    el.scoreBar.querySelector("i").style.width =
+      Math.round((r.total / r.maxTotal) * 100) + "%";
+
+    el.domainBody.innerHTML = "";
+    r.domains.forEach(function (d) {
+      var tr = document.createElement("tr");
+      [d.label, domainState(d) + "（" + d.score + "/" + d.max + "）", d.point]
+        .forEach(function (text, index) {
+          var cell = document.createElement(index === 0 ? "th" : "td");
+          cell.textContent = text;
+          tr.appendChild(cell);
+        });
+      el.domainBody.appendChild(tr);
+    });
+
+    el.nextActions.innerHTML = "";
+    el.nextActionsSub.innerHTML = "";
+    r.actions.forEach(function (action, index) {
+      var li = document.createElement("li");
+      li.textContent = action;
+      (index === 0 ? el.nextActions : el.nextActionsSub).appendChild(li);
+    });
+
+    lastText = [
+      "デジタル終活チェック 無料診断",
+      "タイプ：" + r.type + "（未整備スコア " + r.total + "/" + r.maxTotal + "）",
+      "先に整える場所：" + r.domains[0].label,
+      "次の一手はこれ1つ：",
+      "1. " + r.actions[0],
+      "余裕があれば次に：",
+      "2. " + r.actions[1],
+      "3. " + r.actions[2],
+      "※携帯電話の契約を先に解約すると、他のサービスの確認コード（SMS認証）が受け取れなくなる場合があります。解約は最後にしてください。",
+      "※自己点検の目安です。アカウントの相続・解約の個別判断や効果の保証は行いません。困ったときは契約先事業者か消費生活センター（消費者ホットライン188）へ。"
+    ].join("\n");
+
+    el.result.classList.add("show");
+    el.copy.textContent = "結果をコピーする";
+    el.result.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function diagnose() {
+    el.error.style.display = "none";
+    try {
+      render(diagnoseDigitalShukatsu(answers));
+    } catch (error) {
+      el.error.textContent = error.message;
+      el.error.style.display = "block";
+      el.result.classList.remove("show");
+    }
+  }
+
+  document.getElementById("diagnose").addEventListener("click", diagnose);
+  document.getElementById("sample").addEventListener("click", function () {
+    var sample = {
+      device: "iphone", list: 2, monthly: 1, withdrawal: 2,
+      hikitsugi: 2, netbank: 1, mobile: 0, storage: 2
+    };
+    answers = Object.assign({}, sample);
+    QUESTIONS.forEach(function (item) {
+      var buttons = quiz.querySelectorAll('.opt[data-q="' + item.id + '"]');
+      buttons.forEach(function (button, index) {
+        var selected = item.options[index][1] === sample[item.id] &&
+          // 同じスコアの選択肢が複数ある質問では、最初の一致だけを選ぶ
+          item.options.findIndex(function (o) { return o[1] === sample[item.id]; }) === index;
+        button.classList.toggle("sel", selected);
+        button.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+    });
+    diagnose();
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    answers = {};
+    quiz.querySelectorAll(".opt").forEach(function (button) {
+      button.classList.remove("sel");
+      button.setAttribute("aria-pressed", "false");
+    });
+    el.error.style.display = "none";
+    el.result.classList.remove("show");
+    lastText = "";
+  });
+  el.copy.addEventListener("click", function () {
+    if (!lastText) return;
+    function done() { el.copy.textContent = "コピーしました"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastText).then(done, function () {
+        window.prompt("結果をコピーしてください", lastText);
+      });
+    } else {
+      window.prompt("結果をコピーしてください", lastText);
+    }
+  });
+  document.getElementById("print").addEventListener("click", function () {
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>
