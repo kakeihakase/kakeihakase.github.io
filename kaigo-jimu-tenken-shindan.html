@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<title>介護事業所 事務点検 無料診断｜配分台帳・月次照合・人員配置の次の一手｜家計博士</title>
+<meta name="description" content="処遇改善加算の配分台帳、月次照合、人員配置、自治体確認の8つの質問で、今いちばん先に整える場所と次の一手が分かる無料診断。実名・給与額・利用者情報は入力せず、入力内容は外部に送信されません。">
+<link rel="canonical" href="https://kakeihakase.github.io/kaigo-jimu-tenken-shindan.html">
+<meta property="og:title" content="介護事業所 事務点検 無料診断｜家計博士">
+<meta property="og:description" content="配分台帳・月次照合・人員配置・自治体確認の8つの質問で、次の一手が分かります。実名・給与額・利用者情報は入力しません。">
+<meta property="og:url" content="https://kakeihakase.github.io/kaigo-jimu-tenken-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士">
+<meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+  :root{
+    --ink:#1f2937; --muted:#5b6472; --line:#d8c9a3; --cream:#fff8e6;
+    --green:#0b5442; --green-dark:#073f31; --green-soft:#ecfdf5;
+    --red:#8c2d20; --red-soft:#fff1ed; --amber:#92400e; --amber-soft:#fffbeb;
+    --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 16px 44px; background:var(--cream); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.65;
+  }
+  main{max-width:820px;margin:0 auto}
+  .eyebrow{margin:0 0 6px;color:var(--red);font-weight:800;font-size:14px;letter-spacing:.04em}
+  h1{margin:0;color:var(--green-dark);font-size:clamp(28px,6vw,42px);line-height:1.25}
+  .lead{margin:12px 0 0;font-size:17px}
+  .lead strong{color:var(--green-dark)}
+  .privacy{
+    margin:16px 0 0;padding:12px 14px;border:1px solid #a7f3d0;border-radius:12px;
+    background:var(--green-soft);color:#065f46;font-weight:700;
+  }
+  .notice{
+    margin:12px 0 0;padding:12px 14px;border:1px solid #fde68a;border-radius:12px;
+    background:var(--amber-soft);color:var(--amber);font-weight:700;
+  }
+  .panel{
+    margin-top:20px;padding:20px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;box-shadow:0 3px 12px rgba(73,52,10,.07);
+  }
+  h2{margin:0 0 6px;color:var(--green-dark);font-size:22px;line-height:1.35}
+  h3{margin:20px 0 8px;color:var(--green-dark);font-size:18px}
+  .note{margin:6px 0;color:var(--muted);font-size:14px}
+  .q{font-weight:800;margin:18px 0 6px}
+  .q small{display:block;margin-top:2px;color:var(--muted);font-weight:400;line-height:1.45}
+  .opt{
+    display:block;width:100%;text-align:left;font:inherit;font-size:16px;
+    padding:12px;margin:6px 0;border:1px solid #b8c2cc;border-radius:10px;
+    background:#fff;color:var(--ink);cursor:pointer;
+  }
+  .opt:hover{border-color:var(--green)}
+  .opt.sel{background:var(--green-soft);border-color:var(--green);font-weight:800}
+  button:focus-visible,a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  button{
+    appearance:none;border:0;border-radius:11px;padding:12px 16px;font:inherit;
+    font-weight:850;cursor:pointer;
+  }
+  .primary{background:var(--green);color:#fff;flex:1 1 220px}
+  .primary:hover{background:var(--green-dark)}
+  .secondary{background:#fff;color:var(--green-dark);border:1px solid var(--green)}
+  .ghost{background:transparent;color:var(--muted);border:1px solid #cbd5e1}
+  .error{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--red-soft);color:var(--red);font-weight:800}
+  .result{display:none}
+  .result.show{display:block}
+  .score-row{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:16px}
+  .metric{padding:16px;border-radius:14px;background:var(--green-soft);border:1px solid #a7f3d0}
+  .metric.warn{background:var(--amber-soft);border-color:#fde68a}
+  .metric.bad{background:var(--red-soft);border-color:#fecaca}
+  .metric .label{font-size:13px;font-weight:850;color:var(--muted)}
+  .metric .value{margin-top:2px;font-size:32px;font-weight:900;line-height:1.25;color:var(--green-dark)}
+  .metric.warn .value{color:var(--amber)}
+  .metric.bad .value{color:var(--red)}
+  .metric p{margin:6px 0 0}
+  .bar{height:12px;margin-top:12px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);border-radius:999px}
+  .bar.warn i{background:#d97706}.bar.bad i{background:#b91c1c}
+  table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff}
+  th,td{padding:10px;border-bottom:1px solid #eadfbd;text-align:left;vertical-align:top}
+  th{color:var(--green-dark);background:#fffdf6}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  ol.actions-list{margin:8px 0 0;padding-left:1.5em}
+  ol.actions-list li{margin:8px 0}
+  .sub-actions{opacity:.72;font-size:.95em}
+  .paid{
+    margin-top:22px;padding:18px;border:2px solid var(--green);border-radius:16px;
+    background:linear-gradient(180deg,#fff,#f0fdf4);
+  }
+  .paid .tag{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:850}
+  .paid h3{margin-top:10px;font-size:21px}
+  .paid ul{margin:8px 0;padding-left:1.3em}
+  .paid a{
+    display:block;margin-top:14px;padding:13px 16px;border-radius:11px;background:var(--green);
+    color:#fff;text-align:center;text-decoration:none;font-weight:900;
+  }
+  .paid a:hover{background:var(--green-dark)}
+  details{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fffdf6}
+  summary{cursor:pointer;font-weight:850;color:var(--green-dark)}
+  footer{margin-top:24px;color:var(--muted);font-size:13px}
+  @media (max-width:680px){
+    body{padding:22px 12px 36px}
+    .panel{padding:16px}
+    .score-row{grid-template-columns:1fr}
+    th,td{padding:9px 7px}
+    .metric .value{font-size:28px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .actions,.paid a{display:none!important}
+    .panel{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">介護事業所の管理者・事務担当の方へ</p>
+  <h1>介護事業所 事務点検<br>無料診断</h1>
+  <p class="lead">処遇改善加算の<strong>配分台帳</strong>、<strong>月次照合</strong>、<strong>人員配置</strong>、<strong>自治体確認</strong>の8つの質問で、今いちばん先に整える場所と<strong>次の一手</strong>が分かります。</p>
+  <p class="privacy"><strong>約3分・8項目</strong>｜選ぶだけの診断です。職員の実名、給与額・給与明細、利用者情報は入力しません。入力内容はこのブラウザの中だけで計算し、外部へ送信しません。</p>
+  <p class="notice">この診断は自己点検の目安です。加算の要件を満たすことの判定・保証はしません。指定権者への提出代行も行いません。区分・期限・様式は、必ず指定権者（市区町村・都道府県）の案内で確認してください。</p>
+
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title">1. 今の事務の様子を選ぶ</h2>
+    <p class="note">正確な数字は要りません。今のやり方にいちばん近いものを選んでください。「分からない」も立派な答えです。その場合は、まず確認する場所が結果に出ます。</p>
+    <div id="quiz"></div>
+    <div class="actions">
+      <button class="primary" id="diagnose" type="button">診断する</button>
+      <button class="secondary" id="sample" type="button">例の回答で試す</button>
+      <button class="ghost" id="reset" type="button">回答を消す</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </section>
+
+  <section class="panel result" id="result" aria-live="polite" aria-labelledby="result-title">
+    <h2 id="result-title">2. 診断結果</h2>
+    <p class="note" id="resultLead"></p>
+
+    <div class="score-row">
+      <div class="metric" id="typeCard">
+        <div class="label">事務点検タイプ（家計博士の棚卸し目安）</div>
+        <div class="value" id="typeValue">—</div>
+        <p id="typeText"></p>
+      </div>
+      <div class="metric" id="scoreCard">
+        <div class="label">未整備スコア（低いほど整っています）</div>
+        <div class="value" id="scoreValue">—</div>
+        <p id="scoreText"></p>
+        <div class="bar" id="scoreBar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+
+    <h3>4つの場所の点検結果</h3>
+    <table>
+      <thead>
+        <tr><th>場所</th><th>状態</th><th>見るポイント</th></tr>
+      </thead>
+      <tbody id="domainBody"></tbody>
+    </table>
+
+    <h3>次の一手はこれ1つ</h3>
+    <ol class="actions-list" id="nextActions"></ol>
+    <p class="note">余裕があれば、その次にやる2つ（今はやらなくて大丈夫です）</p>
+    <ol class="actions-list sub-actions" start="2" id="nextActionsSub"></ol>
+
+    <div class="actions">
+      <button class="secondary" id="copy" type="button">結果をコピーする</button>
+      <button class="ghost" id="print" type="button">印刷する</button>
+    </div>
+
+    <div class="paid">
+      <span class="tag">次の一歩は1つだけ</span>
+      <h3>配分台帳と月次照合を、表の形で続けたい方へ</h3>
+      <p>この無料診断は、整える場所の発見までです。ココナラ「処遇改善加算の配分台帳・月次照合表をExcelで作ります」9,500円では、次まで続けられます。</p>
+      <ul>
+        <li>職員番号（仮名ID）だけの職員別配分台帳。実名・給与明細・利用者情報は送りません</li>
+        <li>加算額の見込と確定額、賃金改善額、累計差額を毎月照合する月次表</li>
+        <li>基本給等への充当（IV相当額の2分の1）など、警告が出る検算欄</li>
+        <li>指定権者・様式版・期限を記録する自治体確認欄</li>
+      </ul>
+      <a id="paidLink" href="https://coconala.com/services/4618465?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=kaigo_jimu_tenken_202612&amp;utm_content=paid_coconala" target="_blank" rel="noopener">処遇改善加算の配分台帳・月次照合表 9,500円を見る（ココナラ）</a>
+      <p class="note">買わなくても、上の「次の一手」は今日から使えます。このサービスでも、加算の取得可否の判定、申請・届出や計画書・実績報告書の作成代行、提出代行は行いません。要件の最終確認は指定権者の案内でお願いします。</p>
+    </div>
+  </section>
+
+  <details>
+    <summary>診断の考え方と注意</summary>
+    <p>配分台帳・月次照合・人員配置・自治体確認の4か所について、今のやり方を選んでもらう棚卸しです。スコアは「整っている＝0、一部できている＝1、未整備・分からない＝2」の合計で、公式な判定ではありません。</p>
+    <p>処遇改善加算は、累計の賃金改善額が累計の加算額を下回らないこと、基本給又は決まって毎月支払われる手当への充当がIV相当額の2分の1以上であることなどが骨格です。人員配置は、常勤換算（算入できる勤務延時間数÷常勤の従業者が勤務すべき時間数）で見ます。ただし区分・率・様式・期限はサービス類型と指定権者で異なります。最新情報は厚生労働省の通知と指定権者の案内で確認してください。</p>
+    <p>このページでは、実名・給与額・利用者情報を入力する欄を置いていません。事業所内の台帳でも、職員は職員番号で扱い、給与明細や利用者情報を外部へ送らない形をおすすめします。</p>
+  </details>
+
+  <footer>
+    <p>提供：家計博士｜無料診断の結果は自己点検の目安です。要件判定の保証・提出代行は行いません。入力内容は外部に送信されません。</p>
+    <p><a href="https://kakeihakase.github.io/tools.html">無料計算ツール一覧</a>｜<a href="https://kakeihakase.github.io/privacy.html">プライバシーポリシー</a>｜<a href="https://kakeihakase.github.io/contact.html">お問い合わせ</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // 選択肢は [表示文, スコア]。スコアは 0=整っている / 1=一部 / 2=未整備・分からない。
+  // Q1（サービス類型）とQ8（困りごと）はスコア対象外で、結果の文面を切り替える。
+  var QUESTIONS = [
+    {
+      id: "service",
+      q: "Q1. 事業所のサービス類型は？",
+      note: "いちばん中心の事業所で答えてください。",
+      scored: false,
+      options: [
+        ["地域密着型通所介護（定員10人以下）", "day"],
+        ["訪問介護", "visit"],
+        ["その他の介護サービス・複数事業所", "other"],
+        ["まだ算定していない・開設や譲渡の準備中", "prep"]
+      ]
+    },
+    {
+      id: "ledger",
+      q: "Q2. 処遇改善加算の配分は、どう記録していますか？",
+      note: "職員の実名や給与額は要りません。記録の形だけ選んでください。",
+      scored: true,
+      domain: "ledger",
+      options: [
+        ["職員別に、毎月の配分額を台帳に記録している", 0],
+        ["事業所の月合計だけ記録している", 1],
+        ["年度末にまとめて計算している", 2],
+        ["台帳がない・分からない", 2]
+      ]
+    },
+    {
+      id: "monthly",
+      q: "Q3. 加算額の見込と確定額は、毎月照合していますか？",
+      note: "確定額は、国保連からの加算総額のお知らせなどで確認する額です。",
+      scored: true,
+      domain: "monthly",
+      options: [
+        ["見込と確定額を毎月照合し、差の理由も見ている", 0],
+        ["見込だけ、または確定額だけを見ている", 1],
+        ["照合していない", 2],
+        ["分からない", 2]
+      ]
+    },
+    {
+      id: "cumulative",
+      q: "Q4. 累計の賃金改善額と加算額の差（累計差額）は見ていますか？",
+      scored: true,
+      domain: "monthly",
+      options: [
+        ["毎月、累計で確認している", 0],
+        ["年度末だけ確認している", 1],
+        ["累計差額がマイナスの月があったが、埋め戻しの予定は未定", 2],
+        ["見ていない・分からない", 2]
+      ]
+    },
+    {
+      id: "basepay",
+      q: "Q5. 基本給等への充当（IV相当額の2分の1以上）は確認していますか？",
+      note: "基本給又は決まって毎月支払われる手当の改善に、IV相当額の2分の1以上を充てる要件です。",
+      scored: true,
+      domain: "ledger",
+      options: [
+        ["毎月または計画時に確認している", 0],
+        ["一時金中心で、充当額は未確認", 1],
+        ["この要件を知らなかった", 2],
+        ["分からない", 2]
+      ]
+    },
+    {
+      id: "staffing",
+      q: "Q6. 人員配置は、常勤換算で毎月確認していますか？",
+      note: "兼務の時間を職種ごとに切り分けているかも含みます。",
+      scored: true,
+      domain: "staffing",
+      options: [
+        ["常勤換算を毎月計算し、不足時間・不足人数まで確認している", 0],
+        ["シフト表の人数だけ見ている", 1],
+        ["兼務時間の切り分けが曖昧なまま数えている", 2],
+        ["計算していない・分からない", 2]
+      ]
+    },
+    {
+      id: "municipality",
+      q: "Q7. 指定権者・様式版・期限・提出方法は記録していますか？",
+      note: "計画書・体制届・実績報告の期限と提出先です。",
+      scored: true,
+      domain: "municipality",
+      options: [
+        ["指定権者名、様式版、期限、提出方法、確認日を記録している", 0],
+        ["期限だけは把握している", 1],
+        ["前年と同じだと思っている", 2],
+        ["未確認・分からない", 2]
+      ]
+    },
+    {
+      id: "trouble",
+      q: "Q8. いちばん困っているのはどれですか？",
+      scored: false,
+      options: [
+        ["配分の計算が大変・毎月の作業が重い", "ledger"],
+        ["年度末に不足が出ないか心配", "monthly"],
+        ["人員配置の計算（常勤換算・兼務）", "staffing"],
+        ["期限・様式・提出方法の確認", "municipality"],
+        ["特に困っていない", "none"]
+      ]
+    }
+  ];
+
+  var DOMAINS = [
+    { id: "ledger", label: "配分台帳", max: 4,
+      point: "職員別配分の記録と、基本給等への充当（IV相当額の2分の1）" },
+    { id: "monthly", label: "月次照合", max: 4,
+      point: "見込と確定額の照合、累計差額がマイナスになっていないか" },
+    { id: "staffing", label: "人員配置", max: 2,
+      point: "常勤換算と兼務時間の切り分け、不足時間・不足人数" },
+    { id: "municipality", label: "自治体確認", max: 2,
+      point: "指定権者・様式版・期限・提出方法の記録" }
+  ];
+
+  var SERVICE_STAFFING_NOTE = {
+    day: "地域密着型通所介護（定員10人以下）では、生活相談員と看護＋介護職員の「提供時間帯の勤務時間合計÷提供時間数」が1以上か、提供日ごとに見るのが点検の中心です。",
+    visit: "訪問介護では、訪問介護員等の常勤換算2.5人以上と、前3月の実利用者平均から必要なサービス提供責任者数（利用者40人又はその端数ごとに1人）が点検の中心です。40人の境目に近い月は特に注意してください。",
+    other: "サービス類型ごとに必要数と様式が違います。指定権者の様式で、必要数・実績・不足数を同じ行に並べて確認する形にしてください。",
+    prep: "開設・譲渡の準備中は、指定申請と並行して、算定開始月から使える台帳と人員配置の確認表の型を先に用意しておくと、初月から照合できます。"
+  };
+
+  var DOMAIN_ACTIONS = {
+    ledger: "配分台帳を「職員番号・職種・常勤換算・配分額」の4列から作り直し、基本給等への充当額がIV相当額の2分の1以上か、同じ表で見えるようにする。実名は台帳に入れない。",
+    monthly: "今月分だけ、加算額の見込と確定額、賃金改善額、累計差額を1行に並べて照合する。累計差額がマイナスなら、埋め戻す月と金額をその場で決めて書き残す。",
+    staffing: "今月の勤務時間から常勤換算を1回計算し、必要数・実績・不足数を同じ行に並べる。兼務は同じ時間を二つの職種に重ねて数えていないか、先に切り分ける。",
+    municipality: "指定権者の案内を開き、計画書・体制届・実績報告の期限、様式版、提出方法（電子申請か郵送か、消印有効か必着か）と確認日を1枚に記録する。前年と同じと思い込まない。"
+  };
+
+  function diagnoseKaigoJimu(answers) {
+    // answers: 質問id -> 選択肢の値（Q1/Q8は文字列、Q2〜Q7はスコア数値）
+    var missing = QUESTIONS.filter(function (item) {
+      return !(item.id in answers) || answers[item.id] === null || answers[item.id] === undefined;
+    });
+    if (missing.length > 0) {
+      throw new RangeError("未回答の質問があります（あと" + missing.length + "問）。すべて選んでから診断してください。");
+    }
+
+    var domainScore = { ledger: 0, monthly: 0, staffing: 0, municipality: 0 };
+    var total = 0;
+    QUESTIONS.forEach(function (item) {
+      if (!item.scored) return;
+      var score = Number(answers[item.id]);
+      if ([0, 1, 2].indexOf(score) === -1) {
+        throw new RangeError("回答の形式が正しくありません。選び直してください。");
+      }
+      domainScore[item.domain] += score;
+      total += score;
+    });
+
+    var type, typeText, level;
+    if (total <= 2) {
+      type = "整っている型"; level = "";
+      typeText = "配分・照合・配置・自治体確認の土台がそろっています。次は、担当が替わっても同じ点検ができるよう、手順と確認日を残すことが中心です。";
+    } else if (total <= 6) {
+      type = "あと一歩型"; level = "warn";
+      typeText = "大きな穴は少なめです。いちばん弱い場所を1つ固めると、年度末の慌ただしさがかなり減ります。";
+    } else if (total <= 9) {
+      type = "要点検型"; level = "warn";
+      typeText = "年度末や実績報告の時期に、まとめて確認する作業が残りやすい状態です。毎月の小さな照合に変えるのが近道です。";
+    } else {
+      type = "まず土台型"; level = "bad";
+      typeText = "台帳と照合の土台から作る段階です。全部を一度にやらず、次の一手1つから始めてください。";
+    }
+
+    // 弱い順（同点は困りごとQ8に一致する場所を先に）
+    var trouble = answers.trouble;
+    var ranked = DOMAINS.map(function (d) {
+      return {
+        id: d.id, label: d.label, point: d.point,
+        score: domainScore[d.id], max: d.max,
+        ratio: domainScore[d.id] / d.max
+      };
+    }).sort(function (a, b) {
+      if (b.ratio !== a.ratio) return b.ratio - a.ratio;
+      var at = a.id === trouble ? 0 : 1;
+      var bt = b.id === trouble ? 0 : 1;
+      if (at !== bt) return at - bt;
+      return DOMAINS.findIndex(function (d) { return d.id === a.id; }) -
+             DOMAINS.findIndex(function (d) { return d.id === b.id; });
+    });
+
+    var actions = ranked.map(function (d) { return DOMAIN_ACTIONS[d.id]; });
+    if (total <= 2) {
+      actions = [
+        "今の点検手順を1枚に書き、指定権者・様式版・確認日を表紙に残す。担当が替わっても同じ照合ができる形にする。",
+        actions[0],
+        actions[1]
+      ];
+    }
+
+    return {
+      service: answers.service,
+      trouble: trouble,
+      total: total,
+      maxTotal: 12,
+      type: type,
+      typeText: typeText,
+      level: level,
+      domains: ranked,
+      staffingNote: SERVICE_STAFFING_NOTE[answers.service] || SERVICE_STAFFING_NOTE.other,
+      actions: actions.slice(0, 3)
+    };
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { diagnoseKaigoJimu: diagnoseKaigoJimu, QUESTIONS: QUESTIONS };
+  }
+  if (typeof document === "undefined") return;
+
+  var answers = {};
+  var quiz = document.getElementById("quiz");
+  var el = {
+    error: document.getElementById("error"),
+    result: document.getElementById("result"),
+    resultLead: document.getElementById("resultLead"),
+    typeCard: document.getElementById("typeCard"),
+    typeValue: document.getElementById("typeValue"),
+    typeText: document.getElementById("typeText"),
+    scoreCard: document.getElementById("scoreCard"),
+    scoreValue: document.getElementById("scoreValue"),
+    scoreText: document.getElementById("scoreText"),
+    scoreBar: document.getElementById("scoreBar"),
+    domainBody: document.getElementById("domainBody"),
+    nextActions: document.getElementById("nextActions"),
+    nextActionsSub: document.getElementById("nextActionsSub"),
+    copy: document.getElementById("copy")
+  };
+  var lastText = "";
+
+  QUESTIONS.forEach(function (item) {
+    var head = document.createElement("p");
+    head.className = "q";
+    head.textContent = item.q;
+    if (item.note) {
+      var small = document.createElement("small");
+      small.textContent = item.note;
+      head.appendChild(small);
+    }
+    quiz.appendChild(head);
+    item.options.forEach(function (option) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "opt";
+      button.textContent = option[0];
+      button.setAttribute("data-q", item.id);
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", function () {
+        answers[item.id] = option[1];
+        var siblings = quiz.querySelectorAll('.opt[data-q="' + item.id + '"]');
+        siblings.forEach(function (sib) {
+          sib.classList.remove("sel");
+          sib.setAttribute("aria-pressed", "false");
+        });
+        button.classList.add("sel");
+        button.setAttribute("aria-pressed", "true");
+        el.error.style.display = "none";
+      });
+      quiz.appendChild(button);
+    });
+  });
+
+  function domainState(d) {
+    if (d.score === 0) return "整っている";
+    if (d.ratio >= 1) return "未整備・要確認";
+    return "一部できている";
+  }
+
+  function render(r) {
+    el.resultLead.textContent =
+      "いちばん先に整える場所は「" + r.domains[0].label + "」です。" +
+      (r.trouble !== "none" && r.domains[0].id === r.trouble
+        ? "困りごととして選んだ場所と一致しています。"
+        : "") +
+      " " + r.staffingNote;
+
+    el.typeCard.className = "metric" + (r.level ? " " + r.level : "");
+    el.typeValue.textContent = r.type;
+    el.typeText.textContent = r.typeText;
+
+    el.scoreCard.className = "metric" + (r.level ? " " + r.level : "");
+    el.scoreBar.className = "bar" + (r.level ? " " + r.level : "");
+    el.scoreValue.textContent = r.total + " / " + r.maxTotal;
+    el.scoreText.textContent =
+      "配分台帳・月次照合・人員配置・自治体確認の未整備の合計です。公式な判定ではなく、棚卸しの目安です。";
+    el.scoreBar.querySelector("i").style.width =
+      Math.round((r.total / r.maxTotal) * 100) + "%";
+
+    el.domainBody.innerHTML = "";
+    r.domains.forEach(function (d) {
+      var tr = document.createElement("tr");
+      [d.label, domainState(d) + "（" + d.score + "/" + d.max + "）", d.point]
+        .forEach(function (text, index) {
+          var cell = document.createElement(index === 0 ? "th" : "td");
+          cell.textContent = text;
+          tr.appendChild(cell);
+        });
+      el.domainBody.appendChild(tr);
+    });
+
+    el.nextActions.innerHTML = "";
+    el.nextActionsSub.innerHTML = "";
+    r.actions.forEach(function (action, index) {
+      var li = document.createElement("li");
+      li.textContent = action;
+      (index === 0 ? el.nextActions : el.nextActionsSub).appendChild(li);
+    });
+
+    lastText = [
+      "介護事業所 事務点検 無料診断",
+      "タイプ：" + r.type + "（未整備スコア " + r.total + "/" + r.maxTotal + "）",
+      "先に整える場所：" + r.domains[0].label,
+      "次の一手はこれ1つ：",
+      "1. " + r.actions[0],
+      "余裕があれば次に：",
+      "2. " + r.actions[1],
+      "3. " + r.actions[2],
+      "※自己点検の目安です。要件判定の保証・提出代行は行いません。区分・期限・様式は指定権者の案内で確認してください。"
+    ].join("\n");
+
+    el.result.classList.add("show");
+    el.copy.textContent = "結果をコピーする";
+    el.result.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function diagnose() {
+    el.error.style.display = "none";
+    try {
+      render(diagnoseKaigoJimu(answers));
+    } catch (error) {
+      el.error.textContent = error.message;
+      el.error.style.display = "block";
+      el.result.classList.remove("show");
+    }
+  }
+
+  document.getElementById("diagnose").addEventListener("click", diagnose);
+  document.getElementById("sample").addEventListener("click", function () {
+    var sample = {
+      service: "day", ledger: 1, monthly: 1, cumulative: 2,
+      basepay: 1, staffing: 1, municipality: 2, trouble: "monthly"
+    };
+    answers = Object.assign({}, sample);
+    QUESTIONS.forEach(function (item) {
+      var buttons = quiz.querySelectorAll('.opt[data-q="' + item.id + '"]');
+      buttons.forEach(function (button, index) {
+        var selected = item.options[index][1] === sample[item.id] &&
+          // 同じスコアの選択肢が複数ある質問では、最初の一致だけを選ぶ
+          item.options.findIndex(function (o) { return o[1] === sample[item.id]; }) === index;
+        button.classList.toggle("sel", selected);
+        button.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+    });
+    diagnose();
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    answers = {};
+    quiz.querySelectorAll(".opt").forEach(function (button) {
+      button.classList.remove("sel");
+      button.setAttribute("aria-pressed", "false");
+    });
+    el.error.style.display = "none";
+    el.result.classList.remove("show");
+    lastText = "";
+  });
+  el.copy.addEventListener("click", function () {
+    if (!lastText) return;
+    function done() { el.copy.textContent = "コピーしました"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastText).then(done, function () {
+        window.prompt("結果をコピーしてください", lastText);
+      });
+    } else {
+      window.prompt("結果をコピーしてください", lastText);
+    }
+  });
+  document.getElementById("print").addEventListener("click", function () {
+    window.print();
+  });
+})();
+</script>
+
+<script>
+/* tool_start / tool_result / paid_click: 段イベント（各1セッション1回・入力値は送信しない） */
+(function(){
+  var toolId='kaigo_jimu_tenken_shindan';
+  function once(name){
+    var key='kh_'+name+'_'+toolId;
+    try{ if(sessionStorage.getItem(key)==='1') return false; sessionStorage.setItem(key,'1'); }catch(e){}
+    return true;
+  }
+  function fire(name){ if(once(name) && typeof gtag==='function') gtag('event',name,{tool_id:toolId}); }
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('.opt')) fire('tool_start');
+  });
+  var paid=document.getElementById('paidLink');
+  if(paid) paid.addEventListener('click',function(){ fire('paid_click'); });
+  ['diagnose','sample'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(!b) return;
+    b.addEventListener('click',function(){
+      setTimeout(function(){
+        var r=document.getElementById('result');
+        if(r && r.classList.contains('show')) fire('tool_result');
+      },50);
+    });
+  });
+})();
+</script>
+</body>
+</html>
