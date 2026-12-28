@@ -88,7 +88,13 @@
         <input type="number" id="years" min="0" max="40" step="1" inputmode="numeric" placeholder="例：9"></label>
     </div>
     <div class="error" id="error" role="alert"></div>
-    <div class="actions">
+    <div class="paid-bridge" style="border:1px solid #c9d6c5;border-radius:12px;padding:14px;margin:16px 0;background:#f6faf4">
+<h3>次に使うならこれ1つ</h3>
+<p>毎月の積立額と残高を入れるだけで、目標額までの進み具合が自動で見えるシートです。給料日に積立額を1行入れる使い方で、買い替え時期に慌てずに済みます。</p>
+<p><a id="paidLinkBooth" href="https://kakeihakase.booth.pm/items/9537004?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=kaden_kaikae_shindan_202612&amp;utm_content=paid_bridge">家電買い替え積立シート Excel 300円を見る（BOOTH）</a></p>
+<p class="small">買わなくても、上の「次の一手」は今日から使えます。</p>
+</div>
+<div class="actions">
       <button type="button" class="primary" id="diagnose">積立の目安を見る</button>
       <button type="button" class="secondary" id="example">例の数字を入れる</button>
       <button type="button" class="ghost" id="reset">リセット</button>
@@ -280,13 +286,14 @@ document.getElementById("copy").addEventListener("click", async ()=>{
 document.getElementById("print").addEventListener("click", ()=>window.print());
 </script>
 <script>
-/* tool_start / tool_result のみ・各1セッション1回・入力値は送信しない */
+/* tool_start / tool_result / paid_click・各1セッション1回・入力値は送信しない */
 (function(){
   var toolId='kaden_kaikae_shindan';
   function once(name){var k='kh_'+name+'_'+toolId;try{if(sessionStorage.getItem(k)==='1')return false;sessionStorage.setItem(k,'1');}catch(e){}return true;}
-  function fire(name){if(once(name)&&typeof gtag==='function')gtag('event',name,{tool_id:toolId});}
+  function fire(name,tid){if(once(name+(tid||''))&&typeof gtag==='function')gtag('event',name,{tool_id:tid||toolId});}
   document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))fire('tool_start');});
   document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('input,select'))fire('tool_start');});
+  document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;if(a.id==='paidLinkBooth')fire('paid_click',toolId+'_booth');else if(/booth\.pm\/items\//.test(a.href))fire('paid_click');});
   function checkResult(){setTimeout(function(){var r=document.getElementById('result');if(r&&r.classList.contains('show'))fire('tool_result');},80);}
   ['diagnose','example'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',checkResult);});
 })();

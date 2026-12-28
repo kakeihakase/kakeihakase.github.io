@@ -88,7 +88,13 @@
         <input type="number" id="monthly" min="0" step="100" inputmode="numeric" placeholder="例：8000"></label>
     </div>
     <div class="error" id="error" role="alert"></div>
-    <div class="actions">
+    <div class="paid-bridge" style="border:1px solid #c9d6c5;border-radius:12px;padding:14px;margin:16px 0;background:#f6faf4">
+<h3>次に使うならこれ1つ</h3>
+<p>年末年始・旅行などの予算と実績を入れるだけで、年間の特別費が自動集計されるシートです。帰省のたびに1行記録する使い方です。</p>
+<p><a id="paidLinkBooth" href="https://kakeihakase.booth.pm/items/9499271?utm_source=kakei_tool&amp;utm_medium=referral&amp;utm_campaign=kisei_idouhi_shindan_202612&amp;utm_content=paid_bridge">特別費記録シート Excel 300円を見る（BOOTH）</a></p>
+<p class="small">買わなくても、上の「次の一手」は今日から使えます。</p>
+</div>
+<div class="actions">
       <button type="button" class="primary" id="diagnose">積立の目安を見る</button>
       <button type="button" class="secondary" id="example">例の数字を入れる</button>
       <button type="button" class="ghost" id="reset">リセット</button>
@@ -275,13 +281,14 @@ document.getElementById("copy").addEventListener("click", async ()=>{
 document.getElementById("print").addEventListener("click", ()=>window.print());
 </script>
 <script>
-/* tool_start / tool_result のみ・各1セッション1回・入力値は送信しない */
+/* tool_start / tool_result / paid_click・各1セッション1回・入力値は送信しない */
 (function(){
   var toolId='kisei_idouhi_shindan';
   function once(name){var k='kh_'+name+'_'+toolId;try{if(sessionStorage.getItem(k)==='1')return false;sessionStorage.setItem(k,'1');}catch(e){}return true;}
-  function fire(name){if(once(name)&&typeof gtag==='function')gtag('event',name,{tool_id:toolId});}
+  function fire(name,tid){if(once(name+(tid||''))&&typeof gtag==='function')gtag('event',name,{tool_id:tid||toolId});}
   document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))fire('tool_start');});
   document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('input,select'))fire('tool_start');});
+  document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;if(a.id==='paidLinkBooth')fire('paid_click',toolId+'_booth');else if(/booth\.pm\/items\//.test(a.href))fire('paid_click');});
   function checkResult(){setTimeout(function(){var r=document.getElementById('result');if(r&&r.classList.contains('show'))fire('tool_result');},80);}
   ['diagnose','example'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',checkResult);});
 })();
