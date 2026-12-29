@@ -1,0 +1,45 @@
+name: link-check
+
+on:
+  schedule:
+    # 月曜 08:17 JST = 日曜 23:17 UTC（cronはUTC基準）
+    - cron: '17 23 * * 0'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: リンク切れチェック
+        id: check
+        continue-on-error: true
+        run: |
+          python3 tools/link-check/link_check.py \
+            --urls tools/link-check/urls.csv \
+            --out link-check-result.csv | tee link-check.log
+
+      - name: 結果を保存
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-check-result
+          path: |
+            link-check-result.csv
+            link-check.log
+          retention-days: 30
+
+      - name: NGがあれば失敗にする
+        if: steps.check.outcome == 'failure'
+        run: |
+          echo "NGがあります。成果物の link-check-result.csv を確認してください。"
+          exit 1
