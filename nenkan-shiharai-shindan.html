@@ -137,7 +137,7 @@
 
   <section class="panel" aria-labelledby="input-title">
     <h2 id="input-title">1. 大きな支払いを入れる（最大6件）</h2>
-    <p class="note">固定資産税、自動車税、車検、保険料、年会費、帰省・旅行など、毎月ではない支払いだけを入れてください。分からない行は空欄のままで大丈夫です。金額は1回分の目安で構いません。</p>
+    <p class="note">固定資産税、自動車税、車検、保険料、年会費、帰省・旅行など、毎月ではない支払いだけを入れてください。分からない行は空欄のままで大丈夫です。金額が空欄の行は「0円」と断定せず計算から外し、結果に未入力行数を表示します。金額は1回分の目安で構いません。</p>
     <div class="rows" id="rows"></div>
     <div class="error" id="error" role="alert"></div>
     <div class="actions">
@@ -149,6 +149,7 @@
 
   <section class="panel result" id="result" aria-labelledby="result-title" aria-live="polite">
     <h2 id="result-title">2. 診断結果</h2>
+    <p class="note" id="blank-note"></p>
     <div class="score-row">
       <div class="metric">
         <div class="label">最も重い月（山のピーク）</div>
@@ -198,7 +199,7 @@
 
   <details>
     <summary>計算のしかたと注意</summary>
-    <p>月割り積立額は、入れた支払いの年間合計を12で割り、100円単位に切り上げた目安です。同じ月に複数の支払いがある場合は合算して「山」とします。「あと何か月」は今月を基準に、次にその月が来るまでの月数です（今月分は0か月）。税金や保険料の金額・支払い月は自治体や契約で異なるため、実際の通知書・契約書で確認してください。この診断は家計の棚卸しの目安で、税務や保険の個別判断は行いません。</p>
+    <p>金額が空欄の行は「0円」と断定せず計算から外し、未入力行数を結果に表示します。完全に空欄の行は未使用行として数え、支払いがないことの確認とは扱いません。月割り積立額は、入れた支払いの年間合計を12で割り、100円単位に切り上げた目安です。同じ月に複数の支払いがある場合は合算して「山」とします。「あと何か月」は今月を基準に、次にその月が来るまでの月数です（今月分は0か月）。税金や保険料の金額・支払い月は自治体や契約で異なるため、実際の通知書・契約書で確認してください。この診断は家計の棚卸しの目安で、税務や保険の個別判断は行いません。</p>
   </details>
 
   <footer>家計博士｜年間支払いの山ピーク診断</footer>
@@ -273,6 +274,9 @@ let lastSummary = "";
 
 function readRows(){
   const rows = [];
+  let blankAmountRows = 0;
+  let unusedRows = 0;
+  let zeroAmountRows = 0;
   let problem = "";
   document.querySelectorAll("#rows .row").forEach((row, idx)=>{
     const name = row.querySelector(".name").value.trim();
@@ -287,15 +291,22 @@ function readRows(){
       problem = (idx+1) + "行目は金額があるのに月が選ばれていません。支払う月を選んでください。";
       return;
     }
+    if(amountVal === "" && (name !== "" || monthVal !== "")){
+      blankAmountRows++;
+    }else if(amountVal === "" && name === "" && monthVal === ""){
+      unusedRows++;
+    }else if(amount === 0){
+      zeroAmountRows++;
+    }
     if(amount > 0){
       rows.push({name, month:Number(monthVal), amount:Math.round(amount)});
     }
   });
-  return {rows, problem};
+  return {rows, problem, blankAmountRows, unusedRows, zeroAmountRows};
 }
 
 function diagnose(){
-  const {rows, problem} = readRows();
+  const {rows, problem, blankAmountRows, unusedRows, zeroAmountRows} = readRows();
   errorEl.style.display = "none";
   if(problem){
     errorEl.textContent = problem;
@@ -304,13 +315,22 @@ function diagnose(){
     return;
   }
   if(rows.length === 0){
-    errorEl.textContent = "大きな支払いを1件以上入れてください。迷ったら「例の数字を入れる」から試せます。";
+    errorEl.textContent = blankAmountRows > 0
+      ? "金額が未入力の行が" + blankAmountRows + "行あります。空欄は0円と断定せず計算から外すため、金額が分かる支払いを1件以上入れてください。"
+      : "大きな支払いを1件以上入れてください。迷ったら「例の数字を入れる」から試せます。";
     errorEl.style.display = "block";
     resultEl.classList.remove("show");
     return;
   }
   const currentMonth = new Date().getMonth() + 1;
   const r = computePayments(rows, currentMonth);
+  const blankNote =
+    (blankAmountRows > 0
+      ? "金額が未入力の行は" + blankAmountRows + "行です。空欄は「0円」と断定せず、計算から外しています。金額が分かると年間合計やピークが変わる場合があります。"
+      : "金額が未入力の行はありません。") +
+    "未使用の空欄行は" + unusedRows + "行で、支払いがないことの確認ではありません。" +
+    (zeroAmountRows > 0 ? "0円と入力された行は" + zeroAmountRows + "行で、計算には含めていません。" : "");
+  document.getElementById("blank-note").textContent = blankNote;
 
   document.getElementById("peak-value").textContent = r.peak.month + "月 " + yen(r.peak.total);
   const peakNames = r.peak.items.map(i=>i.name || "（名前なし）").join("、");
@@ -379,6 +399,7 @@ function diagnose(){
     "年間支払いの山ピーク診断\n" +
     "最も重い月：" + r.peak.month + "月 " + yen(r.peak.total) + "（" + peakNames + "）\n" +
     "入れた年間合計：" + yen(r.annualTotal) + "（" + rows.length + "件）\n" +
+    blankNote + "\n" +
     "月割り積立額の目安：月 " + yen(r.monthlyReserve) + "\n" +
     "次の一手はこれ1つ：\n1. " + todos[0] + "\n余裕があれば次に：\n2. " + todos[1] + "\n3. " + todos[2];
 

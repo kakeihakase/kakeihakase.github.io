@@ -72,7 +72,7 @@
 
   <section class="panel" aria-labelledby="input-title">
     <h2 id="input-title">1. 買い替えそうな家電1つを入れる（6項目）</h2>
-    <p class="note">金額は目安で構いません。分からない項目は空欄（0円）でも計算できますが、買い替え予定額だけは入れてください。家電が複数ある場合は、時期が一番近いものから1つずつ診断してください。</p>
+    <p class="note">金額は目安で構いません。分からない項目は空欄でも計算できます。空欄は「0円・0か月」と断定せず、計算上だけ0として扱い、結果に未入力項目数を表示します。本当に0の場合は0を入れてください。買い替え予定額だけは入れてください。家電が複数ある場合は、時期が一番近いものから1つずつ診断してください。</p>
     <div class="rows">
       <label>買い替え予定額（円）<small>本体価格に、設置・リサイクル・処分などの費用も含めた合計の目安</small>
         <input type="number" id="price" min="0" step="1000" inputmode="numeric" placeholder="例：150000"></label>
@@ -103,6 +103,7 @@
 
   <section class="panel result" id="result" aria-labelledby="result-title" aria-live="polite">
     <h2 id="result-title">2. 診断結果</h2>
+    <p class="note" id="blank-note"></p>
     <div class="score-row">
       <div class="metric">
         <div class="label">買い替えまでに足りない額</div>
@@ -158,11 +159,14 @@ const errorEl = document.getElementById("error");
 const resultEl = document.getElementById("result");
 let lastSummary = "";
 
+const blankLabels = {months:"買い替えまでの月数", saved:"用意できている額", monthly:"毎月積み立てられそうな額", repair:"修理費目安", years:"使っている年数"};
 function readInputs(){
   const v = {};
+  const blankIds = [];
   let problem = "";
   for(const id of ids){
     const raw = document.getElementById(id).value;
+    if(raw === "" && blankLabels[id]) blankIds.push(id);
     const n = raw === "" ? 0 : Number(raw);
     if(raw !== "" && (!Number.isFinite(n) || n < 0)){
       problem = "数字は0以上で入れてください。";
@@ -178,11 +182,11 @@ function readInputs(){
   if(!problem && v.years > 40){
     problem = "使っている年数は0〜40年で入れてください。";
   }
-  return {v, problem};
+  return {v, problem, blankIds};
 }
 
 function diagnose(){
-  const {v, problem} = readInputs();
+  const {v, problem, blankIds} = readInputs();
   errorEl.style.display = "none";
   if(problem){
     errorEl.textContent = problem;
@@ -191,10 +195,16 @@ function diagnose(){
     return;
   }
   const r = computeKaden(v.price, v.months, v.saved, v.monthly, v.repair);
+  const blankSet = new Set(blankIds);
+  const blankNote = blankIds.length
+    ? "未入力は" + blankIds.length + "項目（" + blankIds.map(id => blankLabels[id]).join("、") + "）です。空欄は「0円・0か月」と断定せず、計算上だけ0として扱っています。実際の金額・時期が分かると結果が変わる場合があります。"
+    : "未入力項目はありません。";
+  document.getElementById("blank-note").textContent = blankNote;
 
   document.getElementById("shortage-value").textContent = yen(r.shortage);
   document.getElementById("shortage-detail").textContent =
-    "買い替え予定額 " + yen(v.price) + " − 用意できている額 " + yen(v.saved) + " です。";
+    "買い替え予定額 " + yen(v.price) + " − 用意できている額 " +
+    (blankSet.has("saved") ? "未入力（計算上0円）" : yen(v.saved)) + " です。";
   document.getElementById("monthly-value").textContent = r.shortage === 0 ? "不足なし" : (v.months === 0 ? "今月中に " + yen(r.shortage) : "月 " + yen(r.needMonthly));
   document.getElementById("monthly-detail").textContent =
     r.shortage === 0 ? "買い替え予定額はすでに用意できています。" :
@@ -203,9 +213,9 @@ function diagnose(){
 
   const rows = [
     ["買い替え予定額（設置・処分込み）", yen(v.price)],
-    ["用意できている額", yen(v.saved)],
+    ["用意できている額", blankSet.has("saved") ? "未入力（計算上0円）" : yen(v.saved)],
     ["足りない額", yen(r.shortage)],
-    ["買い替えまで", v.months === 0 ? "今月" : "あと" + v.months + "か月"],
+    ["買い替えまで", blankSet.has("months") ? "未入力（計算上0か月）" : (v.months === 0 ? "今月" : "あと" + v.months + "か月")],
     ["間に合わせる必要月額", r.shortage === 0 ? "不足なし" : (v.months === 0 ? "今月中に " + yen(r.shortage) : "月 " + yen(r.needMonthly))]
   ];
   if(v.monthly > 0 && r.shortage > 0 && v.months > 0){
@@ -233,8 +243,12 @@ function diagnose(){
     nextEl.textContent = "買い替え予定額はすでに用意できています。買う時期が来るまで、生活費と分けて置いておくと慌てずに済みます。";
     todo = "用意できている " + yen(v.price) + " を生活費と分けられる場所（別口座や封筒など）に移して、使わない形にする";
   }else if(v.months === 0){
-    nextEl.textContent = "買い替えは今月のため、積立では間に合いません。足りない額 " + yen(r.shortage) + " の原資をまず確認し、次に買い替えそうな家電のために来月から積立を始めてください。";
-    todo = "今月の不足額 " + yen(r.shortage) + " の原資がどこから出るか、通帳や残高で1つ確認する";
+    nextEl.textContent = blankSet.has("months")
+      ? "買い替えまでの月数が未入力のため、計算上0か月として扱っています。今月と断定はしていません。時期が分かると積立目安が変わります。足りない額は " + yen(r.shortage) + " です。"
+      : "買い替えは今月のため、積立では間に合いません。足りない額 " + yen(r.shortage) + " の原資をまず確認し、次に買い替えそうな家電のために来月から積立を始めてください。";
+    todo = blankSet.has("months")
+      ? "買い替えたい時期を1つ決めて、月数を入れて再計算する"
+      : "今月の不足額 " + yen(r.shortage) + " の原資がどこから出るか、通帳や残高で1つ確認する";
   }else if(v.monthly > 0 && r.gap > 0){
     nextEl.textContent = "買い替えまであと" + v.months + "か月、足りない額は " + yen(r.shortage) + " です。必要月額は月 " + yen(r.needMonthly) + " で、積み立てられそうな額より月 " + yen(r.gap) + " 多い計算です。予定額を下げるか、時期を延ばすか、積立額を上げるか、どれか1つを決めると前に進みます。";
     todo = "買い替え予定額 " + yen(v.price) + " の内訳（本体・設置・処分）の中で、見直せそうな項目を1つだけ選んで金額を書き出す";
@@ -251,7 +265,8 @@ function diagnose(){
   lastSummary =
     "家電買い替え・修理 積立診断\n" +
     "買い替え予定額：" + yen(v.price) + "\n" +
-    "用意できている額：" + yen(v.saved) + "\n" +
+    "用意できている額：" + (blankSet.has("saved") ? "未入力（計算上0円）" : yen(v.saved)) + "\n" +
+    blankNote + "\n" +
     "足りない額：" + yen(r.shortage) + "\n" +
     "毎月の積立目安：" + (r.shortage === 0 ? "不足なし" : (v.months === 0 ? "今月中に " + yen(r.shortage) : "月 " + yen(r.needMonthly))) + "\n" +
     "次の一手はこれ1つ：\n1. " + todo;

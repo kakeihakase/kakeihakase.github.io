@@ -72,7 +72,7 @@
 
   <section class="panel" aria-labelledby="input-title">
     <h2 id="input-title">1. 帰省・移動の費用を入れる（6項目）</h2>
-    <p class="note">金額は家族全体の1回分の目安で構いません。分からない項目は空欄（0円）でも計算できますが、交通費だけは入れてください。</p>
+    <p class="note">金額は家族全体の1回分の目安で構いません。分からない項目は空欄でも計算できます。空欄は「0円・0か月」と断定せず、計算上だけ0として扱い、結果に未入力項目数を表示します。本当に0の場合は0を入れてください。交通費だけは入れてください。</p>
     <div class="rows">
       <label>往復の交通費（円）<small>家族全体の1回分。電車・飛行機・高速代・ガソリン代など</small>
         <input type="number" id="transport" min="0" step="100" inputmode="numeric" placeholder="例：40000"></label>
@@ -103,6 +103,7 @@
 
   <section class="panel result" id="result" aria-labelledby="result-title" aria-live="polite">
     <h2 id="result-title">2. 診断結果</h2>
+    <p class="note" id="blank-note"></p>
     <div class="score-row">
       <div class="metric">
         <div class="label">帰省・移動費の年額</div>
@@ -160,11 +161,14 @@ const errorEl = document.getElementById("error");
 const resultEl = document.getElementById("result");
 let lastSummary = "";
 
+const blankLabels = {stay:"宿泊・食事・お土産など", months:"次回までの月数", saved:"用意できている額", monthly:"毎月積み立てられそうな額"};
 function readInputs(){
   const v = {};
+  const blankIds = [];
   let problem = "";
   for(const id of ids){
     const raw = document.getElementById(id).value;
+    if(raw === "" && blankLabels[id]) blankIds.push(id);
     const n = raw === "" ? 0 : Number(raw);
     if(raw !== "" && (!Number.isFinite(n) || n < 0)){
       problem = "数字は0以上で入れてください。";
@@ -180,11 +184,11 @@ function readInputs(){
   if(!problem && v.months > 24){
     problem = "次回までの月数は0〜24か月で入れてください。";
   }
-  return {v, problem};
+  return {v, problem, blankIds};
 }
 
 function diagnose(){
-  const {v, problem} = readInputs();
+  const {v, problem, blankIds} = readInputs();
   errorEl.style.display = "none";
   if(problem){
     errorEl.textContent = problem;
@@ -193,10 +197,16 @@ function diagnose(){
     return;
   }
   const r = computeKisei(v.transport, v.stay, v.times, v.months, v.saved, v.monthly);
+  const blankSet = new Set(blankIds);
+  const blankNote = blankIds.length
+    ? "未入力は" + blankIds.length + "項目（" + blankIds.map(id => blankLabels[id]).join("、") + "）です。空欄は「0円・0か月」と断定せず、計算上だけ0として扱っています。実際の金額・時期が分かると結果が変わる場合があります。"
+    : "未入力項目はありません。";
+  document.getElementById("blank-note").textContent = blankNote;
 
   document.getElementById("annual-value").textContent = yen(r.annual);
   document.getElementById("annual-detail").textContent =
-    "1回分 " + yen(r.perTrip) + "（交通費 " + yen(v.transport) + "＋滞在まわり " + yen(v.stay) + "）× 年" + v.times + "回です。";
+    "1回分 " + yen(r.perTrip) + "（交通費 " + yen(v.transport) + "＋滞在まわり " +
+    (blankSet.has("stay") ? "未入力（計算上0円）" : yen(v.stay)) + "）× 年" + v.times + "回です。";
   document.getElementById("monthly-value").textContent = "月 " + yen(r.monthlyReserve);
   document.getElementById("monthly-detail").textContent =
     "年額 " + yen(r.annual) + " ÷ 12か月を100円単位に切り上げた目安です。毎月この額を別枠へ移すと、帰省の月も普段の生活費を削らずに済みます。";
@@ -204,9 +214,9 @@ function diagnose(){
   const rows = [
     ["1回分の合計", yen(r.perTrip)],
     ["年額（年" + v.times + "回）", yen(r.annual)],
-    ["次回分として用意できている額", yen(v.saved)],
+    ["次回分として用意できている額", blankSet.has("saved") ? "未入力（計算上0円）" : yen(v.saved)],
     ["次回分の不足額", yen(r.shortage)],
-    ["次回まで", v.months === 0 ? "今月" : "あと" + v.months + "か月"],
+    ["次回まで", blankSet.has("months") ? "未入力（計算上0か月）" : (v.months === 0 ? "今月" : "あと" + v.months + "か月")],
     ["次回に間に合わせる必要月額", r.shortage === 0 ? "不足なし" : (v.months === 0 ? "今月中に " + yen(r.shortage) : "月 " + yen(r.needMonthly))]
   ];
   if(v.monthly > 0){
@@ -228,8 +238,12 @@ function diagnose(){
     nextEl.textContent = "次回分はすでに用意できています。次回が終わったら、年間をならした月 " + yen(r.monthlyReserve) + " の積立を続けると、その次の帰省も同じ形で備えられます。";
     todo = "次回分の " + yen(r.perTrip) + " を生活費と分けられる場所（別口座や封筒など）に移して、使わない形にする";
   }else if(v.months === 0){
-    nextEl.textContent = "次回は今月のため、積立では間に合いません。不足額 " + yen(r.shortage) + " の原資をまず確認し、来月から月 " + yen(r.monthlyReserve) + " の積立を始めてください。";
-    todo = "今月の不足額 " + yen(r.shortage) + " の原資がどこから出るか、通帳や残高で1つ確認する";
+    nextEl.textContent = blankSet.has("months")
+      ? "次回までの月数が未入力のため、計算上0か月として扱っています。今月と断定はしていません。時期が分かると積立目安が変わります。不足額は " + yen(r.shortage) + " です。"
+      : "次回は今月のため、積立では間に合いません。不足額 " + yen(r.shortage) + " の原資をまず確認し、来月から月 " + yen(r.monthlyReserve) + " の積立を始めてください。";
+    todo = blankSet.has("months")
+      ? "次回の時期を1つ決めて、月数を入れて再計算する"
+      : "今月の不足額 " + yen(r.shortage) + " の原資がどこから出るか、通帳や残高で1つ確認する";
   }else if(v.monthly > 0 && r.gap > 0){
     nextEl.textContent = "次回まであと" + v.months + "か月、不足額は " + yen(r.shortage) + " です。必要月額は月 " + yen(r.needMonthly) + " で、積み立てられそうな額より月 " + yen(r.gap) + " 多い計算です。1回分の費用を下げるか、積立額を上げるか、どちらか1つを決めると前に進みます。";
     todo = "1回分の費用（交通費 " + yen(v.transport) + "・滞在まわり " + yen(v.stay) + "）の中で、減らせそうな項目を1つだけ選んで金額を書き出す";
@@ -245,7 +259,9 @@ function diagnose(){
 
   lastSummary =
     "帰省・移動費 積立診断\n" +
-    "1回分：" + yen(r.perTrip) + "（交通費 " + yen(v.transport) + "＋滞在まわり " + yen(v.stay) + "）\n" +
+    "1回分：" + yen(r.perTrip) + "（交通費 " + yen(v.transport) + "＋滞在まわり " +
+    (blankSet.has("stay") ? "未入力（計算上0円）" : yen(v.stay)) + "）\n" +
+    blankNote + "\n" +
     "年額：年" + v.times + "回で " + yen(r.annual) + "\n" +
     "毎月の積立目安（年間をならすと）：月 " + yen(r.monthlyReserve) + "\n" +
     "次回分の不足額：" + yen(r.shortage) + "\n" +

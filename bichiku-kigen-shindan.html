@@ -139,7 +139,7 @@
 
   <section class="panel" aria-labelledby="input-title">
     <h2 id="input-title">1. 今ある備蓄を入れる</h2>
-    <p class="note">正確でなくて大丈夫です。棚を見ながら、だいたいの数で入れてください。空欄は0として計算します。</p>
+    <p class="note">正確でなくて大丈夫です。棚を見ながら、だいたいの数で入れてください。空欄は「ない・0」と断定せず、計算上だけ0として扱い、結果に未入力項目数を表示します。本当にない場合は0を入れてください。</p>
 
     <div class="grid">
       <label>家族の人数（人）
@@ -197,7 +197,8 @@
           <option value="0">1か月以内</option>
           <option value="1">1〜3か月前</option>
           <option value="2" selected>3〜6か月前</option>
-          <option value="3">6か月以上前・分からない</option>
+          <option value="3">6か月以上前</option>
+          <option value="4">分からない（最後に見た時期が不明）</option>
         </select>
       </label>
     </div>
@@ -272,7 +273,7 @@
   <details>
     <summary>計算の考え方と注意</summary>
     <p>水は1人1日3L、食料は1人1日3食、携帯トイレは1人1日5回を目安にしています。乳幼児・高齢者・服薬中の方は、ミルク、離乳食、常備薬などを別に用意してください。</p>
-    <p>期限リスクは、30日以内の品目、31〜90日の品目、91〜180日の品目、期限不明、置き場所の数、最後に見た時期、家族との共有から出す家計博士独自の棚卸し目安です。公式な安全判定ではなく、期限切れ食品を食べてよいかも判定しません。地域のハザードマップや避難情報は、市区町村の案内で確認してください。</p>
+    <p>空欄は「ない・0」と断定せず、計算上だけ0として扱い、未入力項目数を結果に表示します。最後に見た時期が「分からない」場合は、6か月以上前とは断定せず、確認不足として中間の目安で計算します。期限リスクは、30日以内の品目、31〜90日の品目、91〜180日の品目、期限不明、置き場所の数、最後に見た時期、家族との共有から出す家計博士独自の棚卸し目安です。公式な安全判定ではなく、期限切れ食品を食べてよいかも判定しません。地域のハザードマップや避難情報は、市区町村の案内で確認してください。</p>
   </details>
 
   <footer>
@@ -315,7 +316,7 @@
     var expiry180 = nonnegative("expiry180");
     var expiryUnknown = nonnegative("expiryUnknown");
     var locations = nonnegative("locations");
-    var lastChecked = clamp(Number(input.lastChecked || 0), 0, 3);
+    var lastChecked = clamp(Number(input.lastChecked || 0), 0, 4);
     var shared = Boolean(input.shared);
 
     var daily = {
@@ -351,7 +352,7 @@
     risk += Math.min(12, expiry180 * 2);
     risk += Math.min(24, expiryUnknown * 8);
     risk += Math.min(12, Math.max(0, locations - 2) * 4);
-    risk += [0, 4, 9, 15][lastChecked];
+    risk += [0, 4, 9, 15, 12][lastChecked];
     if (!shared) risk += 8;
     risk = clamp(Math.round(risk), 0, 100);
 
@@ -377,6 +378,9 @@
       },
       locations: locations,
       lastChecked: lastChecked,
+      lastCheckedUnknown: lastChecked === 4,
+      blankCount: Number(input.blankCount || 0),
+      blankFields: Array.isArray(input.blankFields) ? input.blankFields : [],
       shared: shared,
       risk: risk,
       riskBand: riskBand
@@ -421,12 +425,28 @@
     });
   }
 
+  var blankLabels = {
+    water: "水", meals: "食料", toilet: "携帯トイレ",
+    expiry30: "30日以内に期限が来る物", expiry90: "31〜90日に期限が来る物",
+    expiry180: "91〜180日に期限が来る物", expiryUnknown: "期限が分からない物",
+    locations: "置き場所の数"
+  };
+
   function readInput() {
-    var input = { shared: el.shared.checked };
+    var input = { shared: el.shared.checked, blankFields: [] };
     ids.forEach(function (id) {
+      if (el[id].value === "" && blankLabels[id]) input.blankFields.push(id);
       input[id] = el[id].value === "" ? 0 : Number(el[id].value);
     });
+    input.blankCount = input.blankFields.length;
     return input;
+  }
+
+  function blankNote(r) {
+    if (!r.blankCount) return "未入力項目はありません。";
+    return "未入力は" + r.blankCount + "項目（" +
+      r.blankFields.map(function (id) { return blankLabels[id]; }).join("、") +
+      "）です。空欄は「ない・0」と断定せず、計算上だけ0として扱っています。実際の量が分かると結果が変わる場合があります。";
   }
 
   function setCard(card, bar, level, percent) {
@@ -451,13 +471,16 @@
     if (r.expiry.within90 > 0) {
       actions.push("31〜90日に期限が来る" + fmt(r.expiry.within90) + "品目を、来月の普段使い候補として1か所に寄せる。");
     }
+    if (r.lastCheckedUnknown) {
+      actions.push("最後に全部を見た時期が分からないため、まず置き場所を1か所だけ開けて、見た日をメモする。");
+    }
     if (!r.shared) {
       actions.push("置き場所を家族の誰か1人に伝え、写真かメモを1枚だけ共有する。");
     }
     if (r.locations > 3) {
       actions.push("置き場所が" + fmt(r.locations) + "か所あるため、まず期限が近い物を1か所へ集めて見落としを減らす。");
     }
-    if (r.lastChecked >= 2) {
+    if (r.lastChecked === 2 || r.lastChecked === 3) {
       actions.push("次に全部を見る日を3か月以内で1つ決め、カレンダーへ入れる。");
     }
     if (actions.length < 3) {
@@ -480,7 +503,10 @@
 
     el.resultLead.textContent =
       r.people + "人で" + r.targetDays + "日分を目標にした診断です。量は、いちばん少ない" +
-      labels[r.weakest] + "に合わせて見ています。";
+      labels[r.weakest] + "に合わせて見ています。" + blankNote(r) +
+      (r.lastCheckedUnknown
+        ? "最後に見た時期は「分からない」として扱い、6か月以上前とは断定していません。"
+        : "");
     el.coverageValue.textContent = fmt(r.coverageDays, 1) + "日分";
     el.coverageText.textContent = r.coverageDays >= r.targetDays
       ? "目標の日数に届いています。次は期限と置き場所の確認が中心です。"
@@ -504,7 +530,9 @@
       var digits = key === "water" ? 1 : 0;
       [
         labels[key],
-        fmt(r.current[key], digits) + units[key],
+        r.blankFields.indexOf(key) !== -1
+          ? "未入力（計算上0）"
+          : fmt(r.current[key], digits) + units[key],
         fmt(r.target[key], digits) + units[key],
         r.shortage[key] > 0 ? fmt(r.shortage[key], digits) + units[key] : "不足なし"
       ].forEach(function (text, index) {
@@ -531,6 +559,8 @@
       r.people + "人・目標" + r.targetDays + "日分",
       "いちばん少ない物に合わせた備え：" + fmt(r.coverageDays, 1) + "日分",
       "期限リスク：" + r.risk + "/100（" + r.riskBand + "）",
+      "最後に全部を見た時期：" + ["1か月以内", "1〜3か月前", "3〜6か月前", "6か月以上前", "分からない"][r.lastChecked],
+      blankNote(r),
       "不足：水" + fmt(r.shortage.water, 1) + "L、食料" + fmt(r.shortage.meals) +
         "食分、携帯トイレ" + fmt(r.shortage.toilet) + "回分",
       "次の一手はこれ1つ：",
