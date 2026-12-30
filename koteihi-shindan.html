@@ -36,7 +36,7 @@
 <div class="wrap">
 <h1>固定費タイプ診断</h1>
 <p class="lead">5つの質問に答えると、固定費のタイプと「まず見直す場所」が分かります。入力はブラウザ内のみで、外部へ送信・保存されません。</p>
-<div class="card" id="quiz"></div>
+<div class="card"><p class="note" id="progress" aria-live="polite">回答 0 / 5（0％）</p><div id="quiz"></div></div>
 <div class="result" id="result"></div>
 <div class="card links">
 <a href="https://kakeihakase.booth.pm/items/9463021">無料チェックリスト「固定費チェックリスト」はこちら</a>
@@ -49,9 +49,9 @@
 </div>
 <script>
 var Q=[
-{q:"Q1. 携帯料金は月いくらくらい？",o:[["3,000円未満",0],["3,000〜6,000円",1],["6,000円以上／分からない",2]]},
-{q:"Q2. サブスク（動画・音楽など）は何個契約してる？",o:[["0〜1個",0],["2〜3個",1],["4個以上／把握していない",2]]},
-{q:"Q3. 保険料は月いくらくらい？",o:[["5,000円未満",0],["5,000〜15,000円",1],["15,000円以上／分からない",2]]},
+{q:"Q1. 携帯料金は月いくらくらい？",o:[["3,000円未満",0],["3,000〜6,000円",1],["6,000円以上",2],["分からない",-1]]},
+{q:"Q2. サブスク（動画・音楽など）は何個契約してる？",o:[["0〜1個",0],["2〜3個",1],["4個以上",2],["把握していない",-1]]},
+{q:"Q3. 保険料は月いくらくらい？",o:[["5,000円未満",0],["5,000〜15,000円",1],["15,000円以上",2],["分からない",-1]]},
 {q:"Q4. 車の維持費（ローン・保険・駐車場）は？",o:[["車なし／小さい",0],["月2万円くらい",1],["月3万円以上",2]]},
 {q:"Q5. 固定費を一覧にしたことはある？",o:[["ある（毎年見直す）",0],["一度だけある",1],["ない",2]]}
 ];
@@ -66,14 +66,21 @@ Q.forEach(function(item,i){
   });
 });
 function show(){
+  var done=ans.filter(function(a){return a!==null;}).length;
+  document.getElementById('progress').textContent="回答 "+done+" / "+Q.length+"（"+Math.round(done/Q.length*100)+"％）";
   if(ans.indexOf(null)>=0)return;
-  var s=ans.reduce(function(a,b){return a+b;},0);
+  var unknown=ans.filter(function(a){return a<0;}).length;
+  var known=ans.filter(function(a){return a>=0;});
+  var s=known.reduce(function(a,b){return a+b;},0);
+  var max=known.length*2;
+  var rate=max? s/max : 0;
   var t,body;
-  if(s<=3){t="タイプ：整っている型";body="固定費はよく管理できています。次は年1回の棚卸しを続けることと、貯蓄の仕組みづくりがおすすめです。";}
-  else if(s<=6){t="タイプ：あと一歩型";body="大きな無駄は少なめです。携帯料金とサブスクの2つを年額で見直すと、さらに軽くなります。";}
+  if(rate<=0.3){t="タイプ：整っている型";body="固定費はよく管理できています。次は年1回の棚卸しを続けることと、貯蓄の仕組みづくりがおすすめです。";}
+  else if(rate<=0.6){t="タイプ：あと一歩型";body="大きな無駄は少なめです。携帯料金とサブスクの2つを年額で見直すと、さらに軽くなります。";}
   else{t="タイプ：見直し効果が大きい型";body="固定費に手つかずの部分が多そうです。まず一覧表を作り、携帯・サブスク・保険の順に1つずつ見直しましょう。月額ではなく年額で見ると効果が分かります。";}
+  var unknownNote=unknown? "<p>「分からない」が"+unknown+"件ありました。金額が高いのではなく、まず明細や引き落とし履歴でその"+unknown+"件を確認するのが最初の一歩です（スコアの分母からは除いています）。</p>" : "";
   var r=document.getElementById('result');
-  r.innerHTML="<h2>"+t+"（スコア "+s+" / 10）</h2><p>"+body+"</p><p>まずは無料チェックリストで一覧を作ってみてください。</p>";
+  r.innerHTML="<h2>"+t+"（スコア "+s+" / "+max+"）</h2><p>"+body+"</p>"+unknownNote+"<p><strong>次の一歩は1つだけ：</strong>下の無料チェックリストで固定費を一覧にすることです。気になる支出が1つ見つかったら300円の入口シートでその1つだけ見直し、手応えがあれば980円の本命シートで家計全体へ進めます（順番はリンク集にまとめています）。</p>";
   r.style.display='block';r.scrollIntoView({behavior:'smooth'});
 }
 </script>
