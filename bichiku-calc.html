@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#1f5f99">
 <link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
-<title>備蓄計算ウィジェット（目安）｜家計博士</title>
+<title>備蓄計算ツール（水・食料・携帯トイレ）｜家計博士</title>
 <meta name="description" content="人数と日数から、水・食料・携帯トイレの備蓄量の目安をブラウザ内だけで計算します。入力内容は外部に送信されません。">
 <link rel="canonical" href="https://kakeihakase.github.io/bichiku-calc.html">
-<meta property="og:title" content="備蓄計算ウィジェット（目安）｜家計博士">
+<meta property="og:title" content="備蓄計算ツール（水・食料・携帯トイレ）｜家計博士">
 <meta property="og:description" content="人数と日数から、水・食料・携帯トイレの備蓄量の目安をブラウザ内だけで計算します。入力内容は外部に送信されません。">
 <meta property="og:url" content="https://kakeihakase.github.io/bichiku-calc.html">
 <meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
@@ -113,8 +113,8 @@
 
 <!-- 家計博士 備蓄計算ウィジェット v0.1（無料・入力データは外部送信されません） -->
 <div id="kh-bichiku-widget">
-  <h1 class="kh-bichiku-title">備蓄計算（目安）</h1>
-  <p class="kh-bichiku-lead">人数と日数を入れると、水・食料・トイレの必要量の目安が出ます。入力内容は外部に送信されません。</p>
+  <h1 class="kh-bichiku-title">備蓄計算ツール（水・食料・携帯トイレ）</h1>
+  <p class="kh-bichiku-lead">人数と日数（3日・7日・14日）を入れると、水・食料に携帯トイレまで含めた必要量の目安が出ます。結果のコピー・印刷もできます。入力内容は外部に送信されません。<br>水・主食・主菜・副菜の内訳だけを3日・7日分で見たいときは、<a href="bousai-calc.html">備蓄量計算ツール（水・主食・主菜）</a>を使ってください。</p>
 
   <label class="kh-bichiku-field" for="kh-bichiku-people">人数（人）
     <input id="kh-bichiku-people" type="number" min="1" max="20" step="1" value="2" inputmode="numeric">
@@ -273,7 +273,7 @@
 </script>
 <!-- /家計博士 備蓄計算ウィジェット -->
 
-<p class="kh-page-note">次の一歩は1つだけ：結果をコピーして、買い物メモや家族との共有に使ってみてください。<br><a href="tools.html">無料計算ツール一覧へ戻る</a>／<a data-slot="related_tool_bousai" href="https://kakeihakase.github.io/bousai-calc.html">関連ツール：防災備蓄 計算ツール（水・主食・主菜の必要量）</a>／<a href="https://kakeihakase.github.io/links.html">家計博士リンク集</a></p>
+<p class="kh-page-note">次の一歩は1つだけ：結果をコピーして、買い物メモや家族との共有に使ってみてください。<br><a href="tools.html">無料計算ツール一覧へ戻る</a>／<a data-slot="related_tool_bousai" href="https://kakeihakase.github.io/bousai-calc.html">関連ツール：備蓄量計算ツール（水・主食・主菜の内訳・3日／7日）</a>／<a href="https://kakeihakase.github.io/links.html">家計博士リンク集</a></p>
 <script>
 /* tool_result: 結果段イベント（1セッション1回・入力値は送信しない） */
 (function(){
