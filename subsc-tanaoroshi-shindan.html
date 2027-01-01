@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<title>サブスク棚卸し診断｜5つの質問で分かる、残す・止めるの順番</title>
+<meta name="description" content="使う回数・月額の把握・更新時期など5つの質問で、サブスクを残す・止める・保留に分ける順番が分かる無料診断。入力は保存されません。">
+<link rel="canonical" href="https://kakeihakase.github.io/subsc-tanaoroshi-shindan.html">
+<meta property="og:title" content="サブスク棚卸し診断｜5つの質問で分かる、残す・止めるの順番">
+<meta property="og:description" content="5つの質問で、サブスクを残す・止める・保留に分ける順番が分かる無料診断。入力は保存されません。">
+<meta property="og:url" content="https://kakeihakase.github.io/subsc-tanaoroshi-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#eff6ff;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#1d4ed8;margin:8px 0 4px}.lead{font-size:.95rem;margin:0 0 16px}
+.card{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:16px}
+.q{font-weight:bold;margin:14px 0 6px}.opt{display:block;width:100%;text-align:left;font-size:1rem;padding:12px;margin:6px 0;border:1px solid #93c5fd;border-radius:10px;background:#fff;cursor:pointer}
+.opt.sel{background:#dbeafe;border-color:#1d4ed8;font-weight:bold}
+.result{background:#dbeafe;border-radius:12px;padding:16px;display:none;margin-bottom:16px}.result h2{font-size:1.15rem;margin:0 0 8px;color:#1e40af}
+.note{font-size:.85rem;color:#555}.links a{display:block;background:#fff;border:1px solid #93c5fd;border-radius:10px;padding:12px;margin:8px 0;color:#1d4ed8;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>サブスク棚卸し診断</h1>
+<p class="lead">5つの質問に答えると、契約中のサブスクを「残す・止める候補・保留」に分けるときの順番が分かります。使う回数が少ないものから確認する考え方で、解約を一律にすすめる診断ではありません。入力はブラウザ内のみで、外部へ送信・保存されません。</p>
+<div class="card"><p class="note" id="progress" aria-live="polite">回答 0 / 5（0％）</p><div id="quiz"></div></div>
+<div class="result" id="result"></div>
+<div class="card links">
+<a href="https://kakeihakase.github.io/subsc-calc.html">関連ツール：サブスク棚卸し計算ツール（年額を計算）</a>
+<a href="https://kakeihakase.github.io/koteihi-shindan.html">関連診断：固定費タイプ診断</a>
+<a href="https://kakeihakase.github.io/">無料の家計管理アプリを使う</a>
+<a href="https://kakeihakase.github.io/tools.html">無料計算ツール一覧（他の計算も試す）</a>
+<a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+</div>
+<p class="note">※一般的な考え方の紹介です。必要な契約は使い方や家族の利用状況で変わります。解約条件・更新時期・違約金の有無は各サービスの公式案内で確認してください。節約額や効果を保証するものではありません。</p>
+<footer><p><a href="https://kakeihakase.github.io/privacy.html">プライバシーポリシー</a>｜<a href="https://kakeihakase.github.io/contact.html">お問い合わせ</a></p></footer>
+<section style="max-width:760px;margin:24px auto;padding:16px;border:2px solid #0f7a4d;border-radius:12px;background:#f4fbf7"><h2 style="font-size:18px;margin:0 0 8px">サブスクを整理して、家計全体も見直したい方へ</h2><p style="margin:0 0 8px">固定費の見直し手順をまとめた有料記事と、家計全体を見直す本命テンプレート980円があります。無料部分だけでも中身を確認できます。</p><p style="margin:0"><a href="https://note.com/dandy_dunlin7434">家計博士の有料記事を見る（note）</a>｜<a href="https://kakeihakase.booth.pm/items/9451976">家計全体を見直す本命テンプレート 980円（BOOTH）</a></p></section>
+</div>
+<script>
+var Q=[
+{q:"Q1. 契約中のサブスクを、全部書き出せますか？",o:[["全部書き出せる",0],["一部だけ書き出せる",1],["分からない",-1]]},
+{q:"Q2. 直近1か月で一度も使わなかった契約はありますか？",o:[["ない（全部使った）",0],["1つある",1],["2つ以上ある",2]]},
+{q:"Q3. 月額の合計と、年額（月額×12）を把握していますか？",o:[["月額も年額も分かる",0],["月額だけ分かる",1],["未入力（後で確認）",-1]]},
+{q:"Q4. 同じ用途の契約が重なっていませんか？（動画・音楽・クラウドなど）",o:[["重なっていない",0],["重なっているかもしれない",1],["重なっている",2]]},
+{q:"Q5. 次の更新時期と、解約できるタイミングを確認していますか？",o:[["確認している",0],["一部だけ確認している",1],["確認していない",2]]}
+];
+var ans=new Array(Q.length).fill(null);
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,i){
+  var d=document.createElement('div');d.className='q';d.textContent=item.q;quiz.appendChild(d);
+  item.o.forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];b.setAttribute('data-q',i);b.setAttribute('aria-pressed','false');
+    b.onclick=function(){ans[i]=o[1];var sibs=quiz.querySelectorAll('.opt[data-q="'+i+'"]');for(var k=0;k<sibs.length;k++){sibs[k].classList.remove('sel');sibs[k].setAttribute('aria-pressed','false');}b.classList.add('sel');b.setAttribute('aria-pressed','true');show();};
+    var wrap=document.createElement('div');wrap.appendChild(b);quiz.appendChild(wrap);
+  });
+});
+function show(){
+  var done=ans.filter(function(a){return a!==null;}).length;
+  document.getElementById('progress').textContent="回答 "+done+" / "+Q.length+"（"+Math.round(done/Q.length*100)+"％）";
+  if(ans.indexOf(null)>=0)return;
+  var unknown=ans.filter(function(a){return a<0;}).length;
+  var known=ans.filter(function(a){return a>=0;});
+  var s=known.reduce(function(a,b){return a+b;},0);
+  var max=known.length*2;
+  var rate=max? s/max : 0;
+  var t,body;
+  if(rate<=0.3){t="タイプ：使う回数で回す型";body="分ける順番は、①使う回数が少ない順に並べる、②更新時期が近いものから残す・保留を決める、③年額で見てから判断する、の3つで十分です。全部を一度に止める必要はありません。";}
+  else if(rate<=0.6){t="タイプ：重なりをほどく型";body="分ける順番は、①契約を全部書き出す、②同じ用途の重なりと使っていないものを「止める候補」にする、③更新時期と解約条件を確認してから決める、です。家族が使っている契約は保留に分けてください。";}
+  else{t="タイプ：まず書き出しから型";body="分ける順番は、①クレジットカードや口座の引き落としから契約を書き出す、②使う回数と月額を並べる、③使っていない・重なっているものから「止める候補」にする、です。書き出しが終わるまでは解約を急がなくて大丈夫です。";}
+  var unknownNote=unknown? "<p>「分からない・未入力」が"+unknown+"件ありました。無駄が多いという意味ではなく、その"+unknown+"件を書き出しと月額で確認するのが最初の一歩です（スコアの分母からは除いています）。</p>" : "";
+  var r=document.getElementById('result');
+  r.innerHTML="<h2>"+t+"（スコア "+s+" / "+max+"）</h2><p>"+body+"</p>"+unknownNote+"<p><strong>次の一歩は1つだけ：</strong>契約を「残す」「止める候補」「保留」の3つに分け、更新時期が近い順に確認することです。年額は関連ツールの計算で確かめられます。</p>";
+  r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+}
+</script>
+<script>
+(function(){
+  var toolId='subsc_tanaoroshi_shindan', key='kh_tool_result_'+toolId, sent=false;
+  try{ sent=sessionStorage.getItem(key)==='1'; }catch(e){}
+  function fire(){
+    if(sent) return;
+    var ok=false;
+    try{ ok=(document.getElementById('result').style.display==='block'); }catch(e){}
+    if(!ok) return;
+    sent=true;
+    try{ sessionStorage.setItem(key,'1'); }catch(e){}
+    if(typeof gtag==='function') gtag('event','tool_result',{tool_id:toolId});
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('a')) return;
+    if(e.target.closest && e.target.closest('button,.opt')) fire();
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7227623d71e24010baddabb07a61242a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
