@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<title>防災持ち出し袋診断｜5つの質問で分かる、そろえる順番</title>
+<meta name="description" content="家族構成・水と食料・常備薬など5つの質問で、防災持ち出し袋で先にそろえる順番が分かる無料診断。入力は保存されません。">
+<link rel="canonical" href="https://kakeihakase.github.io/bousai-mochidashi-shindan.html">
+<meta property="og:title" content="防災持ち出し袋診断｜5つの質問で分かる、そろえる順番">
+<meta property="og:description" content="5つの質問で、防災持ち出し袋で先にそろえる順番が分かる無料診断。入力は保存されません。">
+<meta property="og:url" content="https://kakeihakase.github.io/bousai-mochidashi-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#eff6ff;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#1d4ed8;margin:8px 0 4px}.lead{font-size:.95rem;margin:0 0 16px}
+.card{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:16px}
+.q{font-weight:bold;margin:14px 0 6px}.opt{display:block;width:100%;text-align:left;font-size:1rem;padding:12px;margin:6px 0;border:1px solid #93c5fd;border-radius:10px;background:#fff;cursor:pointer}
+.opt.sel{background:#dbeafe;border-color:#1d4ed8;font-weight:bold}
+.result{background:#dbeafe;border-radius:12px;padding:16px;display:none;margin-bottom:16px}.result h2{font-size:1.15rem;margin:0 0 8px;color:#1e40af}
+.note{font-size:.85rem;color:#555}.links a{display:block;background:#fff;border:1px solid #93c5fd;border-radius:10px;padding:12px;margin:8px 0;color:#1d4ed8;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>防災持ち出し袋診断</h1>
+<p class="lead">5つの質問に答えると、水と食料・常備薬・貴重品の写しなど、防災持ち出し袋で「先にそろえる順番」が分かります。不足品を一律に断定する診断ではなく、家族構成や住まいによって必要な物は変わります。入力はブラウザ内のみで、外部へ送信・保存されません。</p>
+<div class="card"><p class="note" id="progress" aria-live="polite">回答 0 / 5（0％）</p><div id="quiz"></div></div>
+<div class="result" id="result"></div>
+<div class="card links">
+<a href="https://kakeihakase.github.io/bichiku-kigen-shindan.html">関連診断：備蓄期限診断</a>
+<a href="https://kakeihakase.github.io/">無料の家計管理アプリを使う</a>
+<a href="https://kakeihakase.github.io/tools.html">無料計算ツール一覧（他の計算も試す）</a>
+<a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+</div>
+<p class="note">※一般的な考え方の紹介です。必要な備えは家族構成・住まい・地域の災害想定で変わります。制度の個別判断や安全の保証は行いません。自治体のハザードマップや防災案内で確認してください。</p>
+<footer><p><a href="https://kakeihakase.github.io/privacy.html">プライバシーポリシー</a>｜<a href="https://kakeihakase.github.io/contact.html">お問い合わせ</a></p></footer>
+<section style="max-width:760px;margin:24px auto;padding:16px;border:2px solid #0f7a4d;border-radius:12px;background:#f4fbf7"><h2 style="font-size:18px;margin:0 0 8px">備蓄を仕組みにして、家計全体も見直したい方へ</h2><p style="margin:0 0 8px">備蓄の期限管理と買い替えの仕組みをまとめた有料記事と、家計全体を見直す本命テンプレート980円があります。無料部分だけでも中身を確認できます。</p><p style="margin:0"><a href="https://note.com/dandy_dunlin7434/n/n349b43bae3f8">備蓄を『仕組み』にする方法（note有料記事）</a>｜<a href="https://kakeihakase.booth.pm/items/9451976">家計全体を見直す本命テンプレート 980円（BOOTH）</a></p></section>
+</div>
+<script>
+var Q=[
+{q:"Q1. 家族の人数分の持ち出し袋は用意していますか？",o:[["人数分ある",0],["一部だけある",1],["まだない",2]]},
+{q:"Q2. 水と食料は、期限を確認して入れていますか？",o:[["期限を確認済み",0],["入れてあるが期限は未確認",1],["分からない",-1]]},
+{q:"Q3. 常備薬・お薬手帳の写しなど、個人に必要な物は入っていますか？",o:[["入っている",0],["一部だけ入っている",1],["未入力（後で確認）",-1]]},
+{q:"Q4. 貴重品・連絡先・身分証の写しはまとめていますか？",o:[["まとめている",0],["一部だけまとめている",1],["まだまとめていない",2]]},
+{q:"Q5. 袋の置き場所と、家族の集合場所は決めていますか？",o:[["両方決めている",0],["どちらか一方だけ",1],["決めていない",2]]}
+];
+var ans=new Array(Q.length).fill(null);
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,i){
+  var d=document.createElement('div');d.className='q';d.textContent=item.q;quiz.appendChild(d);
+  item.o.forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];b.setAttribute('data-q',i);b.setAttribute('aria-pressed','false');
+    b.onclick=function(){ans[i]=o[1];var sibs=quiz.querySelectorAll('.opt[data-q="'+i+'"]');for(var k=0;k<sibs.length;k++){sibs[k].classList.remove('sel');sibs[k].setAttribute('aria-pressed','false');}b.classList.add('sel');b.setAttribute('aria-pressed','true');show();};
+    var wrap=document.createElement('div');wrap.appendChild(b);quiz.appendChild(wrap);
+  });
+});
+function show(){
+  var done=ans.filter(function(a){return a!==null;}).length;
+  document.getElementById('progress').textContent="回答 "+done+" / "+Q.length+"（"+Math.round(done/Q.length*100)+"％）";
+  if(ans.indexOf(null)>=0)return;
+  var unknown=ans.filter(function(a){return a<0;}).length;
+  var known=ans.filter(function(a){return a>=0;});
+  var s=known.reduce(function(a,b){return a+b;},0);
+  var max=known.length*2;
+  var rate=max? s/max : 0;
+  var t,body;
+  if(rate<=0.3){t="タイプ：期限を回す型";body="そろえる順番は、①水と食料の期限を月ごとに分ける、②常備薬など個人の物を入れ替える、③置き場所と集合場所を家族で確認する、の3つで十分です。";}
+  else if(rate<=0.6){t="タイプ：不足を埋める型";body="そろえる順番は、①人数分の袋があるか数える、②水・食料・常備薬・写しの4つで不足を書き出す、③期限の近い物から入れる、です。全部を一度に買うより、不足の順番を決める方が続きます。";}
+  else{t="タイプ：まず袋と置き場所から型";body="そろえる順番は、①人数分の袋を用意する、②水・食料・常備薬・写しの4つを分けて入れる、③玄関近くなど持ち出しやすい場所と集合場所を決める、です。";}
+  var unknownNote=unknown? "<p>「分からない・未入力」が"+unknown+"件ありました。費用が高いという意味ではなく、その"+unknown+"件を袋の中身と期限で確認するのが最初の一歩です（スコアの分母からは除いています）。</p>" : "";
+  var r=document.getElementById('result');
+  r.innerHTML="<h2>"+t+"（スコア "+s+" / "+max+"）</h2><p>"+body+"</p>"+unknownNote+"<p><strong>次の一歩は1つだけ：</strong>持ち出し袋を「水・食料」「常備薬」「写し」「置き場所」の4つに分けて確認することです。</p>";
+  r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+}
+</script>
+<script>
+(function(){
+  var toolId='bousai_mochidashi_shindan', key='kh_tool_result_'+toolId, sent=false;
+  try{ sent=sessionStorage.getItem(key)==='1'; }catch(e){}
+  function fire(){
+    if(sent) return;
+    var ok=false;
+    try{ ok=(document.getElementById('result').style.display==='block'); }catch(e){}
+    if(!ok) return;
+    sent=true;
+    try{ sessionStorage.setItem(key,'1'); }catch(e){}
+    if(typeof gtag==='function') gtag('event','tool_result',{tool_id:toolId});
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('a')) return;
+    if(e.target.closest && e.target.closest('button,.opt')) fire();
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7227623d71e24010baddabb07a61242a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
