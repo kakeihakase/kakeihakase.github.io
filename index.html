@@ -43,14 +43,14 @@
   .summary .value.pos { color: #166534; }
   .summary .value.neg { color: #c0392b; }
   .month-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; }
-  .month-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #c9d6e4; background: #fff; font-size: 17px; cursor: pointer; color: #1f5f99; }
+  .month-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #c9d6e4; background: #fff; font-size: 17px; cursor: pointer; color: #1f5f99; }
   .month-nav .cur { font-size: 18px; font-weight: 700; min-width: 130px; text-align: center; }
   table { width: 100%; border-collapse: collapse; }
   th { font-size: 12px; color: #5b6b7c; font-weight: 600; padding: 4px 4px 6px; text-align: right; }
   th:first-child { text-align: left; }
   td { padding: 3px 2px; vertical-align: middle; }
   td input[type="number"], td input[type="text"], td select {
-    width: 100%; padding: 8px 6px; border: 1px solid #d5dfe9; border-radius: 7px; font-size: 15px; background: #fffdf2;
+    width: 100%; padding: 8px 6px; border: 1px solid #d5dfe9; border-radius: 7px; font-size: 16px; background: #fffdf2;
   }
   td input[type="number"] { text-align: right; }
   td input:focus, td select:focus { outline: 2px solid #7db3dd; border-color: #7db3dd; }
@@ -108,7 +108,7 @@
   .quiz-question { font-size:17px; font-weight:700; line-height:1.6; margin-bottom:14px; }
   .quiz-choice { display:block; width:100%; text-align:left; margin-top:8px; padding:13px 14px; border:1.5px solid #c9d6e4; border-radius:10px; background:#fff; color:#26313f; font-size:14.5px; cursor:pointer; line-height:1.5; }
   .quiz-choice:hover, .quiz-choice:active { border-color:#1f5f99; background:#eef4fa; }
-  .quiz-back { margin-top:14px; border:none; background:none; color:#5b6b7c; font-size:13px; cursor:pointer; padding:4px 0; }
+  .quiz-back { margin-top:14px; border:none; background:none; color:#5b6b7c; font-size:13px; cursor:pointer; padding:10px 6px; min-height:44px; }
   .quiz-result { text-align:center; padding:6px 0 2px; }
   .quiz-result .icon { font-size:46px; line-height:1.2; }
   .quiz-result .type-label { font-size:12.5px; color:#5b6b7c; margin-top:4px; }
@@ -156,9 +156,11 @@
   @media (max-width: 560px) { .annual-cal-grid { grid-template-columns:repeat(2, 1fr); } }
   @media (max-width: 480px) {
     .summary .value { font-size: 15px; }
-    td input[type="number"], td input[type="text"], td select { font-size: 14px; padding: 7px 4px; }
+    td input[type="number"], td input[type="text"], td select { font-size: 16px; padding: 7px 4px; }
     header h1 { font-size: 19px; }
   }
+  button:focus-visible, a:focus-visible { outline: 3px solid #f09628; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
