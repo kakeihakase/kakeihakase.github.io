@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<title>保険料見直し診断｜5つの質問で分かる、確認の順番</title>
+<meta name="description" content="月額・保障の把握・更新時期など5つの質問で、保険料を見直すときに先に確認する順番が分かる無料診断。入力は保存されません。">
+<link rel="canonical" href="https://kakeihakase.github.io/hokenryo-minaoshi-shindan.html">
+<meta property="og:title" content="保険料見直し診断｜5つの質問で分かる、確認の順番">
+<meta property="og:description" content="5つの質問で、保険料を見直すときに先に確認する順番が分かる無料診断。入力は保存されません。">
+<meta property="og:url" content="https://kakeihakase.github.io/hokenryo-minaoshi-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#eff6ff;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#1d4ed8;margin:8px 0 4px}.lead{font-size:.95rem;margin:0 0 16px}
+.card{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:16px}
+.q{font-weight:bold;margin:14px 0 6px}.opt{display:block;width:100%;text-align:left;font-size:1rem;padding:12px;margin:6px 0;border:1px solid #93c5fd;border-radius:10px;background:#fff;cursor:pointer}
+.opt.sel{background:#dbeafe;border-color:#1d4ed8;font-weight:bold}
+.result{background:#dbeafe;border-radius:12px;padding:16px;display:none;margin-bottom:16px}.result h2{font-size:1.15rem;margin:0 0 8px;color:#1e40af}
+.note{font-size:.85rem;color:#555}.links a{display:block;background:#fff;border:1px solid #93c5fd;border-radius:10px;padding:12px;margin:8px 0;color:#1d4ed8;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>保険料見直し診断</h1>
+<p class="lead">5つの質問に答えると、保険料を見直すときに「先に確認する順番」が分かります。解約や加入を勧める診断ではありません。入力はブラウザ内のみで、外部へ送信・保存されません。</p>
+<div class="card"><p class="note" id="progress" aria-live="polite">回答 0 / 5（0％）</p><div id="quiz"></div></div>
+<div class="result" id="result"></div>
+<div class="card links">
+<a href="https://kakeihakase.github.io/koteihi-shindan.html">関連診断：固定費タイプ診断</a>
+<a href="https://kakeihakase.github.io/">無料の家計管理アプリを使う</a>
+<a href="https://kakeihakase.github.io/tools.html">無料計算ツール一覧（他の計算も試す）</a>
+<a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+</div>
+<p class="note">※一般的な考え方の紹介です。保障内容・更新条件・解約時の扱いは契約ごとに違います。変更の前に、保険証券と各社の公式情報でご確認ください。</p>
+<footer><p><a href="https://kakeihakase.github.io/privacy.html">プライバシーポリシー</a>｜<a href="https://kakeihakase.github.io/contact.html">お問い合わせ</a></p></footer>
+<section style="max-width:760px;margin:24px auto;padding:16px;border:2px solid #0f7a4d;border-radius:12px;background:#f4fbf7"><h2 style="font-size:18px;margin:0 0 8px">保険料を含む固定費を一覧にしたい方へ</h2><p style="margin:0 0 8px">具体的な手順をまとめた有料記事と、家計全体を見直す本命テンプレート980円があります。無料部分だけでも中身を確認できます。</p><p style="margin:0"><a href="https://note.com/dandy_dunlin7434/n/n72b65a5c3343">固定費見直しテンプレート 980円（note）</a>｜<a href="https://kakeihakase.booth.pm/items/9451976">固定費見直しシート Excel 980円（BOOTH）</a></p></section>
+</div>
+<script>
+var Q=[
+{q:"Q1. 世帯の保険料は月いくらくらい？",o:[["5,000円未満",0],["5,000〜15,000円",1],["15,000円以上",2],["分からない",-1]]},
+{q:"Q2. 契約している保険の本数は？",o:[["1本",0],["2〜3本",1],["4本以上",2],["把握していない",-1]]},
+{q:"Q3. それぞれ何の保障か説明できますか？",o:[["説明できる",0],["だいたい分かる",1],["ほとんど分からない",2],["未入力（後で確認）",-1]]},
+{q:"Q4. 更新・満期の時期は把握していますか？",o:[["把握している",0],["年だけ分かる",1],["分からない",-1]]},
+{q:"Q5. 最後に内容を確認したのはいつですか？",o:[["1年以内",0],["1〜3年前",1],["3年以上前／覚えていない",2]]}
+];
+var ans=new Array(Q.length).fill(null);
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,i){
+  var d=document.createElement('div');d.className='q';d.textContent=item.q;quiz.appendChild(d);
+  item.o.forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];b.setAttribute('data-q',i);b.setAttribute('aria-pressed','false');
+    b.onclick=function(){ans[i]=o[1];var sibs=quiz.querySelectorAll('.opt[data-q="'+i+'"]');for(var k=0;k<sibs.length;k++){sibs[k].classList.remove('sel');sibs[k].setAttribute('aria-pressed','false');}b.classList.add('sel');b.setAttribute('aria-pressed','true');show();};
+    var wrap=document.createElement('div');wrap.appendChild(b);quiz.appendChild(wrap);
+  });
+});
+function show(){
+  var done=ans.filter(function(a){return a!==null;}).length;
+  document.getElementById('progress').textContent="回答 "+done+" / "+Q.length+"（"+Math.round(done/Q.length*100)+"％）";
+  if(ans.indexOf(null)>=0)return;
+  var unknown=ans.filter(function(a){return a<0;}).length;
+  var known=ans.filter(function(a){return a>=0;});
+  var s=known.reduce(function(a,b){return a+b;},0);
+  var max=known.length*2;
+  var rate=max? s/max : 0;
+  var t,body;
+  if(rate<=0.3){t="タイプ：把握できている型";body="確認の順番は、①更新・満期の年月を一覧に書く、②保障が家族の今の暮らしに合っているか年1回見る、③保険料を年額で家計表に入れる、の3つで十分です。";}
+  else if(rate<=0.6){t="タイプ：棚卸しから型";body="確認の順番は、①契約を1本ずつ一覧にする（会社・月額・更新時期）、②同じ保障が重なっていないか見る、③更新が近いものから内容を確認する、です。金額の大小より先に一覧化が効きます。";}
+  else{t="タイプ：まず一覧化が先の型";body="確認の順番は、①引き落とし履歴から保険料の本数と月額を出す、②保険証券を集めて保障の種類を書き出す、③更新・満期の時期を並べる、です。内容が分からないまま変更を決めないことが大切です。";}
+  var unknownNote=unknown? "<p>「分からない・未入力」が"+unknown+"件ありました。金額が高いという意味ではなく、その"+unknown+"件を明細や保険証券で確認するのが最初の一歩です（スコアの分母からは除いています）。</p>" : "";
+  var r=document.getElementById('result');
+  r.innerHTML="<h2>"+t+"（スコア "+s+" / "+max+"）</h2><p>"+body+"</p>"+unknownNote+"<p><strong>次の一歩は1つだけ：</strong>保険料の月額を年額（月額×12）に直して、固定費の一覧に入れることです。</p>";
+  r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+}
+</script>
+<script>
+(function(){
+  var toolId='hokenryo_minaoshi_shindan', key='kh_tool_result_'+toolId, sent=false;
+  try{ sent=sessionStorage.getItem(key)==='1'; }catch(e){}
+  function fire(){
+    if(sent) return;
+    var ok=false;
+    try{ ok=(document.getElementById('result').style.display==='block'); }catch(e){}
+    if(!ok) return;
+    sent=true;
+    try{ sessionStorage.setItem(key,'1'); }catch(e){}
+    if(typeof gtag==='function') gtag('event','tool_result',{tool_id:toolId});
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('a')) return;
+    if(e.target.closest && e.target.closest('button,.opt')) fire();
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7227623d71e24010baddabb07a61242a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
