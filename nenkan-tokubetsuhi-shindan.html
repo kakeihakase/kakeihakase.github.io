@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<title>年間特別費診断｜5つの質問で分かる、月割りの順番</title>
+<meta name="description" content="冠婚葬祭・税金・車検など年に数回の大きな出費について5つの質問で、月割りの順番が分かる無料診断。入力は保存されません。">
+<link rel="canonical" href="https://kakeihakase.github.io/nenkan-tokubetsuhi-shindan.html">
+<meta property="og:title" content="年間特別費診断｜5つの質問で分かる、月割りの順番">
+<meta property="og:description" content="5つの質問で、年間特別費を月割りにする順番が分かる無料診断。入力は保存されません。">
+<meta property="og:url" content="https://kakeihakase.github.io/nenkan-tokubetsuhi-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#eff6ff;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#1d4ed8;margin:8px 0 4px}.lead{font-size:.95rem;margin:0 0 16px}
+.card{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:16px}
+.q{font-weight:bold;margin:14px 0 6px}.opt{display:block;width:100%;text-align:left;font-size:1rem;padding:12px;margin:6px 0;border:1px solid #93c5fd;border-radius:10px;background:#fff;cursor:pointer}
+.opt.sel{background:#dbeafe;border-color:#1d4ed8;font-weight:bold}
+.result{background:#dbeafe;border-radius:12px;padding:16px;display:none;margin-bottom:16px}.result h2{font-size:1.15rem;margin:0 0 8px;color:#1e40af}
+.note{font-size:.85rem;color:#555}.links a{display:block;background:#fff;border:1px solid #93c5fd;border-radius:10px;padding:12px;margin:8px 0;color:#1d4ed8;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>年間特別費診断</h1>
+<p class="lead">5つの質問に答えると、冠婚葬祭・税金・車検・帰省など、年に数回だけ来る大きな出費（年間特別費）を月割りにするときの順番が分かります。金額の正確な計算ではなく、まず何から書き出すかを決める診断です。入力はブラウザ内のみで、外部へ送信・保存されません。</p>
+<div class="card"><p class="note" id="progress" aria-live="polite">回答 0 / 5（0％）</p><div id="quiz"></div></div>
+<div class="result" id="result"></div>
+<div class="card links">
+<a href="https://kakeihakase.github.io/nenkan-shiharai-shindan.html">関連診断：年間支払いの山ピーク診断（重い月を計算）</a>
+<a href="https://kakeihakase.github.io/koteihi-shindan.html">関連診断：固定費タイプ診断</a>
+<a href="https://kakeihakase.github.io/">無料の家計管理アプリを使う</a>
+<a href="https://kakeihakase.github.io/tools.html">無料計算ツール一覧（他の計算も試す）</a>
+<a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+</div>
+<p class="note">※一般的な考え方の紹介です。税金や保険料などの金額・納期限は人や自治体で変わるため、公式の通知や案内で確認してください。貯まる額や効果を保証するものではありません。</p>
+<footer><p><a href="https://kakeihakase.github.io/privacy.html">プライバシーポリシー</a>｜<a href="https://kakeihakase.github.io/contact.html">お問い合わせ</a></p></footer>
+<section style="max-width:760px;margin:24px auto;padding:16px;border:2px solid #0f7a4d;border-radius:12px;background:#f4fbf7"><h2 style="font-size:18px;margin:0 0 8px">特別費を月割りにして、家計全体も見直したい方へ</h2><p style="margin:0 0 8px">家計の見直し手順をまとめた有料記事と、年間支払いカレンダー付きの本命テンプレート980円があります。無料部分だけでも中身を確認できます。</p><p style="margin:0"><a href="https://note.com/dandy_dunlin7434">家計博士の有料記事を見る（note）</a>｜<a href="https://kakeihakase.booth.pm/items/9451976">家計全体を見直す本命テンプレート 980円（BOOTH）</a></p></section>
+</div>
+<script>
+var Q=[
+{q:"Q1. 年に数回だけ来る大きな出費（税金・車検・冠婚葬祭・帰省など）を書き出せますか？",o:[["月と金額まで書き出せる",0],["項目だけ書き出せる",1],["分からない",-1]]},
+{q:"Q2. 直近1年で、想定外の大きな出費に慌てたことはありますか？",o:[["ない",0],["1回あった",1],["2回以上あった",2]]},
+{q:"Q3. 特別費のために、毎月いくらか分けていますか？",o:[["毎月決まった額を分けている",0],["余ったときだけ分けている",1],["分けていない",2]]},
+{q:"Q4. 大きな出費が重なる月（支払いの山）を把握していますか？",o:[["把握している",0],["なんとなく分かる",1],["未入力（後で確認）",-1]]},
+{q:"Q5. 冠婚葬祭など、金額が読めない出費の予備枠はありますか？",o:[["予備枠がある",0],["他の貯金でまかなう",1],["考えていない",2]]}
+];
+var ans=new Array(Q.length).fill(null);
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,i){
+  var d=document.createElement('div');d.className='q';d.textContent=item.q;quiz.appendChild(d);
+  item.o.forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];b.setAttribute('data-q',i);b.setAttribute('aria-pressed','false');
+    b.onclick=function(){ans[i]=o[1];var sibs=quiz.querySelectorAll('.opt[data-q="'+i+'"]');for(var k=0;k<sibs.length;k++){sibs[k].classList.remove('sel');sibs[k].setAttribute('aria-pressed','false');}b.classList.add('sel');b.setAttribute('aria-pressed','true');show();};
+    var wrap=document.createElement('div');wrap.appendChild(b);quiz.appendChild(wrap);
+  });
+});
+function show(){
+  var done=ans.filter(function(a){return a!==null;}).length;
+  document.getElementById('progress').textContent="回答 "+done+" / "+Q.length+"（"+Math.round(done/Q.length*100)+"％）";
+  if(ans.indexOf(null)>=0)return;
+  var unknown=ans.filter(function(a){return a<0;}).length;
+  var known=ans.filter(function(a){return a>=0;});
+  var s=known.reduce(function(a,b){return a+b;},0);
+  var max=known.length*2;
+  var rate=max? s/max : 0;
+  var t,body;
+  if(rate<=0.3){t="タイプ：月割りで回す型";body="順番は、①特別費の年合計を出す、②12で割って毎月の積立目安にする、③重なる月の前に積立が間に合うか確認する、の3つで十分です。金額が読めない冠婚葬祭は予備枠として分けてください。";}
+  else if(rate<=0.6){t="タイプ：山をならす型";body="順番は、①特別費を月と金額で書き出す、②重なる月（山）を見つける、③山の金額を残り月数で割って毎月の積立を決める、です。毎月の生活費とは別枠にすると、山の月でも慌てにくくなります。";}
+  else{t="タイプ：まず書き出しから型";body="順番は、①去年の通帳やカード明細から大きな出費を拾う、②月と金額を一覧にする、③年合計を12で割って月割りの目安にする、です。正確な金額でなくて大丈夫です。まず一覧があることが先です。";}
+  var unknownNote=unknown? "<p>「分からない・未入力」が"+unknown+"件ありました。出費が多いという意味ではなく、その"+unknown+"件を月と金額で書き出すのが最初の一歩です（スコアの分母からは除いています）。</p>" : "";
+  var r=document.getElementById('result');
+  r.innerHTML="<h2>"+t+"（スコア "+s+" / "+max+"）</h2><p>"+body+"</p>"+unknownNote+"<p><strong>次の一歩は1つだけ：</strong>特別費を3つだけ書き出し、年合計を12で割った月割り額を給料日に分けることです。重なる月は関連診断で確かめられます。</p>";
+  r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+}
+</script>
+<script>
+(function(){
+  var toolId='nenkan_tokubetsuhi_shindan', key='kh_tool_result_'+toolId, sent=false;
+  try{ sent=sessionStorage.getItem(key)==='1'; }catch(e){}
+  function fire(){
+    if(sent) return;
+    var ok=false;
+    try{ ok=(document.getElementById('result').style.display==='block'); }catch(e){}
+    if(!ok) return;
+    sent=true;
+    try{ sessionStorage.setItem(key,'1'); }catch(e){}
+    if(typeof gtag==='function') gtag('event','tool_result',{tool_id:toolId});
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('a')) return;
+    if(e.target.closest && e.target.closest('button,.opt')) fire();
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7227623d71e24010baddabb07a61242a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
