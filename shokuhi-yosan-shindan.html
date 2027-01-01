@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<title>食費予算診断｜5つの質問で分かる、予算の決め方</title>
+<meta name="description" content="家族人数・外食回数・買い物の回数など5つの質問で、食費予算を決めるときに先に確認する順番が分かる無料診断。入力は保存されません。">
+<link rel="canonical" href="https://kakeihakase.github.io/shokuhi-yosan-shindan.html">
+<meta property="og:title" content="食費予算診断｜5つの質問で分かる、予算の決め方">
+<meta property="og:description" content="5つの質問で、食費予算を決めるときに先に確認する順番が分かる無料診断。入力は保存されません。">
+<meta property="og:url" content="https://kakeihakase.github.io/shokuhi-yosan-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#eff6ff;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#1d4ed8;margin:8px 0 4px}.lead{font-size:.95rem;margin:0 0 16px}
+.card{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:16px}
+.q{font-weight:bold;margin:14px 0 6px}.opt{display:block;width:100%;text-align:left;font-size:1rem;padding:12px;margin:6px 0;border:1px solid #93c5fd;border-radius:10px;background:#fff;cursor:pointer}
+.opt.sel{background:#dbeafe;border-color:#1d4ed8;font-weight:bold}
+.result{background:#dbeafe;border-radius:12px;padding:16px;display:none;margin-bottom:16px}.result h2{font-size:1.15rem;margin:0 0 8px;color:#1e40af}
+.note{font-size:.85rem;color:#555}.links a{display:block;background:#fff;border:1px solid #93c5fd;border-radius:10px;padding:12px;margin:8px 0;color:#1d4ed8;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>食費予算診断</h1>
+<p class="lead">5つの質問に答えると、食費予算を決めるときに「先に確認する順番」が分かります。金額を一律に決める診断ではありません。入力はブラウザ内のみで、外部へ送信・保存されません。</p>
+<div class="card"><p class="note" id="progress" aria-live="polite">回答 0 / 5（0％）</p><div id="quiz"></div></div>
+<div class="result" id="result"></div>
+<div class="card links">
+<a href="https://kakeihakase.github.io/hokenryo-minaoshi-shindan.html">関連診断：保険料見直し診断</a>
+<a href="https://kakeihakase.github.io/">無料の家計管理アプリを使う</a>
+<a href="https://kakeihakase.github.io/tools.html">無料計算ツール一覧（他の計算も試す）</a>
+<a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+</div>
+<p class="note">※一般的な考え方の紹介です。食費の目安は家族構成・年齢・地域・食事の内容で大きく変わります。無理な節約で栄養や楽しみを削らない範囲でご利用ください。</p>
+<footer><p><a href="https://kakeihakase.github.io/privacy.html">プライバシーポリシー</a>｜<a href="https://kakeihakase.github.io/contact.html">お問い合わせ</a></p></footer>
+<section style="max-width:760px;margin:24px auto;padding:16px;border:2px solid #0f7a4d;border-radius:12px;background:#f4fbf7"><h2 style="font-size:18px;margin:0 0 8px">食費も含めて家計全体を一覧にしたい方へ</h2><p style="margin:0 0 8px">具体的な手順をまとめた有料記事と、家計全体を見直す本命テンプレート980円があります。無料部分だけでも中身を確認できます。</p><p style="margin:0"><a href="https://note.com/dandy_dunlin7434/n/n72b65a5c3343">固定費見直しテンプレート 980円（note）</a>｜<a href="https://kakeihakase.booth.pm/items/9451976">固定費見直しシート Excel 980円（BOOTH）</a></p></section>
+</div>
+<script>
+var Q=[
+{q:"Q1. 一緒に食事をする家族は何人ですか？",o:[["1人",0],["2人",1],["3人以上",2],["分からない",-1]]},
+{q:"Q2. 外食・テイクアウトは月何回くらい？",o:[["月2回以下",0],["月3〜8回",1],["月9回以上",2],["分からない",-1]]},
+{q:"Q3. 食料品の買い物は週何回くらい？",o:[["週2回以下",0],["週3〜4回",1],["ほぼ毎日",2],["未入力（後で確認）",-1]]},
+{q:"Q4. 先月の食費（外食含む）は把握していますか？",o:[["把握している",0],["だいたい分かる",1],["分からない",-1]]},
+{q:"Q5. 食材を捨てることはありますか？",o:[["ほとんどない",0],["月数回ある",1],["週に何度もある",2]]}
+];
+var ans=new Array(Q.length).fill(null);
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,i){
+  var d=document.createElement('div');d.className='q';d.textContent=item.q;quiz.appendChild(d);
+  item.o.forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];b.setAttribute('data-q',i);b.setAttribute('aria-pressed','false');
+    b.onclick=function(){ans[i]=o[1];var sibs=quiz.querySelectorAll('.opt[data-q="'+i+'"]');for(var k=0;k<sibs.length;k++){sibs[k].classList.remove('sel');sibs[k].setAttribute('aria-pressed','false');}b.classList.add('sel');b.setAttribute('aria-pressed','true');show();};
+    var wrap=document.createElement('div');wrap.appendChild(b);quiz.appendChild(wrap);
+  });
+});
+function show(){
+  var done=ans.filter(function(a){return a!==null;}).length;
+  document.getElementById('progress').textContent="回答 "+done+" / "+Q.length+"（"+Math.round(done/Q.length*100)+"％）";
+  if(ans.indexOf(null)>=0)return;
+  var unknown=ans.filter(function(a){return a<0;}).length;
+  var known=ans.filter(function(a){return a>=0;});
+  var s=known.reduce(function(a,b){return a+b;},0);
+  var max=known.length*2;
+  var rate=max? s/max : 0;
+  var t,body;
+  if(rate<=0.3){t="タイプ：予算を決めやすい型";body="確認の順番は、①先月の食費を家族人数で割って1人あたりを出す、②外食費と食材費を分ける、③月予算を週予算（月予算÷4）に分ける、の3つで十分です。";}
+  else if(rate<=0.6){t="タイプ：分け方から型";body="確認の順番は、①食材費と外食費を分けて1か月記録する、②買い物の回数を週2〜3回に寄せられるか見る、③外食は回数で予算を決める、です。合計だけ見ると原因が見えにくくなります。";}
+  else{t="タイプ：まず記録が先の型";body="確認の順番は、①レシートや明細から先月の食費合計を出す、②外食の回数と金額を分ける、③捨てた食材を1週間だけメモする、です。予算は記録のあとに決める方が続きます。";}
+  var unknownNote=unknown? "<p>「分からない・未入力」が"+unknown+"件ありました。金額が高いという意味ではなく、その"+unknown+"件をレシートや明細で確認するのが最初の一歩です（スコアの分母からは除いています）。</p>" : "";
+  var r=document.getElementById('result');
+  r.innerHTML="<h2>"+t+"（スコア "+s+" / "+max+"）</h2><p>"+body+"</p>"+unknownNote+"<p><strong>次の一歩は1つだけ：</strong>先月の食費を「食材費」と「外食費」に分けて書くことです。</p>";
+  r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+}
+</script>
+<script>
+(function(){
+  var toolId='shokuhi_yosan_shindan', key='kh_tool_result_'+toolId, sent=false;
+  try{ sent=sessionStorage.getItem(key)==='1'; }catch(e){}
+  function fire(){
+    if(sent) return;
+    var ok=false;
+    try{ ok=(document.getElementById('result').style.display==='block'); }catch(e){}
+    if(!ok) return;
+    sent=true;
+    try{ sessionStorage.setItem(key,'1'); }catch(e){}
+    if(typeof gtag==='function') gtag('event','tool_result',{tool_id:toolId});
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('a')) return;
+    if(e.target.closest && e.target.closest('button,.opt')) fire();
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7227623d71e24010baddabb07a61242a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
