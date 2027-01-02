@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5f99">
+<link rel="icon" href="https://kakeihakase.github.io/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://kakeihakase.github.io/icons/apple-touch-icon.png">
+<title>光熱費診断｜5つの質問で分かる、見直しの順番</title>
+<meta name="description" content="電気・ガス・水道の請求の見方など5つの質問で、光熱費を見直すときに先に確認する順番が分かる無料診断。入力は保存されません。">
+<link rel="canonical" href="https://kakeihakase.github.io/kounetsuhi-shindan.html">
+<meta property="og:title" content="光熱費診断｜5つの質問で分かる、見直しの順番">
+<meta property="og:description" content="5つの質問で、光熱費を見直すときに先に確認する順番が分かる無料診断。入力は保存されません。">
+<meta property="og:url" content="https://kakeihakase.github.io/kounetsuhi-shindan.html">
+<meta property="og:image" content="https://kakeihakase.github.io/ogp.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="家計博士"><meta property="og:site_name" content="家計博士">
+<meta property="og:locale" content="ja_JP"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G72SLEMRQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G72SLEMRQ5');</script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:16px;background:#eff6ff;color:#333;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.4rem;color:#1d4ed8;margin:8px 0 4px}.lead{font-size:.95rem;margin:0 0 16px}
+.card{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:16px}
+.q{font-weight:bold;margin:14px 0 6px}.opt{display:block;width:100%;text-align:left;font-size:1rem;padding:12px;margin:6px 0;border:1px solid #93c5fd;border-radius:10px;background:#fff;cursor:pointer}
+.opt.sel{background:#dbeafe;border-color:#1d4ed8;font-weight:bold}
+.result{background:#dbeafe;border-radius:12px;padding:16px;display:none;margin-bottom:16px}.result h2{font-size:1.15rem;margin:0 0 8px;color:#1e40af}
+.note{font-size:.85rem;color:#555}.links a{display:block;background:#fff;border:1px solid #93c5fd;border-radius:10px;padding:12px;margin:8px 0;color:#1d4ed8;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>光熱費診断</h1>
+<p class="lead">5つの質問に答えると、電気・ガス・水道の光熱費を見直すときに「先に確認する順番」が分かります。安い契約を断定する診断ではありません。入力はブラウザ内のみで、外部へ送信・保存されません。</p>
+<div class="card"><p class="note" id="progress" aria-live="polite">回答 0 / 5（0％）</p><div id="quiz"></div></div>
+<div class="result" id="result"></div>
+<div class="card links">
+<a href="https://kakeihakase.github.io/koteihi-shindan.html">関連診断：固定費タイプ診断</a>
+<a href="https://kakeihakase.github.io/">無料の家計管理アプリを使う</a>
+<a href="https://kakeihakase.github.io/tools.html">無料計算ツール一覧（他の計算も試す）</a>
+<a href="https://kakeihakase.github.io/links.html">家計博士 リンク集</a>
+</div>
+<div class="card">
+<h2 style="font-size:1.1rem;color:#1d4ed8;margin:0 0 8px">よくある質問</h2>
+<p class="q">Q. 光熱費が高いかどうかは、この診断で分かりますか？</p>
+<p>金額の高低そのものは判定しません。世帯人数・住まい・地域・暖房の種類で目安が変わるためです。この診断では、見直しのときに「先に確認する順番」を整理します。</p>
+<p class="q">Q. 明細が手元にないときはどうすればよいですか？</p>
+<p>「分からない」を選んでください。その件数はスコアの分母から除き、結果で確認すべき項目として表示します。契約先のマイページや検針票でも確認できます。</p>
+<p class="q">Q. 契約先を変えたほうがよいか相談できますか？</p>
+<p>個別の契約変更の判断はお受けできません。現在の契約書と変更先の公式案内で、基本料金・単価・解約条件を比べてからご判断ください。</p>
+</div>
+<p class="note">※一般的な考え方の紹介です。料金プラン・単価・基本料金は契約先・地域・使用量で変わります。契約変更の前に、現在の契約書と変更先の公式案内で条件をご確認ください。暖房・冷房を無理に我慢しない範囲でご利用ください。</p>
+<footer><p><a href="https://kakeihakase.github.io/privacy.html">プライバシーポリシー</a>｜<a href="https://kakeihakase.github.io/contact.html">お問い合わせ</a></p></footer>
+</div>
+<script>
+var Q=[
+{q:"Q1. 電気・ガス・水道の先月の金額を、それぞれ把握していますか？",o:[["3つとも分かる",0],["合計だけ分かる",1],["分からない",-1]]},
+{q:"Q2. 請求書・明細で「使用量」と「単価・基本料金」を見たことがありますか？",o:[["両方見た",0],["金額だけ見た",1],["見ていない",2],["分からない",-1]]},
+{q:"Q3. 契約プランや契約容量（アンペア数など）を把握していますか？",o:[["把握している",0],["だいたい分かる",1],["分からない",-1]]},
+{q:"Q4. 前年同月と比べて、使用量の増減を確認していますか？",o:[["確認している",0],["金額だけ比べた",1],["比べていない",2],["分からない",-1]]},
+{q:"Q5. 暖房・冷房・給湯など、季節で増える使い方を把握していますか？",o:[["把握している",0],["だいたい分かる",1],["分からない",-1]]}
+];
+var ans=new Array(Q.length).fill(null);
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,i){
+  var d=document.createElement('div');d.className='q';d.textContent=item.q;quiz.appendChild(d);
+  item.o.forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];b.setAttribute('data-q',i);b.setAttribute('aria-pressed','false');
+    b.onclick=function(){ans[i]=o[1];var sibs=quiz.querySelectorAll('.opt[data-q="'+i+'"]');for(var k=0;k<sibs.length;k++){sibs[k].classList.remove('sel');sibs[k].setAttribute('aria-pressed','false');}b.classList.add('sel');b.setAttribute('aria-pressed','true');show();};
+    var wrap=document.createElement('div');wrap.appendChild(b);quiz.appendChild(wrap);
+  });
+});
+function show(){
+  var done=ans.filter(function(a){return a!==null;}).length;
+  document.getElementById('progress').textContent="回答 "+done+" / "+Q.length+"（"+Math.round(done/Q.length*100)+"％）";
+  if(ans.indexOf(null)>=0)return;
+  var unknown=ans.filter(function(a){return a<0;}).length;
+  var known=ans.filter(function(a){return a>=0;});
+  var s=known.reduce(function(a,b){return a+b;},0);
+  var qmax=[1,2,1,2,1];
+  var max=ans.reduce(function(sum,a,i){return sum+(a>=0?qmax[i]:0);},0);
+  var rate=max? s/max : 0;
+  var t,body;
+  if(known.length===0){t="タイプ：まず明細確認の型";body="全項目が「分からない」でした。金額が高いという意味ではありません。先月の電気・ガス・水道の明細をそろえ、金額と使用量を書くところから始めてください。";}
+  else if(rate<=0.3){t="タイプ：比べられる型";body="確認の順番は、①電気・ガス・水道を分けて年額にする、②使用量が同じ月同士で比べる、③基本料金と従量料金の割合を見る、の3つで十分です。";}
+  else if(rate<=0.6){t="タイプ：内訳から型";body="確認の順番は、①請求を電気・ガス・水道に分ける、②金額ではなく使用量を前年同月と比べる、③基本料金・契約容量が使い方に合っているか公式案内で確認する、です。合計だけ見ると原因が見えにくくなります。";}
+  else{t="タイプ：まず明細が先の型";body="確認の順番は、①先月の請求明細を3つそろえる、②金額と使用量を書き出す、③契約プラン名を明細で確認する、です。契約変更の判断は内訳が見えてからで十分です。";}
+  var unknownNote=unknown? "<p>「分からない・未入力」が"+unknown+"件ありました。金額が高いという意味ではなく、その"+unknown+"件をレシートや明細で確認するのが最初の一歩です（スコアの分母からは除いています）。</p>" : "";
+  var r=document.getElementById('result');
+  r.innerHTML="<h2>"+t+"（スコア "+s+" / "+max+"）</h2><p>"+body+"</p>"+unknownNote+"<p><strong>次の一歩は1つだけ：</strong>先月の請求を「電気」「ガス」「水道」に分けて、金額と使用量を書くことです。</p>";
+  r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+}
+</script>
+<script>
+(function(){
+  var toolId='kounetsuhi_shindan', key='kh_tool_result_'+toolId, sent=false;
+  try{ sent=sessionStorage.getItem(key)==='1'; }catch(e){}
+  function fire(){
+    if(sent) return;
+    var ok=false;
+    try{ ok=(document.getElementById('result').style.display==='block'); }catch(e){}
+    if(!ok) return;
+    sent=true;
+    try{ sessionStorage.setItem(key,'1'); }catch(e){}
+    if(typeof gtag==='function') gtag('event','tool_result',{tool_id:toolId});
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('a')) return;
+    if(e.target.closest && e.target.closest('button,.opt')) fire();
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7227623d71e24010baddabb07a61242a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
